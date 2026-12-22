@@ -78,6 +78,12 @@ def test_unknown_plain_domain_is_not_flagged():
     ("you must transfer the amount to rbi verification account for checking", "safe_account_transfer"),
     ("your aadhaar number is linked to a money laundering case in mumbai", "fake_case_threat"),
     ("உங்கள் ஆதார் எண் பண மோசடி வழக்கில் தவறாக பயன்படுத்தப்பட்டுள்ளது", "fake_case_threat"),
+    # everyday spoken Tamil, as heard by Call Guard on a real phone
+    ("நான் போலீஸ் பேசுறேன் உங்க பேர்ல போதை பொருள் பார்சல் வந்திருக்கு", "authority_arrest"),
+    ("இந்த பத்தி யாருகிட்டயும் சொல்லாதீங்க", "secrecy"),
+    ("போனை வைக்காதீங்க லைன்லயே இருங்க", "stay_on_call"),
+    ("எனி டெஸ்க் ஆப் இன்ஸ்டால் பண்ணுங்க", "remote_access_app"),
+    ("பணத்தை பாதுகாப்பான அக்கவுண்ட்க்கு அனுப்புங்க", "safe_account_transfer"),
 ])
 def test_rules_fire_on_scam_tactics(text, rule):
     assert rule in {r.id for r in match_rules(normalize(text))}

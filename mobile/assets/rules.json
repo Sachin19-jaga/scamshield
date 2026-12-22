@@ -23,7 +23,7 @@
  {
   "id": "secrecy",
   "all_of": [
-   "(do not|don't|dont)\\b.{0,40}\\btell\\b|sollatheenga|சொல்ல வேண்டாம்"
+   "(do not|don't|dont)\\b.{0,40}\\btell\\b|sollatheenga|sollatha|சொல்ல வேண்டாம்|சொல்லாதீ|சொல்லாதே|யாரிடமும் சொல்ல|யாருகிட்டயும்"
   ],
   "none_of": [],
   "en": "Tells you to keep it secret from your family or others.",
@@ -32,7 +32,7 @@
  {
   "id": "stay_on_call",
   "all_of": [
-   "(do not|don't|dont) disconnect|cut pannatheenga|துண்டிக்க வேண்டாம்"
+   "(do not|don't|dont) (disconnect|hang up|cut)|cut pannatheenga|துண்டிக்க வேண்டாம்|கட் பண்ணாதீ|போனை வைக்காதீ|துண்டிக்காதீ"
   ],
   "none_of": [],
   "en": "Pressures you to stay on the call.",
@@ -41,8 +41,8 @@
  {
   "id": "authority_arrest",
   "all_of": [
-   "cyber ?crime|\\bcbi\\b|customs|narcotics|police|சைபர் கிரைம்|காவல்துறை",
-   "arrest|parcel|drugs|கைது|போதை|பார்சல்"
+   "cyber ?crime|\\bcbi\\b|customs|narcotics|police|சைபர் கிரைம்|காவல்துறை|போலீஸ்|போலிஸ்|சிபிஐ|கஸ்டம்ஸ்|நார்கோடிக்ஸ்",
+   "arrest|parcel|drugs|கைது|போதை|பார்சல்|அரெஸ்ட்"
   ],
   "none_of": [],
   "en": "Claims to be police or customs and threatens arrest. Real police never arrest anyone over a video call.",
@@ -101,7 +101,7 @@
  {
   "id": "remote_access_app",
   "all_of": [
-   "anydesk|any desk|teamviewer|team viewer|rustdesk|quick ?support|screen ?shar|ஸ்கிரீன் ஷேர்"
+   "anydesk|any desk|teamviewer|team viewer|எனி ?டெஸ்க்|டீம் ?வியூவர்|rustdesk|quick ?support|screen ?shar|ஸ்கிரீன் ஷேர்"
   ],
   "none_of": [],
   "en": "Asks you to install a screen-sharing app or share your screen. This gives them control of your phone and bank.",
@@ -110,7 +110,7 @@
  {
   "id": "safe_account_transfer",
   "all_of": [
-   "(safe|secure|verification|rbi|government|escrow) account|பாதுகாப்பான கணக்கு|safe account ku"
+   "(safe|secure|verification|rbi|government|escrow) account|பாதுகாப்பான (கணக்கு|அக்கவுண்ட்)|(சேஃப்|சேப்) அக்கவுண்ட்|safe account ku"
   ],
   "none_of": [],
   "en": "Asks you to move money to a 'safe' or 'verification' account. No police, RBI or bank ever asks for this.",
@@ -119,7 +119,7 @@
  {
   "id": "fake_case_threat",
   "all_of": [
-   "money laundering|hawala|aadhaa?r\\b.{0,40}(misuse|linked|used)|பண மோசடி வழக்கு|ஆதார்.{0,30}(தவறாக|பயன்படுத்த)"
+   "money laundering|hawala|மணி லாண்டரிங்|ஹவாலா|aadhaa?r\\b.{0,40}(misuse|linked|used)|பண மோசடி வழக்கு|ஆதார்.{0,30}(தவறாக|பயன்படுத்த)"
   ],
   "none_of": [],
   "en": "Claims your Aadhaar or account is linked to a crime such as money laundering. This is a common 'digital arrest' script.",

@@ -42,20 +42,20 @@ RULES: tuple[Rule, ...] = (
     ),
     Rule(
         "secrecy",
-        (r"(do not|don't|dont)\b.{0,40}\btell\b|sollatheenga|சொல்ல வேண்டாம்",),
+        (r"(do not|don't|dont)\b.{0,40}\btell\b|sollatheenga|sollatha|சொல்ல வேண்டாம்|சொல்லாதீ|சொல்லாதே|யாரிடமும் சொல்ல|யாருகிட்டயும்",),
         "Tells you to keep it secret from your family or others.",
         "குடும்பத்தினரிடம் சொல்ல வேண்டாம் என்று கூறுகிறது.",
     ),
     Rule(
         "stay_on_call",
-        (r"(do not|don't|dont) disconnect|cut pannatheenga|துண்டிக்க வேண்டாம்",),
+        (r"(do not|don't|dont) (disconnect|hang up|cut)|cut pannatheenga|துண்டிக்க வேண்டாம்|கட் பண்ணாதீ|போனை வைக்காதீ|துண்டிக்காதீ",),
         "Pressures you to stay on the call.",
         "அழைப்பை துண்டிக்க வேண்டாம் என்று அழுத்தம் கொடுக்கிறது.",
     ),
     Rule(
         "authority_arrest",
-        (r"cyber ?crime|\bcbi\b|customs|narcotics|police|சைபர் கிரைம்|காவல்துறை",
-         r"arrest|parcel|drugs|கைது|போதை|பார்சல்"),
+        (r"cyber ?crime|\bcbi\b|customs|narcotics|police|சைபர் கிரைம்|காவல்துறை|போலீஸ்|போலிஸ்|சிபிஐ|கஸ்டம்ஸ்|நார்கோடிக்ஸ்",
+         r"arrest|parcel|drugs|கைது|போதை|பார்சல்|அரெஸ்ட்"),
         "Claims to be police or customs and threatens arrest. Real police never arrest anyone over a video call.",
         "காவல்துறை என்று கூறி கைது செய்வதாக மிரட்டுகிறது. உண்மையான காவல்துறை வீடியோ அழைப்பில் கைது செய்வதில்லை.",
     ),
@@ -97,19 +97,19 @@ RULES: tuple[Rule, ...] = (
     # ---- Spoken scam-call lines (used by Call Guard, also seen in messages) ----
     Rule(
         "remote_access_app",
-        (r"anydesk|any desk|teamviewer|team viewer|rustdesk|quick ?support|screen ?shar|ஸ்கிரீன் ஷேர்",),
+        (r"anydesk|any desk|teamviewer|team viewer|எனி ?டெஸ்க்|டீம் ?வியூவர்|rustdesk|quick ?support|screen ?shar|ஸ்கிரீன் ஷேர்",),
         "Asks you to install a screen-sharing app or share your screen. This gives them control of your phone and bank.",
         "திரை பகிர்வு செயலியை நிறுவச் சொல்கிறது. இதனால் உங்கள் போனும் வங்கியும் அவர்கள் கட்டுப்பாட்டில் போகும்.",
     ),
     Rule(
         "safe_account_transfer",
-        (r"(safe|secure|verification|rbi|government|escrow) account|பாதுகாப்பான கணக்கு|safe account ku",),
+        (r"(safe|secure|verification|rbi|government|escrow) account|பாதுகாப்பான (கணக்கு|அக்கவுண்ட்)|(சேஃப்|சேப்) அக்கவுண்ட்|safe account ku",),
         "Asks you to move money to a 'safe' or 'verification' account. No police, RBI or bank ever asks for this.",
         "பணத்தை 'பாதுகாப்பான' அல்லது 'சரிபார்ப்பு' கணக்குக்கு மாற்றச் சொல்கிறது. காவல்துறை, RBI அல்லது வங்கி இதை ஒருபோதும் கேட்காது.",
     ),
     Rule(
         "fake_case_threat",
-        (r"money laundering|hawala|aadhaa?r\b.{0,40}(misuse|linked|used)|பண மோசடி வழக்கு|ஆதார்.{0,30}(தவறாக|பயன்படுத்த)",),
+        (r"money laundering|hawala|மணி லாண்டரிங்|ஹவாலா|aadhaa?r\b.{0,40}(misuse|linked|used)|பண மோசடி வழக்கு|ஆதார்.{0,30}(தவறாக|பயன்படுத்த)",),
         "Claims your Aadhaar or account is linked to a crime such as money laundering. This is a common 'digital arrest' script.",
         "உங்கள் ஆதார் அல்லது கணக்கு பண மோசடி போன்ற குற்றத்துடன் தொடர்புடையது என்று கூறுகிறது. இது பொதுவான 'டிஜிட்டல் கைது' மோசடி.",
     ),
