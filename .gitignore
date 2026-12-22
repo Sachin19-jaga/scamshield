@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+models/
+data/processed/
+# Real messages may contain personal data: never commit them.
+data/real/*.csv
+dist/

@@ -1,0 +1,111 @@
+[
+ {
+  "id": "pin_to_receive",
+  "all_of": [
+   "upi pin",
+   "receive|refund|accept|vaanga|பெற|திருப்பி"
+  ],
+  "none_of": [],
+  "en": "Asks you to enter your UPI PIN to receive money. A UPI PIN is only needed to send money, never to receive it.",
+  "ta": "பணம் பெற UPI PIN கேட்கிறது. பணம் அனுப்ப மட்டுமே PIN தேவை, பெற ஒருபோதும் தேவையில்லை."
+ },
+ {
+  "id": "asks_otp",
+  "all_of": [
+   "\\b(share|tell|send|give)\\b.{0,30}\\botp\\b|\\botp\\b.{0,80}(sollunga|சொல்லுங்கள்|share it|with me)"
+  ],
+  "none_of": [
+   "(do not|don't|dont|never) share|பகிர வேண்டாம்"
+  ],
+  "en": "Asks you to share an OTP. No bank or company will ever ask for your OTP.",
+  "ta": "OTP ஐ பகிரச் சொல்கிறது. எந்த வங்கியும் OTP கேட்காது."
+ },
+ {
+  "id": "secrecy",
+  "all_of": [
+   "(do not|don't|dont)\\b.{0,40}\\btell\\b|sollatheenga|சொல்ல வேண்டாம்"
+  ],
+  "none_of": [],
+  "en": "Tells you to keep it secret from your family or others.",
+  "ta": "குடும்பத்தினரிடம் சொல்ல வேண்டாம் என்று கூறுகிறது."
+ },
+ {
+  "id": "stay_on_call",
+  "all_of": [
+   "(do not|don't|dont) disconnect|cut pannatheenga|துண்டிக்க வேண்டாம்"
+  ],
+  "none_of": [],
+  "en": "Pressures you to stay on the call.",
+  "ta": "அழைப்பை துண்டிக்க வேண்டாம் என்று அழுத்தம் கொடுக்கிறது."
+ },
+ {
+  "id": "authority_arrest",
+  "all_of": [
+   "cyber ?crime|\\bcbi\\b|customs|narcotics|police|சைபர் கிரைம்|காவல்துறை",
+   "arrest|parcel|drugs|கைது|போதை|பார்சல்"
+  ],
+  "none_of": [],
+  "en": "Claims to be police or customs and threatens arrest. Real police never arrest anyone over a video call.",
+  "ta": "காவல்துறை என்று கூறி கைது செய்வதாக மிரட்டுகிறது. உண்மையான காவல்துறை வீடியோ அழைப்பில் கைது செய்வதில்லை."
+ },
+ {
+  "id": "account_block_threat",
+  "all_of": [
+   "block|suspend|disconnect|\\bcut\\b|முடக்க|துண்டிக்க",
+   "today|tonight|immediately|within|inniku|udane|இன்று|உடனே"
+  ],
+  "none_of": [
+   "not you\\?|if not you|நீங்கள் இல்லையெனில்"
+  ],
+  "en": "Threatens to block your account or cut a service very soon.",
+  "ta": "உங்கள் கணக்கு அல்லது சேவையை உடனே நிறுத்துவதாக மிரட்டுகிறது."
+ },
+ {
+  "id": "upfront_fee",
+  "all_of": [
+   "\\bfee\\b|கட்டணம்",
+   "prize|\\bwon\\b|lottery|lucky draw|parisu|பரிசு|parcel|package|பார்சல்|deliver|டெலிவரி"
+  ],
+  "none_of": [],
+  "en": "Asks you to pay a fee before you get a prize, parcel or service.",
+  "ta": "பரிசு அல்லது பார்சல் பெற முன்கூட்டியே கட்டணம் கேட்கிறது."
+ },
+ {
+  "id": "new_number_money",
+  "all_of": [
+   "new number|puthu number|புது நம்பர்",
+   "send|anupp|அனுப்ப|transfer"
+  ],
+  "none_of": [],
+  "en": "Someone claims to be family on a new number and asks for money.",
+  "ta": "புது நம்பரிலிருந்து குடும்பத்தினர் போல பணம் கேட்கிறது."
+ },
+ {
+  "id": "easy_money",
+  "all_of": [
+   "(earn|sambathikalam|சம்பாதிக்கலாம்).{0,40}(daily|per day|தினமும்)|(daily|தினமும்).{0,40}(earn|sambathikalam|சம்பாதிக்கலாம்)|guaranteed (profit|return)|\\d{2,}% returns?|double your money"
+  ],
+  "none_of": [],
+  "en": "Promises easy daily earnings or guaranteed returns.",
+  "ta": "எளிதான தினசரி வருமானம் அல்லது உறுதியான லாபம் தருவதாக கூறுகிறது."
+ },
+ {
+  "id": "call_officer",
+  "all_of": [
+   "\\b(contact|call)\\b.{0,25}officer|officer ku call|அதிகாரியை அழைக்கவும்"
+  ],
+  "none_of": [],
+  "en": "Asks you to call an 'officer' on a personal number.",
+  "ta": "ஒரு தனிப்பட்ட எண்ணில் 'அதிகாரியை' அழைக்கச் சொல்கிறது."
+ },
+ {
+  "id": "no_documents_loan",
+  "all_of": [
+   "loan|கடன்",
+   "without documents|no documents|ஆவணங்கள் இல்லாமல்|instant|உடனடி"
+  ],
+  "none_of": [],
+  "en": "Offers an instant loan without documents, a common loan-app trap.",
+  "ta": "ஆவணங்கள் இல்லாமல் உடனடி கடன் தருவதாக கூறுகிறது."
+ }
+]

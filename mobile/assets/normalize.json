@@ -1,0 +1,99 @@
+{
+ "replacements": [
+  {
+   "pattern": "(?:https?://|www\\.)[^\\s]+|\\b(?:[a-z0-9](?:[a-z0-9\\-]*[a-z0-9])?\\.)+(?:com|in|net|org|info|xyz|top|online|site|live|click|ly|co|io|app|shop|buzz|sbi|gd|at|cc|to|me|link)\\b(?:/[^\\s]*)?",
+   "ignore_case": true,
+   "token": " <url> "
+  },
+  {
+   "pattern": "\\b[\\w.\\-]+@[\\w\\-]+\\.[\\w.]+\\b",
+   "ignore_case": false,
+   "token": " <email> "
+  },
+  {
+   "pattern": "\\b[a-z0-9][a-z0-9.\\-_]{1,}@[a-z]{2,}\\b",
+   "ignore_case": true,
+   "token": " <upi> "
+  },
+  {
+   "pattern": "(?:rs\\.?|inr|₹|ரூ\\.?)\\s*[\\d,]+(?:\\.\\d+)?",
+   "ignore_case": true,
+   "token": " <money> "
+  },
+  {
+   "pattern": "(?:\\+91[\\-\\s]?)?\\b[6-9]\\d{9}\\b|\\b1800[\\-\\s]?\\d{3}[\\-\\s]?\\d{4}\\b",
+   "ignore_case": false,
+   "token": " <phone> "
+  },
+  {
+   "pattern": "\\b\\d{4,}\\b",
+   "ignore_case": false,
+   "token": " <num> "
+  }
+ ],
+ "url_pattern": "(?:https?://|www\\.)[^\\s]+|\\b(?:[a-z0-9](?:[a-z0-9\\-]*[a-z0-9])?\\.)+(?:com|in|net|org|info|xyz|top|online|site|live|click|ly|co|io|app|shop|buzz|sbi|gd|at|cc|to|me|link)\\b(?:/[^\\s]*)?",
+ "tanglish_words": [
+  "aagala",
+  "aagama",
+  "aagatha",
+  "aagiduchu",
+  "aagidum",
+  "aagum",
+  "anuppiren",
+  "anuppu",
+  "anuppunga",
+  "apram",
+  "avasarama",
+  "da",
+  "enna",
+  "idhu",
+  "illa",
+  "inniku",
+  "intha",
+  "irukeenga",
+  "irukkom",
+  "irukku",
+  "iruku",
+  "irunthe",
+  "kattiten",
+  "kavalai",
+  "kitta",
+  "machan",
+  "naalaiku",
+  "naanga",
+  "nalaiku",
+  "neenga",
+  "odanjuduchu",
+  "padatheenga",
+  "panna",
+  "pannatheenga",
+  "panniduvom",
+  "panniten",
+  "pannu",
+  "pannunga",
+  "panren",
+  "per",
+  "pesuren",
+  "podunga",
+  "pudichirukkom",
+  "puthu",
+  "saapittu",
+  "sambathikalam",
+  "sollatheenga",
+  "sollu",
+  "sollunga",
+  "solren",
+  "udane",
+  "unga",
+  "ungal",
+  "ungalukku",
+  "ungaluku",
+  "vaanga",
+  "vantha",
+  "vanthirukku",
+  "vanthutten",
+  "veetla",
+  "veetuku",
+  "vizhunthirukku"
+ ]
+}
