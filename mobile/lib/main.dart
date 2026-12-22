@@ -4,23 +4,17 @@ import 'package:flutter_tts/flutter_tts.dart';
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tesseract_ocr/ocr_engine_config.dart';
 import 'package:tesseract_ocr/tesseract_ocr.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import 'background.dart';
 
 import 'engine/engine.dart';
 import 'engine/ocr_choice.dart';
 import 'engine/upi.dart';
 import 'scan_page.dart';
-
-Future<ScamEngine> loadEngine() async {
-  Future<String> a(String name) => rootBundle.loadString('assets/$name');
-  return ScamEngine.fromJson(
-    modelJson: await a('model.json'),
-    rulesJson: await a('rules.json'),
-    linksJson: await a('links.json'),
-    normalizeJson: await a('normalize.json'),
-  );
-}
 
 void main() => runApp(const ScamShieldApp());
 
@@ -72,6 +66,22 @@ const _strings = <String, (String, String)>{
   'upi_id': ('UPI ID', 'UPI ஐடி'),
   'amount': ('Amount', 'தொகை'),
   'note': ('Note', 'குறிப்பு'),
+  'protect_on': ('Automatic protection is on. New WhatsApp and SMS messages are checked on your phone.',
+      'தானியங்கி பாதுகாப்பு இயங்குகிறது. புதிய WhatsApp, SMS செய்திகள் உங்கள் போனிலேயே சரிபார்க்கப்படுகின்றன.'),
+  'protect_off': ('Turn on automatic protection to check new WhatsApp and SMS messages as they arrive.',
+      'புதிய WhatsApp, SMS செய்திகளை வந்தவுடன் சரிபார்க்க தானியங்கி பாதுகாப்பை இயக்கவும்.'),
+  'turn_on': ('Turn on', 'இயக்கு'),
+  'protect_help': ('On the next screen, allow "Notification access" for ScamShield.',
+      'அடுத்த திரையில் ScamShield க்கு "Notification access" அனுமதி கொடுக்கவும்.'),
+  'family': ('Family contact', 'குடும்பத் தொடர்பு'),
+  'family_help': ('Who should you tell when you get a scam message?', 'மோசடி செய்தி வந்தால் யாரிடம் சொல்ல வேண்டும்?'),
+  'family_name': ('Name', 'பெயர்'),
+  'family_phone': ('Phone number', 'தொலைபேசி எண்'),
+  'save': ('Save', 'சேமி'),
+  'cancel': ('Cancel', 'ரத்து'),
+  'tell_family': ('Tell family', 'குடும்பத்தினரிடம் சொல்'),
+  'family_sms': ('ScamShield: I got a message that looks like a scam. Please call me before I do anything.',
+      'ஸ்கேம்ஷீல்ட்: எனக்கு மோசடி போன்ற ஒரு செய்தி வந்துள்ளது. நான் எதுவும் செய்யும் முன் என்னை அழைக்கவும்.'),
   'private': ('Checked on your phone. Nothing was sent anywhere.',
       'உங்கள் போனிலேயே சரிபார்க்கப்பட்டது. எதுவும் வெளியே அனுப்பப்படவில்லை.'),
 };
@@ -90,7 +100,7 @@ class HomePage extends StatefulWidget {
   State<HomePage> createState() => _HomePageState();
 }
 
-class _HomePageState extends State<HomePage> {
+class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   final _controller = TextEditingController();
   final _tts = FlutterTts();
   late final Future<ScamEngine> _engine = loadEngine();
@@ -98,6 +108,11 @@ class _HomePageState extends State<HomePage> {
   bool _tamil = true;
   bool _busy = false;
   String? _sourceNote; // which _strings key explains where the checked text came from
+  bool? _protectionOn; // null until known (or not on Android)
+  String _familyName = '';
+  String _familyPhone = '';
+
+  static const _protection = MethodChannel('scamshield/protection');
 
   String t(String key) => _tamil ? _strings[key]!.$2 : _strings[key]!.$1;
 
@@ -107,6 +122,9 @@ class _HomePageState extends State<HomePage> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _refreshProtection();
+    _loadFamily();
     _share.setMethodCallHandler((call) async {
       if (call.method == 'shared') _handleShare(call.arguments);
     });
@@ -209,6 +227,81 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
+  // ---- automatic protection
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // The user may have just come back from the Notification access settings.
+    if (state == AppLifecycleState.resumed) _refreshProtection();
+  }
+
+  Future<void> _refreshProtection() async {
+    try {
+      final on = await _protection.invokeMethod<bool>('isEnabled');
+      if (mounted) setState(() => _protectionOn = on);
+    } catch (_) {
+      // Not running on Android.
+    }
+  }
+
+  Future<void> _turnOnProtection() async {
+    _snack(t('protect_help'));
+    await _protection.invokeMethod<void>('requestNotificationPermission');
+    await _protection.invokeMethod<void>('openSettings');
+  }
+
+  // ---- family alert
+
+  Future<void> _loadFamily() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    setState(() {
+      _familyName = prefs.getString('family_name') ?? '';
+      _familyPhone = prefs.getString('family_phone') ?? '';
+    });
+  }
+
+  Future<bool> _editFamily() async {
+    final name = TextEditingController(text: _familyName);
+    final phone = TextEditingController(text: _familyPhone);
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(t('family')),
+        content: Column(mainAxisSize: MainAxisSize.min, children: [
+          Text(t('family_help')),
+          TextField(controller: name, decoration: InputDecoration(labelText: t('family_name'))),
+          TextField(
+            controller: phone,
+            keyboardType: TextInputType.phone,
+            decoration: InputDecoration(labelText: t('family_phone')),
+          ),
+        ]),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(t('cancel'))),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(t('save'))),
+        ],
+      ),
+    );
+    if (saved != true || phone.text.trim().isEmpty) return false;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('family_name', name.text.trim());
+    await prefs.setString('family_phone', phone.text.trim());
+    await _loadFamily();
+    return true;
+  }
+
+  /// Opens the SMS app with a ready message. The user presses Send themselves.
+  Future<void> _tellFamily() async {
+    if (_familyPhone.isEmpty && !await _editFamily()) return;
+    final message = _controller.text.trim();
+    final quoted = message.length > 300 ? '${message.substring(0, 300)}…' : message;
+    // Encode by hand: Uri(queryParameters:) turns spaces into "+", which SMS apps show as is.
+    final body = Uri.encodeComponent('${t('family_sms')}\n\n"$quoted"');
+    final uri = Uri.parse('sms:${Uri.encodeComponent(_familyPhone)}?body=$body');
+    if (!await launchUrl(uri)) _snack(t('image_failed'));
+  }
+
   void _snack(String message) {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
@@ -233,6 +326,7 @@ class _HomePageState extends State<HomePage> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _controller.dispose();
     _tts.stop();
     super.dispose();
@@ -244,6 +338,7 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(
         title: Text(t('title')),
         actions: [
+          IconButton(tooltip: t('family'), onPressed: _editFamily, icon: const Icon(Icons.family_restroom)),
           TextButton(
             onPressed: () => setState(() => _tamil = !_tamil),
             child: Text(_tamil ? 'English' : 'தமிழ்'),
@@ -258,6 +353,18 @@ class _HomePageState extends State<HomePage> {
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
+              if (_protectionOn != null)
+                Card(
+                  color: _protectionOn! ? const Color(0xFFE8F5E9) : const Color(0xFFFFF8E1),
+                  child: ListTile(
+                    leading: Icon(_protectionOn! ? Icons.verified_user : Icons.shield_outlined),
+                    title: Text(t(_protectionOn! ? 'protect_on' : 'protect_off')),
+                    trailing: _protectionOn!
+                        ? null
+                        : FilledButton(onPressed: _turnOnProtection, child: Text(t('turn_on'))),
+                  ),
+                ),
+              const SizedBox(height: 8),
               TextField(
                 controller: _controller,
                 minLines: 4,
@@ -314,7 +421,15 @@ class _HomePageState extends State<HomePage> {
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Text(t(_sourceNote!), style: Theme.of(context).textTheme.bodySmall),
                 ),
-              if (_result != null) _ResultCard(result: _result!, t: t, tamil: _tamil, onSpeak: _speak),
+              if (_result != null)
+                _ResultCard(
+                  result: _result!,
+                  t: t,
+                  tamil: _tamil,
+                  onSpeak: _speak,
+                  onTellFamily: _tellFamily,
+                  familyName: _familyName,
+                ),
               if (_result == null) ...[
                 Text(t('try'), style: Theme.of(context).textTheme.titleSmall),
                 const SizedBox(height: 8),
@@ -339,12 +454,21 @@ class _HomePageState extends State<HomePage> {
 }
 
 class _ResultCard extends StatelessWidget {
-  const _ResultCard({required this.result, required this.t, required this.tamil, required this.onSpeak});
+  const _ResultCard({
+    required this.result,
+    required this.t,
+    required this.tamil,
+    required this.onSpeak,
+    required this.onTellFamily,
+    required this.familyName,
+  });
 
   final Analysis result;
   final String Function(String) t;
   final bool tamil;
   final VoidCallback onSpeak;
+  final VoidCallback onTellFamily;
+  final String familyName;
 
   @override
   Widget build(BuildContext context) {
@@ -419,6 +543,14 @@ class _ResultCard extends StatelessWidget {
             subtitle: Text(l.url, maxLines: 1, overflow: TextOverflow.ellipsis),
             trailing: Text('${(l.risk * 100).round()}%'),
           ),
+      ],
+      if (result.verdict != Verdict.safe) ...[
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          onPressed: onTellFamily,
+          icon: const Icon(Icons.sms_outlined),
+          label: Text(familyName.isEmpty ? t('tell_family') : '${t('tell_family')}: $familyName'),
+        ),
       ],
       if (result.verdict != Verdict.safe)
         Card(

@@ -1,8 +1,12 @@
 package com.scamshield.scamshield
 
+import android.Manifest
+import android.content.ComponentName
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.provider.Settings
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -31,6 +35,31 @@ class MainActivity : FlutterActivity() {
                 }
             }
         }
+        // Switch for automatic protection (ScamNotificationListener).
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "scamshield/protection").setMethodCallHandler { call, result ->
+            when (call.method) {
+                "isEnabled" -> result.success(listenerEnabled())
+                "openSettings" -> {
+                    startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+                    result.success(null)
+                }
+                "requestNotificationPermission" -> {
+                    if (Build.VERSION.SDK_INT >= 33 &&
+                        checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                    ) {
+                        requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
+                    }
+                    result.success(null)
+                }
+                else -> result.notImplemented()
+            }
+        }
+    }
+
+    private fun listenerEnabled(): Boolean {
+        val enabled = Settings.Secure.getString(contentResolver, "enabled_notification_listeners") ?: return false
+        val me = ComponentName(this, ScamNotificationListener::class.java)
+        return enabled.split(":").any { ComponentName.unflattenFromString(it) == me }
     }
 
     // The app was already open (launchMode singleTop) and received something new.

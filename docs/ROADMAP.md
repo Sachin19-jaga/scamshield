@@ -20,7 +20,7 @@
 - [ ] Run the int8 model in the app (onnxruntime) and measure size (MB) and speed (ms) on a real phone
 - [x] Receive text shared from WhatsApp / SMS, and from the text selection menu
 - [x] APK built by GitHub Actions (Smart App Control blocks local Flutter builds)
-- [ ] Read incoming SMS and WhatsApp notifications (NotificationListenerService)
+- [x] Automatic protection: checks WhatsApp / SMS / Telegram notifications on the phone and posts a Tamil/English warning
 
 ## Phase 3: Links, screenshots, voice (weeks 7–8)
 - [x] UPI QR checker: decodes upi://pay, warns that scanning always pays, flags refund/prize bait
@@ -35,7 +35,7 @@
 - [ ] Neo4j graph of scam types, tactics and domains, used to explain matches
 
 ## Phase 5: Trial and write-up (weeks 11–12)
-- [ ] Family alert for high-risk messages
+- [x] Family alert: "Tell family" opens a ready SMS to a saved contact (the user presses Send)
 - [ ] Rule and domain updates served from FastAPI on Azure
 - [ ] Trial with 20–30 users; record false alarms and misses
 - [ ] Final report, demo video, paper draft
