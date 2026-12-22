@@ -7,3 +7,4 @@ data/processed/
 # Real messages may contain personal data: never commit them.
 data/real/*.csv
 dist/
+keys/
