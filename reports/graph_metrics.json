@@ -1,0 +1,7 @@
+{
+  "scam_messages": 836,
+  "top1_accuracy": 0.8182,
+  "top2_accuracy": 0.8565,
+  "no_type_named": 0.0311,
+  "note": "templates held out; synthetic data only unless data/real/ has messages"
+}

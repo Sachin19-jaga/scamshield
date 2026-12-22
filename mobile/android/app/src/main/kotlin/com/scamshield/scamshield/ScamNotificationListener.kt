@@ -87,12 +87,25 @@ class ScamNotificationListener : NotificationListenerService() {
                     val r = result as? Map<*, *> ?: return
                     val verdict = r["verdict"] as? String ?: return
                     if (verdict == "scam" || verdict == "suspicious") {
-                        warn(sender, text, verdict, r["reason_ta"] as? String, r["reason_en"] as? String)
+                        warn(
+                            sender, text, verdict,
+                            label(r["type_ta"], r["reason_ta"]), label(r["type_en"], r["reason_en"]),
+                        )
                     }
                 }
                 override fun error(code: String, message: String?, details: Any?) {}
                 override fun notImplemented() {}
             })
+        }
+    }
+
+    /** "Digital arrest: Pressures you to stay on the call." (scam type is optional). */
+    private fun label(type: Any?, reason: Any?): String? {
+        val t = type as? String
+        val r = reason as? String
+        return when {
+            t != null && r != null -> "$t: $r"
+            else -> t ?: r
         }
     }
 

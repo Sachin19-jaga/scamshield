@@ -31,8 +31,14 @@
 - [x] Tamil voice warning (text-to-speech)
 
 ## Phase 4: Call guard and scam-pattern graph (weeks 9–10)
-- [ ] Speakerphone listening with faster-whisper → flag scam scripts as they happen
-- [ ] Neo4j graph of scam types, tactics and domains, used to explain matches
+- [x] Spoken scam-call rules (remote-access apps, "safe account", fake money-laundering case)
+- [x] Call Guard: speech to text → live scam check (Tamil / English), vibrates instead of speaking
+- [x] Finding: Android gives ordinary apps silence from the mic during a call, so the original
+      "same phone on speaker" plan cannot work. Call Guard is used on a second phone or after the call.
+- [x] Scam-pattern graph (scam type → tactics, weighted): names the scam type in the app, API and alerts.
+      Held-out-template accuracy on synthetic data: top-1 0.82, top-2 0.86
+- [x] Neo4j loader, Docker Compose and example Cypher queries (docs/GRAPH.md)
+- [ ] Load the graph into Neo4j and take screenshots for the report (needs Docker Desktop running)
 
 ## Phase 5: Trial and write-up (weeks 11–12)
 - [x] Family alert: "Tell family" opens a ready SMS to a saved contact (the user presses Send)

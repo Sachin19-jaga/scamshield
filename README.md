@@ -76,6 +76,24 @@ for the engine tests.
 and `dist/scamshield_colab.zip`. The notebook compares MuRIL and multilingual MiniLM with the baseline
 on the same held-out templates, then exports MiniLM to ONNX int8 for the phone.
 
+## Scam-pattern graph
+
+[scamshield/graph.py](scamshield/graph.py) links scam types to the tactics they use and names the
+likely scam type for a message ("Digital arrest", "UPI refund trap"…), in the API, the app and the
+automatic alerts. See [docs/GRAPH.md](docs/GRAPH.md) for building it, its accuracy and Neo4j queries.
+
+## App features
+
+| Feature | Notes |
+|---|---|
+| Check a message (paste, share, select text in any app) | On the phone, Tamil/English reasons, read aloud |
+| Automatic protection | Checks new WhatsApp / SMS / Telegram notifications; needs Notification access |
+| Screenshot check | ML Kit (English) + Tesseract (Tamil), on the phone |
+| UPI QR check | Camera or screenshot; warns that scanning a QR always pays |
+| Call Guard | Speech → live check. Android silences other apps' mic during calls, so use a second phone or check after the call |
+| Family alert | Opens a ready SMS to a saved contact; the user presses Send |
+| Scam type | "This looks like: Digital arrest" from the scam-pattern graph |
+
 ## Roadmap
 
 See [docs/ROADMAP.md](docs/ROADMAP.md).

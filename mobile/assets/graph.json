@@ -1,0 +1,351 @@
+{
+ "types": {
+  "kyc": {
+   "en": "Fake KYC update",
+   "ta": "போலி KYC புதுப்பிப்பு மோசடி",
+   "messages": 120
+  },
+  "upi_refund": {
+   "en": "UPI refund trap",
+   "ta": "UPI திருப்பி செலுத்தும் மோசடி",
+   "messages": 64
+  },
+  "electricity": {
+   "en": "Electricity disconnection threat",
+   "ta": "மின் இணைப்பு துண்டிப்பு மிரட்டல்",
+   "messages": 90
+  },
+  "digital_arrest": {
+   "en": "Digital arrest",
+   "ta": "டிஜிட்டல் கைது மோசடி",
+   "messages": 68
+  },
+  "job_task": {
+   "en": "Fake part-time job",
+   "ta": "போலி பகுதி நேர வேலை மோசடி",
+   "messages": 90
+  },
+  "lottery": {
+   "en": "Lottery / prize fee",
+   "ta": "பரிசு / லாட்டரி மோசடி",
+   "messages": 90
+  },
+  "courier": {
+   "en": "Fake courier fee",
+   "ta": "போலி கூரியர் கட்டண மோசடி",
+   "messages": 60
+  },
+  "loan": {
+   "en": "Instant loan app",
+   "ta": "உடனடி கடன் செயலி மோசடி",
+   "messages": 60
+  },
+  "otp_theft": {
+   "en": "OTP theft",
+   "ta": "OTP திருட்டு",
+   "messages": 46
+  },
+  "investment": {
+   "en": "Investment / stock tips",
+   "ta": "முதலீடு / பங்கு ஆலோசனை மோசடி",
+   "messages": 30
+  },
+  "family_impersonation": {
+   "en": "Family member on a new number",
+   "ta": "புது நம்பரில் குடும்பத்தினர் போல் மோசடி",
+   "messages": 90
+  },
+  "screen_share": {
+   "en": "Screen-sharing bank fraud",
+   "ta": "திரை பகிர்வு வங்கி மோசடி",
+   "messages": 28
+  }
+ },
+ "tactics": [
+  "account_block_threat",
+  "asks_otp",
+  "authority_arrest",
+  "bait_words",
+  "brand_misuse",
+  "call_officer",
+  "easy_money",
+  "fake_case_threat",
+  "many_hyphens",
+  "new_number_money",
+  "no_documents_loan",
+  "no_https",
+  "pin_to_receive",
+  "remote_access_app",
+  "safe_account_transfer",
+  "secrecy",
+  "shortener",
+  "stay_on_call",
+  "suspicious_tld",
+  "upfront_fee"
+ ],
+ "tactic_text": {
+  "account_block_threat": {
+   "en": "Threatens to block your account or cut a service very soon.",
+   "ta": "உங்கள் கணக்கு அல்லது சேவையை உடனே நிறுத்துவதாக மிரட்டுகிறது."
+  },
+  "asks_otp": {
+   "en": "Asks you to share an OTP. No bank or company will ever ask for your OTP.",
+   "ta": "OTP ஐ பகிரச் சொல்கிறது. எந்த வங்கியும் OTP கேட்காது."
+  },
+  "authority_arrest": {
+   "en": "Claims to be police or customs and threatens arrest. Real police never arrest anyone over a video call.",
+   "ta": "காவல்துறை என்று கூறி கைது செய்வதாக மிரட்டுகிறது. உண்மையான காவல்துறை வீடியோ அழைப்பில் கைது செய்வதில்லை."
+  },
+  "call_officer": {
+   "en": "Asks you to call an 'officer' on a personal number.",
+   "ta": "ஒரு தனிப்பட்ட எண்ணில் 'அதிகாரியை' அழைக்கச் சொல்கிறது."
+  },
+  "easy_money": {
+   "en": "Promises easy daily earnings or guaranteed returns.",
+   "ta": "எளிதான தினசரி வருமானம் அல்லது உறுதியான லாபம் தருவதாக கூறுகிறது."
+  },
+  "fake_case_threat": {
+   "en": "Claims your Aadhaar or account is linked to a crime such as money laundering. This is a common 'digital arrest' script.",
+   "ta": "உங்கள் ஆதார் அல்லது கணக்கு பண மோசடி போன்ற குற்றத்துடன் தொடர்புடையது என்று கூறுகிறது. இது பொதுவான 'டிஜிட்டல் கைது' மோசடி."
+  },
+  "new_number_money": {
+   "en": "Someone claims to be family on a new number and asks for money.",
+   "ta": "புது நம்பரிலிருந்து குடும்பத்தினர் போல பணம் கேட்கிறது."
+  },
+  "no_documents_loan": {
+   "en": "Offers an instant loan without documents, a common loan-app trap.",
+   "ta": "ஆவணங்கள் இல்லாமல் உடனடி கடன் தருவதாக கூறுகிறது."
+  },
+  "pin_to_receive": {
+   "en": "Asks you to enter your UPI PIN to receive money. A UPI PIN is only needed to send money, never to receive it.",
+   "ta": "பணம் பெற UPI PIN கேட்கிறது. பணம் அனுப்ப மட்டுமே PIN தேவை, பெற ஒருபோதும் தேவையில்லை."
+  },
+  "remote_access_app": {
+   "en": "Asks you to install a screen-sharing app or share your screen. This gives them control of your phone and bank.",
+   "ta": "திரை பகிர்வு செயலியை நிறுவச் சொல்கிறது. இதனால் உங்கள் போனும் வங்கியும் அவர்கள் கட்டுப்பாட்டில் போகும்."
+  },
+  "safe_account_transfer": {
+   "en": "Asks you to move money to a 'safe' or 'verification' account. No police, RBI or bank ever asks for this.",
+   "ta": "பணத்தை 'பாதுகாப்பான' அல்லது 'சரிபார்ப்பு' கணக்குக்கு மாற்றச் சொல்கிறது. காவல்துறை, RBI அல்லது வங்கி இதை ஒருபோதும் கேட்காது."
+  },
+  "secrecy": {
+   "en": "Tells you to keep it secret from your family or others.",
+   "ta": "குடும்பத்தினரிடம் சொல்ல வேண்டாம் என்று கூறுகிறது."
+  },
+  "stay_on_call": {
+   "en": "Pressures you to stay on the call.",
+   "ta": "அழைப்பை துண்டிக்க வேண்டாம் என்று அழுத்தம் கொடுக்கிறது."
+  },
+  "upfront_fee": {
+   "en": "Asks you to pay a fee before you get a prize, parcel or service.",
+   "ta": "பரிசு அல்லது பார்சல் பெற முன்கூட்டியே கட்டணம் கேட்கிறது."
+  }
+ },
+ "edges": [
+  {
+   "type": "courier",
+   "tactic": "upfront_fee",
+   "weight": 1.0
+  },
+  {
+   "type": "courier",
+   "tactic": "suspicious_tld",
+   "weight": 0.5833
+  },
+  {
+   "type": "courier",
+   "tactic": "bait_words",
+   "weight": 0.5333
+  },
+  {
+   "type": "courier",
+   "tactic": "brand_misuse",
+   "weight": 0.3667
+  },
+  {
+   "type": "courier",
+   "tactic": "many_hyphens",
+   "weight": 0.3167
+  },
+  {
+   "type": "courier",
+   "tactic": "shortener",
+   "weight": 0.3
+  },
+  {
+   "type": "digital_arrest",
+   "tactic": "secrecy",
+   "weight": 0.9265
+  },
+  {
+   "type": "digital_arrest",
+   "tactic": "stay_on_call",
+   "weight": 0.7353
+  },
+  {
+   "type": "digital_arrest",
+   "tactic": "authority_arrest",
+   "weight": 0.6618
+  },
+  {
+   "type": "digital_arrest",
+   "tactic": "fake_case_threat",
+   "weight": 0.3382
+  },
+  {
+   "type": "digital_arrest",
+   "tactic": "safe_account_transfer",
+   "weight": 0.3382
+  },
+  {
+   "type": "electricity",
+   "tactic": "account_block_threat",
+   "weight": 1.0
+  },
+  {
+   "type": "electricity",
+   "tactic": "call_officer",
+   "weight": 1.0
+  },
+  {
+   "type": "family_impersonation",
+   "tactic": "new_number_money",
+   "weight": 1.0
+  },
+  {
+   "type": "investment",
+   "tactic": "easy_money",
+   "weight": 1.0
+  },
+  {
+   "type": "investment",
+   "tactic": "bait_words",
+   "weight": 0.6
+  },
+  {
+   "type": "investment",
+   "tactic": "suspicious_tld",
+   "weight": 0.4333
+  },
+  {
+   "type": "investment",
+   "tactic": "many_hyphens",
+   "weight": 0.3667
+  },
+  {
+   "type": "investment",
+   "tactic": "brand_misuse",
+   "weight": 0.3333
+  },
+  {
+   "type": "investment",
+   "tactic": "shortener",
+   "weight": 0.2667
+  },
+  {
+   "type": "investment",
+   "tactic": "no_https",
+   "weight": 0.2
+  },
+  {
+   "type": "job_task",
+   "tactic": "easy_money",
+   "weight": 1.0
+  },
+  {
+   "type": "kyc",
+   "tactic": "account_block_threat",
+   "weight": 0.75
+  },
+  {
+   "type": "kyc",
+   "tactic": "suspicious_tld",
+   "weight": 0.6333
+  },
+  {
+   "type": "kyc",
+   "tactic": "bait_words",
+   "weight": 0.6
+  },
+  {
+   "type": "kyc",
+   "tactic": "brand_misuse",
+   "weight": 0.3083
+  },
+  {
+   "type": "kyc",
+   "tactic": "no_https",
+   "weight": 0.3083
+  },
+  {
+   "type": "kyc",
+   "tactic": "many_hyphens",
+   "weight": 0.25
+  },
+  {
+   "type": "kyc",
+   "tactic": "shortener",
+   "weight": 0.2333
+  },
+  {
+   "type": "loan",
+   "tactic": "no_documents_loan",
+   "weight": 1.0
+  },
+  {
+   "type": "loan",
+   "tactic": "suspicious_tld",
+   "weight": 0.55
+  },
+  {
+   "type": "loan",
+   "tactic": "bait_words",
+   "weight": 0.5167
+  },
+  {
+   "type": "loan",
+   "tactic": "brand_misuse",
+   "weight": 0.3333
+  },
+  {
+   "type": "loan",
+   "tactic": "shortener",
+   "weight": 0.2833
+  },
+  {
+   "type": "loan",
+   "tactic": "no_https",
+   "weight": 0.2667
+  },
+  {
+   "type": "loan",
+   "tactic": "many_hyphens",
+   "weight": 0.25
+  },
+  {
+   "type": "lottery",
+   "tactic": "upfront_fee",
+   "weight": 1.0
+  },
+  {
+   "type": "otp_theft",
+   "tactic": "asks_otp",
+   "weight": 1.0
+  },
+  {
+   "type": "screen_share",
+   "tactic": "remote_access_app",
+   "weight": 1.0
+  },
+  {
+   "type": "screen_share",
+   "tactic": "account_block_threat",
+   "weight": 0.5357
+  },
+  {
+   "type": "upi_refund",
+   "tactic": "pin_to_receive",
+   "weight": 1.0
+  }
+ ]
+}

@@ -1,62 +1,64 @@
 {
   "cv_held_out_templates": {
     "overall": {
-      "n": 1341,
-      "precision": 0.8506,
-      "recall": 0.7609,
-      "f1": 0.8033,
+      "n": 1399,
+      "precision": 0.8408,
+      "recall": 0.878,
+      "f1": 0.859,
       "confusion": {
-        "tn": 459,
-        "fp": 104,
-        "fn": 186,
-        "tp": 592
+        "tn": 424,
+        "fp": 139,
+        "fn": 102,
+        "tp": 734
       }
     },
     "system_flagged_suspicious_or_scam": {
-      "n": 1341,
-      "precision": 0.8683,
+      "n": 1399,
+      "precision": 0.8496,
       "recall": 1.0,
-      "f1": 0.9295
+      "f1": 0.9187
     },
     "system_verdict_scam": {
-      "n": 1341,
-      "precision": 0.9049,
-      "recall": 0.7095,
-      "f1": 0.7954
+      "n": 1399,
+      "precision": 0.9419,
+      "recall": 0.9115,
+      "f1": 0.9264
     },
     "by_language": {
       "en": {
-        "n": 643,
-        "precision": 0.8502,
-        "recall": 0.6069,
-        "f1": 0.7083
+        "n": 662,
+        "precision": 0.7994,
+        "recall": 0.7507,
+        "f1": 0.7743
       },
       "ta": {
-        "n": 404,
-        "precision": 0.8032,
-        "recall": 0.8197,
-        "f1": 0.8114
+        "n": 418,
+        "precision": 0.8403,
+        "recall": 0.968,
+        "f1": 0.8996
       },
       "tanglish": {
-        "n": 294,
-        "precision": 0.91,
-        "recall": 0.9681,
-        "f1": 0.9381
+        "n": 319,
+        "precision": 0.9048,
+        "recall": 1.0,
+        "f1": 0.95
       }
     },
     "missed_scam_categories": {
       "courier": "30/60",
-      "electricity": "66/90",
-      "job_task": "30/90",
-      "otp_theft": "30/44",
-      "upi_refund": "30/62"
+      "digital_arrest": "26/68",
+      "otp_theft": "16/46",
+      "upi_refund": "30/64"
     },
     "false_alarm_categories": {
-      "bill": "48/78",
-      "college": "7/64",
+      "bank_alert": "11/117",
+      "bank_notice": "14/14",
+      "bill": "46/76",
+      "college": "16/64",
       "delivery": "30/30",
-      "personal": "9/85",
-      "reminder": "10/40"
+      "job_genuine": "1/59",
+      "personal": "10/90",
+      "reminder": "11/41"
     }
   },
   "synthetic_trained_on_real": "no real messages yet: add CSVs to data/real/"

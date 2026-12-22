@@ -28,6 +28,8 @@ SCAM = [
     ("s_en_otp1", "otp_theft", "en", "Hello sir, I am calling from {bank} card department. An OTP has been sent to your number for reward points activation, please share it with me to avoid card blocking."),
     ("s_en_invest1", "investment", "en", "Join our VIP stock tips group and get 300% returns in 1 month. Guaranteed profit. Limited seats: {link}"),
     ("s_en_family1", "family_impersonation", "en", "Hi Amma, this is my new number. My phone broke. Urgently send Rs.{amount} to {upi}, I will explain later."),
+    ("s_en_arrest2", "digital_arrest", "en", "Sir this is {name} from CBI. Your Aadhaar is linked to a money laundering case. Stay on this video call and do not tell anyone. Transfer your savings to the RBI verification account for checking, it will be returned."),
+    ("s_en_screen1", "screen_share", "en", "Dear {bank} customer, your net banking is blocked. Install AnyDesk from Play Store and share the 9 digit code with our support team to unblock now."),
     # ---- Tamil ----
     ("s_ta_kyc1", "kyc", "ta", "அன்புள்ள வாடிக்கையாளரே, உங்கள் {bank} கணக்கு KYC புதுப்பிக்கப்படாததால் இன்று முடக்கப்படும். உடனே இந்த லிங்கில் PAN விவரங்களை புதுப்பிக்கவும்: {link}"),
     ("s_ta_eb1", "electricity", "ta", "மின் நுகர்வோரே, உங்கள் கடந்த மாத மின் கட்டணம் புதுப்பிக்கப்படவில்லை. இன்று இரவு 9.30 மணிக்கு மின் இணைப்பு துண்டிக்கப்படும். உடனே அதிகாரியை அழைக்கவும் {phone}"),
@@ -39,6 +41,7 @@ SCAM = [
     ("s_ta_loan1", "loan", "ta", "ஆவணங்கள் இல்லாமல் உடனடி கடன் ரூ.{amount}! இப்போதே செயலியைப் பதிவிறக்கவும் {link}"),
     ("s_ta_courier1", "courier", "ta", "உங்கள் பார்சல் முகவரி தவறாக உள்ளதால் டெலிவரி செய்ய முடியவில்லை. ரூ.{small} கட்டணம் செலுத்தி விவரங்களை புதுப்பிக்கவும்: {link}"),
     ("s_ta_family1", "family_impersonation", "ta", "அம்மா, இது என் புது நம்பர். என் போன் உடைந்துவிட்டது. அவசரமாக ரூ.{amount} {upi} க்கு அனுப்புங்கள், பிறகு சொல்கிறேன்."),
+    ("s_ta_arrest2", "digital_arrest", "ta", "நான் சிபிஐ அதிகாரி பேசுகிறேன். உங்கள் ஆதார் பண மோசடி வழக்கில் தவறாக பயன்படுத்தப்பட்டுள்ளது. இந்த அழைப்பை துண்டிக்க வேண்டாம். உங்கள் பணத்தை பாதுகாப்பான கணக்குக்கு மாற்றவும்."),
     # ---- Tanglish ----
     ("s_tg_kyc1", "kyc", "tanglish", "Ungal {bank} account KYC update pannala, inniku block aagidum. Udane intha link la PAN update pannunga {link}"),
     ("s_tg_eb1", "electricity", "tanglish", "Ungal current bill update aagala. Inniku night 9.30 ku current cut panniduvom. Udane officer ku call pannunga {phone}"),
@@ -47,6 +50,7 @@ SCAM = [
     ("s_tg_upi1", "upi_refund", "tanglish", "Ungalukku Rs.{amount} refund vanthirukku. Panam vaanga collect request open panni UPI PIN podunga"),
     ("s_tg_otp1", "otp_theft", "tanglish", "Sir naan {bank} card department la irunthu pesuren. Card block aagama irukka ungalukku vantha OTP sollunga"),
     ("s_tg_family1", "family_impersonation", "tanglish", "Amma idhu en puthu number. Phone odanjuduchu. Avasarama Rs.{amount} {upi} ku anuppunga, apram solren"),
+    ("s_tg_screen1", "screen_share", "tanglish", "Sir ungal {bank} net banking block aagiduchu. Play Store la AnyDesk install panni code sollunga, naanga udane unblock panrom"),
     ("s_tg_arrest1", "digital_arrest", "tanglish", "Naanga cyber crime police. Ungal per la drugs parcel pudichirukkom. Neenga digital arrest la irukeenga. Video call cut pannatheenga, family kitta sollatheenga"),
 ]
 

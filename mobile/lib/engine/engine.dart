@@ -39,6 +39,7 @@ class Analysis {
     required this.reasons,
     required this.links,
     this.upi,
+    this.scamTypes = const [],
   });
   final Verdict verdict;
   final double risk;
@@ -49,6 +50,52 @@ class Analysis {
 
   /// Set when the input was a UPI payment QR code.
   final UpiPayment? upi;
+
+  /// Known scam types this result looks like, best first (from the scam-pattern graph).
+  final List<ScamTypeMatch> scamTypes;
+}
+
+class ScamTypeMatch {
+  const ScamTypeMatch({required this.type, required this.en, required this.ta, required this.score, required this.shared});
+  final String type, en, ta;
+  final double score;
+  final List<String> shared;
+}
+
+/// Port of scamshield/graph.py `explain`: cosine similarity between the tactics
+/// found in a message and each scam type's weighted tactic profile.
+class ScamGraph {
+  ScamGraph(Map<String, dynamic> g)
+      : _names = {
+          for (final e in (g['types'] as Map<String, dynamic>).entries)
+            e.key: ((e.value['en'] as String), (e.value['ta'] as String)),
+        } {
+    for (final e in g['edges'] as List) {
+      (_profiles[e['type'] as String] ??= {})[e['tactic'] as String] = (e['weight'] as num).toDouble();
+    }
+  }
+
+  static const minScore = 0.35;
+  final Map<String, (String, String)> _names;
+  final Map<String, Map<String, double>> _profiles = {};
+
+  List<ScamTypeMatch> explain(Set<String> found, {int top = 2}) {
+    if (found.isEmpty) return const [];
+    final ranked = <ScamTypeMatch>[];
+    _profiles.forEach((type, profile) {
+      final shared = found.where(profile.containsKey).toList()..sort();
+      if (shared.isEmpty) return;
+      final dot = shared.fold<double>(0, (sum, t) => sum + profile[t]!);
+      final norm = math.sqrt(profile.values.fold<double>(0, (sum, w) => sum + w * w));
+      final score = dot / (norm * math.sqrt(found.length));
+      if (score >= minScore) {
+        final (en, ta) = _names[type]!;
+        ranked.add(ScamTypeMatch(type: type, en: en, ta: ta, score: score, shared: shared));
+      }
+    });
+    ranked.sort((a, b) => b.score != a.score ? b.score.compareTo(a.score) : a.type.compareTo(b.type));
+    return ranked.take(top).toList();
+  }
 }
 
 // ---------------------------------------------------------------- normalise
@@ -318,7 +365,7 @@ class LinkChecker {
 // ---------------------------------------------------------------- analyzer
 
 class ScamEngine {
-  ScamEngine._(this.normalizer, this.model, this.rules, this.links, this._cfg);
+  ScamEngine._(this.normalizer, this.model, this.rules, this.links, this._cfg, this.graph);
 
   /// Build from the JSON asset contents.
   factory ScamEngine.fromJson({
@@ -326,6 +373,7 @@ class ScamEngine {
     required String rulesJson,
     required String linksJson,
     required String normalizeJson,
+    String? graphJson,
   }) {
     final model = jsonDecode(modelJson) as Map<String, dynamic>;
     return ScamEngine._(
@@ -334,6 +382,7 @@ class ScamEngine {
       [for (final r in jsonDecode(rulesJson) as List) Rule(r as Map<String, dynamic>)],
       LinkChecker(jsonDecode(linksJson) as Map<String, dynamic>),
       model['analyzer'] as Map<String, dynamic>,
+      graphJson == null ? null : ScamGraph(jsonDecode(graphJson) as Map<String, dynamic>),
     );
   }
 
@@ -342,6 +391,7 @@ class ScamEngine {
   final List<Rule> rules;
   final LinkChecker links;
   final Map<String, dynamic> _cfg;
+  final ScamGraph? graph;
 
   double _c(String k) => (_cfg[k] as num).toDouble();
 
@@ -365,11 +415,19 @@ class ScamEngine {
             ? Verdict.suspicious
             : Verdict.safe;
 
+    // Same tactics as graph.py `tactics_of`: rule ids + signals of risky links.
+    final tactics = {
+      for (final r in hit) r.id,
+      for (final l in reports)
+        if (l.risk >= 0.3) ...l.reasons.map((r) => r.id),
+    };
+
     return Analysis(
       verdict: verdict,
       risk: risk,
       language: normalizer.detectLanguage(text),
       mlScore: ml,
+      scamTypes: graph?.explain(tactics) ?? const [],
       reasons: [
         for (final r in hit) Reason(source: 'tactic', id: r.id, en: r.en, ta: r.ta),
         for (final l in reports)

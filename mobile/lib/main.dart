@@ -48,6 +48,7 @@ const _strings = <String, (String, String)>{
   'safe': ('Looks safe. Still, never share your OTP or PIN.',
       'பாதுகாப்பானதாகத் தெரிகிறது. இருந்தாலும் OTP அல்லது PIN ஐ பகிர வேண்டாம்.'),
   'why': ('Why?', 'ஏன்?'),
+  'looks_like': ('This looks like', 'இது இதைப் போல் தெரிகிறது'),
   'links': ('Links in this message', 'இந்த செய்தியில் உள்ள லிங்குகள்'),
   'risk': ('Risk', 'அபாயம்'),
   'speak': ('Read aloud', 'சத்தமாக படி'),
@@ -538,6 +539,11 @@ class _ResultCard extends StatelessWidget {
         ),
         IconButton(tooltip: t('speak'), onPressed: onSpeak, icon: const Icon(Icons.volume_up)),
       ]),
+      if (result.verdict != Verdict.safe && result.scamTypes.isNotEmpty) ...[
+        const SizedBox(height: 8),
+        Text('${t('looks_like')}: ${tamil ? result.scamTypes.first.ta : result.scamTypes.first.en}',
+            style: textTheme.titleSmall!.copyWith(color: color)),
+      ],
       if (result.upi case final upi?) ...[
         const SizedBox(height: 8),
         Card(

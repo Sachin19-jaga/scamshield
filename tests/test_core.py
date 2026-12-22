@@ -119,3 +119,29 @@ def test_api(trained, monkeypatch):
         assert body["verdict"] in {"suspicious", "scam"}
         assert client.post("/check-link", json={"url": "http://sbi-kyc.xyz"}).json()["risk"] >= 0.3
         assert client.post("/analyze", json={"text": ""}).status_code == 422
+
+
+# ---------- scam-pattern graph ----------
+
+def test_graph_names_the_scam_type():
+    from scamshield.graph import build, explain, tactics_of
+    graph = build(pd.DataFrame(generate(per_template=10)))
+    text = "This is cyber crime police. A parcel with drugs in your name. Do not disconnect the call or tell your family."
+    ranked = explain(graph, tactics_of(text))
+    assert ranked and ranked[0]["type"] == "digital_arrest"
+    assert ranked[0]["ta"] and set(ranked[0]["shared"]) <= tactics_of(text)
+
+
+def test_graph_stays_quiet_without_tactics():
+    from scamshield.graph import build, explain
+    assert explain(build(pd.DataFrame(generate(per_template=5))), set()) == []
+
+
+def test_api_returns_scam_types(trained):
+    from backend import main
+    from scamshield.graph import build
+    with TestClient(main.app) as client:
+        main.state["model"] = trained
+        main.state["graph"] = build(pd.DataFrame(generate(per_template=10)))
+        body = client.post("/analyze", json={"text": "Install AnyDesk and share the code so we can unblock your net banking"}).json()
+        assert body["scam_types"][0]["type"] == "screen_share"

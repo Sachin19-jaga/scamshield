@@ -22,6 +22,7 @@ from scamshield import analyzer, links, model as m  # noqa: E402
 from scamshield import normalize as nz  # noqa: E402
 from scamshield.normalize import detect_language, normalize  # noqa: E402
 from scamshield.rules import RULES, match_rules  # noqa: E402
+from scamshield.graph import explain, tactics_of  # noqa: E402
 
 OUT = ROOT / "mobile" / "assets"
 
@@ -104,6 +105,12 @@ def main() -> None:
     }
     (OUT / "normalize.json").write_text(json.dumps(norm_cfg, ensure_ascii=False, indent=1), encoding="utf-8")
 
+    graph_path = ROOT / "models" / "scam_graph.json"
+    if not graph_path.exists():
+        raise SystemExit("Run `python -m scripts.build_graph` first")
+    graph = json.loads(graph_path.read_text(encoding="utf-8"))
+    (OUT / "graph.json").write_text(json.dumps(graph, ensure_ascii=False, indent=1), encoding="utf-8")
+
     seed = pd.read_csv(ROOT / "data" / "processed" / "seed.csv", encoding="utf-8")
     sample = seed.groupby("template_id").head(1)["text"].tolist()
     cases = []
@@ -119,6 +126,7 @@ def main() -> None:
                       for l in res["links"]],
             "risk": res["risk"],
             "verdict": res["verdict"],
+            "scam_types": [{"type": r["type"], "score": r["score"]} for r in explain(graph, tactics_of(text))],
         })
     (OUT / "golden.json").write_text(json.dumps(cases, ensure_ascii=False, indent=1), encoding="utf-8")
 

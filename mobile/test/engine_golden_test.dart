@@ -15,6 +15,7 @@ void main() {
     rulesJson: _asset('rules.json'),
     linksJson: _asset('links.json'),
     normalizeJson: _asset('normalize.json'),
+    graphJson: _asset('graph.json'),
   );
   final cases = (jsonDecode(_asset('golden.json')) as List).cast<Map<String, dynamic>>();
 
@@ -42,6 +43,11 @@ void main() {
       }
       expect(result.risk, closeTo((c['risk'] as num).toDouble(), 6e-4), reason: 'risk');
       expect(result.verdict.name, c['verdict'], reason: 'verdict');
+      final types = c['scam_types'] as List;
+      expect(result.scamTypes.map((t) => t.type).toList(), types.map((t) => t['type']).toList(), reason: 'scam types');
+      for (final (j, t) in types.indexed) {
+        expect(result.scamTypes[j].score, closeTo((t['score'] as num).toDouble(), 1e-4), reason: 'scam type score');
+      }
     });
   }
 }

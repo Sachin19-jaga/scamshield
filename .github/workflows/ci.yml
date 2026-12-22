@@ -15,6 +15,7 @@ jobs:
           python-version: "3.11"
       - run: pip install -r requirements.txt
       - run: python scripts/generate_seed.py
+      - run: python scripts/train_baseline.py && python -m scripts.build_graph
       - run: python -m pytest -q
 
   android:

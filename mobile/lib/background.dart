@@ -11,6 +11,7 @@ Future<ScamEngine> loadEngine() async {
     rulesJson: await a('rules.json'),
     linksJson: await a('links.json'),
     normalizeJson: await a('normalize.json'),
+    graphJson: await a('graph.json'),
   );
 }
 
@@ -20,6 +21,8 @@ Map<String, Object?> summarize(Analysis r) => {
       'risk': r.risk,
       'reason_ta': r.reasons.isEmpty ? null : r.reasons.first.ta,
       'reason_en': r.reasons.isEmpty ? null : r.reasons.first.en,
+      'type_ta': r.scamTypes.isEmpty ? null : r.scamTypes.first.ta,
+      'type_en': r.scamTypes.isEmpty ? null : r.scamTypes.first.en,
     };
 
 /// Entry point for the background engine started by ScamNotificationListener.kt.

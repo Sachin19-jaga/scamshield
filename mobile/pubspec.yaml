@@ -73,6 +73,7 @@ flutter:
     - assets/rules.json
     - assets/links.json
     - assets/normalize.json
+    - assets/graph.json
     # Tesseract models for Tamil screenshots (tessdata_fast; see assets/tessdata_config.json).
     - assets/tessdata_config.json
     - assets/tessdata/tam.traineddata
