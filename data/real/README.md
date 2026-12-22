@@ -31,3 +31,17 @@ Target: at least 300 scam + 300 safe, spread across all three languages.
   (replace them with something like `Priya` / `XX1234`).
 - Get permission before using anyone's messages.
 - This folder's CSVs are git-ignored: don't publish raw personal messages.
+
+## Public web data (committed)
+
+`web_*.csv` hold messages copied word for word from public sources, each row with its `url`:
+
+| File | Rows | From |
+|---|---|---|
+| `web_scam_en.csv` | 75 scam | Indian news reports, consumer forums, PIB Fact Check, police and bank advisories |
+| `web_scam_ta.csv` | 28 scam (25 Tamil script) | Tamil fact-check sites (Fact Crescendo, YouTurn, Newschecker, Newsmeter) and news |
+| `web_safe.csv` | 345 safe | PennyWise tracker test SMS (AGPL-3.0, real Indian bank formats, anonymised), India Spam SMS Classification (MIT), UCI SMS Spam Collection (CC BY 4.0) |
+
+Limits to state with any result: few scam messages (31 in the 30% test split), no real
+Tanglish scams anywhere on the web, scam types skewed to KYC/jobs/lottery/EB bill, and the
+bank alerts are developer-anonymised samples rather than raw inbox messages.

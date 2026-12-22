@@ -6,5 +6,7 @@ models/
 data/processed/
 # Real messages may contain personal data: never commit them.
 data/real/*.csv
+# Public web-collected messages (news, fact-checks, licensed datasets) are safe to commit.
+!data/real/web_*.csv
 dist/
 keys/

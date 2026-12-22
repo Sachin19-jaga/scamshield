@@ -1,63 +1,111 @@
 {
   "cv_held_out_templates": {
     "overall": {
-      "n": 1516,
-      "precision": 0.837,
-      "recall": 0.9768,
-      "f1": 0.9015,
+      "n": 1964,
+      "precision": 0.9267,
+      "recall": 0.8908,
+      "f1": 0.9084,
       "confusion": {
-        "tn": 440,
-        "fp": 172,
-        "fn": 21,
-        "tp": 883
+        "tn": 886,
+        "fp": 71,
+        "fn": 110,
+        "tp": 897
       }
     },
     "system_flagged_suspicious_or_scam": {
-      "n": 1516,
-      "precision": 0.8346,
-      "recall": 0.9989,
-      "f1": 0.9094
+      "n": 1964,
+      "precision": 0.9144,
+      "recall": 0.9871,
+      "f1": 0.9494
     },
     "system_verdict_scam": {
-      "n": 1516,
-      "precision": 0.9585,
-      "recall": 0.9458,
-      "f1": 0.9521
+      "n": 1964,
+      "precision": 0.9857,
+      "recall": 0.8898,
+      "f1": 0.9353
     },
     "by_language": {
       "en": {
-        "n": 662,
-        "precision": 0.7671,
-        "recall": 0.9523,
-        "f1": 0.8497
+        "n": 1072,
+        "precision": 0.9039,
+        "recall": 0.7648,
+        "f1": 0.8286
       },
       "ta": {
-        "n": 508,
-        "precision": 0.8783,
+        "n": 533,
+        "precision": 0.9061,
         "recall": 1.0,
-        "f1": 0.9352
+        "f1": 0.9507
       },
       "tanglish": {
-        "n": 346,
-        "precision": 0.9132,
+        "n": 359,
+        "precision": 1.0,
         "recall": 0.9866,
-        "f1": 0.9485
+        "f1": 0.9933
       }
     },
     "missed_scam_categories": {
+      "credit_card_due": "1/1",
+      "dating_premium_call": "1/1",
       "digital_arrest": "18/75",
-      "investment": "1/34",
+      "family_impersonation": "30/90",
+      "free_gift_offer": "1/1",
+      "free_recharge_offer": "1/2",
+      "govt_scheme": "1/18",
+      "govt_scheme_credit": "1/1",
+      "investment": "31/34",
+      "loan": "1/64",
+      "loan_scam": "1/1",
+      "lottery_prize": "1/12",
+      "lottery_prize_hinglish": "1/3",
+      "malicious_apk_invite_hinglish": "1/1",
       "new_number": "1/5",
-      "otp": "1/4"
+      "otp_theft": "16/46",
+      "part_time_job": "2/10",
+      "traffic_echallan": "1/3"
     },
     "false_alarm_categories": {
-      "bank_alert": "60/122",
+      "bank_alert": "2/304",
       "bank_notice": "14/14",
-      "bill": "46/80",
-      "delivery": "31/33",
+      "bill": "25/88",
+      "delivery": "20/33",
       "govt": "1/3",
-      "personal": "20/115"
+      "personal": "8/253",
+      "telecom": "1/4"
     }
   },
-  "synthetic_trained_on_real": "no real messages yet: add CSVs to data/real/"
+  "real_test_before": {
+    "n": 135,
+    "precision": 0.5283,
+    "recall": 0.9032,
+    "f1": 0.6667,
+    "per_language_f1": {
+      "en": 0.629,
+      "ta": 0.857,
+      "tanglish": 0.0
+    },
+    "test_messages": {
+      "scam": 31,
+      "safe": 104
+    }
+  },
+  "real_test_after": {
+    "n": 135,
+    "precision": 1.0,
+    "recall": 0.9355,
+    "f1": 0.9667,
+    "per_language_f1": {
+      "en": 0.955,
+      "ta": 1.0,
+      "tanglish": 0.0
+    },
+    "test_messages": {
+      "scam": 31,
+      "safe": 104
+    }
+  },
+  "real_split": {
+    "train": 313,
+    "test": 135
+  }
 }
