@@ -9,6 +9,7 @@ import android.os.Build
 import android.provider.Telephony
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
+import android.util.Log
 import io.flutter.FlutterInjector
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.dart.DartExecutor
@@ -28,7 +29,9 @@ class ScamNotificationListener : NotificationListenerService() {
     private var channel: MethodChannel? = null
     private var dartReady = false
     private val queue = ArrayDeque<Pair<String, String>>() // (sender, text) waiting for Dart
-    private val recent = ArrayDeque<Int>() // hashes of recently checked texts
+    // Text hash -> when it was last checked. Messaging apps repost the same
+    // notification several times within seconds; a later resend is checked again.
+    private val recent = LinkedHashMap<Int, Long>()
 
     override fun onNotificationPosted(sbn: StatusBarNotification) {
         if (sbn.packageName == packageName || sbn.packageName !in watchedPackages()) return
@@ -38,11 +41,14 @@ class ScamNotificationListener : NotificationListenerService() {
         val text = (extras.getCharSequence(Notification.EXTRA_BIG_TEXT)
             ?: extras.getCharSequence(Notification.EXTRA_TEXT))?.toString()?.trim().orEmpty()
         if (text.length < 8 || SUMMARY.matches(text)) return
-        // Messaging apps repost the same notification; check each text once.
+        val now = System.currentTimeMillis()
         val hash = text.hashCode()
-        if (hash in recent) return
-        recent.addLast(hash)
-        if (recent.size > 100) recent.removeFirst()
+        val last = recent[hash]
+        if (last != null && now - last < REPOST_WINDOW_MS) return
+        recent.remove(hash)
+        recent[hash] = now
+        if (recent.size > 100) recent.remove(recent.keys.first())
+        Log.d(TAG, "checking a ${sbn.packageName} message (${text.length} chars)")
 
         val sender = extras.getCharSequence(Notification.EXTRA_TITLE)?.toString().orEmpty()
         queue.addLast(sender to text)
@@ -86,6 +92,7 @@ class ScamNotificationListener : NotificationListenerService() {
                 override fun success(result: Any?) {
                     val r = result as? Map<*, *> ?: return
                     val verdict = r["verdict"] as? String ?: return
+                    Log.d(TAG, "verdict=$verdict risk=${r["risk"]}")
                     if (verdict == "scam" || verdict == "suspicious") {
                         warn(
                             sender, text, verdict,
@@ -93,7 +100,9 @@ class ScamNotificationListener : NotificationListenerService() {
                         )
                     }
                 }
-                override fun error(code: String, message: String?, details: Any?) {}
+                override fun error(code: String, message: String?, details: Any?) {
+                    Log.w(TAG, "detector error: $code $message")
+                }
                 override fun notImplemented() {}
             })
         }
@@ -157,6 +166,8 @@ class ScamNotificationListener : NotificationListenerService() {
 
     companion object {
         const val ALERT_CHANNEL = "scam_alerts"
+        private const val TAG = "ScamShield"
+        private const val REPOST_WINDOW_MS = 60_000L
         private val WATCHED = setOf(
             "com.whatsapp", "com.whatsapp.w4b", "org.telegram.messenger",
             "com.google.android.apps.messaging", "com.samsung.android.messaging",
