@@ -1,0 +1,40 @@
+name: Fine-tune transformers (CPU)
+
+# Runs the Colab notebook's cells (scripts/finetune_ci.py) on a GitHub CPU runner.
+# Start it from the Actions tab or `gh workflow run finetune.yml` (fast=true for a smoke test).
+on:
+  workflow_dispatch:
+    inputs:
+      fast:
+        description: "Smoke test: small sample, 1 epoch"
+        type: boolean
+        default: false
+
+jobs:
+  finetune:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install (CPU-only PyTorch)
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r requirements.txt transformers onnx onnxruntime onnxscript
+      - run: python scripts/generate_seed.py
+      - name: Fine-tune and evaluate
+        env:
+          FAST: ${{ inputs.fast && '1' || '' }}
+          HF_HUB_DISABLE_PROGRESS_BARS: "1"
+        run: python scripts/finetune_ci.py 2>&1 | tee finetune.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: finetune-results
+          path: |
+            finetune.log
+            export/results.json
+            export/minilm_int8.onnx
+            export/tokenizer/

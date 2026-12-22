@@ -3,7 +3,7 @@
   "text": "Dear customer, your HDFC account will be blocked today due to incomplete KYC. Update your PAN immediately: https://indiapostsecure.com",
   "normalized": "dear customer, your hdfc account will be blocked today due to incomplete kyc. update your pan immediately: <url>",
   "language": "en",
-  "ml_score": 0.9867358054313989,
+  "ml_score": 0.9853117448974694,
   "rules": [
    "account_block_threat"
   ],
@@ -34,7 +34,7 @@
   "text": "IOB ALERT: Your KYC has expired. Click http://kyc-support.live/fx9z to avoid suspension of your account within 12 hours.",
   "normalized": "iob alert: your kyc has expired. click <url> to avoid suspension of your account within 12 hours.",
   "language": "en",
-  "ml_score": 0.9823071509142923,
+  "ml_score": 0.9803545107046401,
   "rules": [],
   "links": [
    {
@@ -47,7 +47,7 @@
     ]
    }
   ],
-  "risk": 0.989,
+  "risk": 0.988,
   "verdict": "scam",
   "scam_types": [
    {
@@ -64,12 +64,12 @@
   "text": "You have received a refund of Rs.15,000. To accept, open the collect request and enter your UPI PIN. Ref 036915594284",
   "normalized": "you have received a refund of <money> . to accept, open the collect request and enter your upi pin. ref <num>",
   "language": "en",
-  "ml_score": 0.975931286823232,
+  "ml_score": 0.9764562071646969,
   "rules": [
    "pin_to_receive"
   ],
   "links": [],
-  "risk": 0.984,
+  "risk": 0.985,
   "verdict": "scam",
   "scam_types": [
    {
@@ -82,13 +82,13 @@
   "text": "Dear consumer, your electricity power will be disconnected tonight at 9.30 PM because your previous month bill was not updated.  Please immediately contact our officer +91 9351484685",
   "normalized": "dear consumer, your electricity power will be disconnected tonight at 9.30 pm because your previous month bill was not updated. please immediately contact our officer <phone>",
   "language": "en",
-  "ml_score": 0.9824835596367206,
+  "ml_score": 0.9811454934132802,
   "rules": [
    "account_block_threat",
    "call_officer"
   ],
   "links": [],
-  "risk": 0.993,
+  "risk": 0.992,
   "verdict": "scam",
   "scam_types": [
    {
@@ -105,7 +105,7 @@
   "text": "This is Mumbai Cyber Crime. A parcel in your name with illegal drugs was seized by customs. You are under digital arrest. Do not disconnect the video call or tell your family. Call +91 9924082226",
   "normalized": "this is mumbai cyber crime. a parcel in your name with illegal drugs was seized by customs. you are under digital arrest. do not disconnect the video call or tell your family. call <phone>",
   "language": "en",
-  "ml_score": 0.9826444897929956,
+  "ml_score": 0.9810839297998919,
   "rules": [
    "secrecy",
    "stay_on_call",
@@ -125,12 +125,12 @@
   "text": "hi, we are hiring part-time. earn rs.1,250 daily by liking youtube videos. contact hr on whatsapp 6617893206 👍",
   "normalized": "hi, we are hiring part-time. earn <money> daily by liking youtube videos. contact hr on whatsapp <phone> 👍",
   "language": "en",
-  "ml_score": 0.980839379108312,
+  "ml_score": 0.980409038927087,
   "rules": [
    "easy_money"
   ],
   "links": [],
-  "risk": 0.988,
+  "risk": 0.987,
   "verdict": "scam",
   "scam_types": [
    {
@@ -147,7 +147,7 @@
   "text": "Congratulations! Your mobile number has won Rs.2,999 in the Customer Reward Draw.  To claim, pay processing fee Rs.1999 to kumar924@axl",
   "normalized": "congratulations! your mobile number has won <money> in the customer reward draw. to claim, pay processing fee <money> to <upi>",
   "language": "en",
-  "ml_score": 0.9894079893256387,
+  "ml_score": 0.9888251292319071,
   "rules": [
    "upfront_fee"
   ],
@@ -169,7 +169,7 @@
   "text": "India Post: Your package could not be delivered due to incomplete address. Update details and pay Rs.99 redelivery fee: http://icici-secure.site/yRhY pls",
   "normalized": "india post: your package could not be delivered due to incomplete address. update details and pay <money> redelivery fee: <url> pls",
   "language": "en",
-  "ml_score": 0.9740608344581747,
+  "ml_score": 0.9747653092217482,
   "rules": [
    "upfront_fee"
   ],
@@ -202,7 +202,7 @@
   "text": "Pre-approved instant loan of Rs.2,500,000 without documents! Download app now www.icici-login-91.click. Offer valid 2 hours only.",
   "normalized": "pre-approved instant loan of <money> without documents! download app now <url> offer valid 2 hours only.",
   "language": "en",
-  "ml_score": 0.9808202575932907,
+  "ml_score": 0.9806263387694125,
   "rules": [
    "no_documents_loan"
   ],
@@ -235,12 +235,12 @@
   "text": "Hello sir, I am calling from Indian Bank card department. An OTP has been sent to your number for reward points activation, please share it with me to avoid card blocking.",
   "normalized": "hello sir, i am calling from indian bank card department. an otp has been sent to your number for reward points activation, please share it with me to avoid card blocking.",
   "language": "en",
-  "ml_score": 0.9590796391637987,
+  "ml_score": 0.9533895034351841,
   "rules": [
    "asks_otp"
   ],
   "links": [],
-  "risk": 0.973,
+  "risk": 0.97,
   "verdict": "scam",
   "scam_types": [
    {
@@ -253,7 +253,7 @@
   "text": "Join our VIP stock tips group and get 300% returns in 1 month. Guaranteed profit. Limited seats: https://sbirefund.xyz",
   "normalized": "join our vip stock tips group and get 300% returns in 1 month. guaranteed profit. limited seats: <url>",
   "language": "en",
-  "ml_score": 0.9814023486746625,
+  "ml_score": 0.9816252117165468,
   "rules": [
    "easy_money"
   ],
@@ -285,7 +285,7 @@
   "text": "Hi Amma, this is my new number. My phone broke. Urgently send Rs.15,000 to refund945@okaxis, I will explain later.",
   "normalized": "hi amma, this is my new number. my phone broke. urgently send <money> to <upi> , i will explain later.",
   "language": "en",
-  "ml_score": 0.9825731170349736,
+  "ml_score": 0.9823929788475293,
   "rules": [
    "new_number_money"
   ],
@@ -303,7 +303,7 @@
   "text": "Sir this is Divya from CBI. Your Aadhaar is linked to a money laundering case. Stay on this video call and do not tell anyone. Transfer your savings to the RBI verification account for checking, it will be returned.",
   "normalized": "sir this is divya from cbi. your aadhaar is linked to a money laundering case. stay on this video call and do not tell anyone. transfer your savings to the rbi verification account for checking, it will be returned.",
   "language": "en",
-  "ml_score": 0.9639368377027333,
+  "ml_score": 0.9628358491208837,
   "rules": [
    "secrecy",
    "safe_account_transfer",
@@ -323,7 +323,7 @@
   "text": "Dear IOB customer, your net banking is blocked. Install AnyDesk from Play Store and share the 9 digit code with our support team to unblock now. !!",
   "normalized": "dear iob customer, your net banking is blocked. install anydesk from play store and share the 9 digit code with our support team to unblock now. !!",
   "language": "en",
-  "ml_score": 0.9657743978323744,
+  "ml_score": 0.9654248862056506,
   "rules": [
    "remote_access_app"
   ],
@@ -341,7 +341,7 @@
   "text": "அன்புள்ள வாடிக்கையாளரே, உங்கள் HDFC கணக்கு KYC புதுப்பிக்கப்படாததால் இன்று முடக்கப்படும். உடனே இந்த லிங்கில் PAN விவரங்களை புதுப்பிக்கவும்: www.bank-support-21.in",
   "normalized": "அன்புள்ள வாடிக்கையாளரே, உங்கள் hdfc கணக்கு kyc புதுப்பிக்கப்படாததால் இன்று முடக்கப்படும். உடனே இந்த லிங்கில் pan விவரங்களை புதுப்பிக்கவும்: <url>",
   "language": "ta",
-  "ml_score": 0.9849715621324574,
+  "ml_score": 0.9879298263629345,
   "rules": [
    "account_block_threat"
   ],
@@ -354,7 +354,7 @@
     ]
    }
   ],
-  "risk": 0.991,
+  "risk": 0.993,
   "verdict": "scam",
   "scam_types": [
    {
@@ -371,13 +371,13 @@
   "text": "மின் நுகர்வோரே, உங்கள் கடந்த மாத மின் கட்டணம் புதுப்பிக்கப்படவில்லை.  இன்று இரவு 9.30 மணிக்கு மின் இணைப்பு துண்டிக்கப்படும். உடனே அதிகாரியை அழைக்கவும் +91 8061386748",
   "normalized": "மின் நுகர்வோரே, உங்கள் கடந்த மாத மின் கட்டணம் புதுப்பிக்கப்படவில்லை. இன்று இரவு 9.30 மணிக்கு மின் இணைப்பு துண்டிக்கப்படும். உடனே அதிகாரியை அழைக்கவும் <phone>",
   "language": "ta",
-  "ml_score": 0.9788115413246257,
+  "ml_score": 0.9809440100483822,
   "rules": [
    "account_block_threat",
    "call_officer"
   ],
   "links": [],
-  "risk": 0.991,
+  "risk": 0.992,
   "verdict": "scam",
   "scam_types": [
    {
@@ -394,12 +394,12 @@
   "text": "வாழ்த்துக்கள்! உங்கள் எண்ணுக்கு ரூ.1,250 பரிசு விழுந்துள்ளது. பரிசைப் பெற செயலாக்க கட்டணம் ரூ.999 ஐ agent901@ybl க்கு அனுப்பவும்.",
   "normalized": "வாழ்த்துக்கள்! உங்கள் எண்ணுக்கு <money> பரிசு விழுந்துள்ளது. பரிசைப் பெற செயலாக்க கட்டணம் <money> ஐ <upi> க்கு அனுப்பவும்.",
   "language": "ta",
-  "ml_score": 0.9842114646664101,
+  "ml_score": 0.9878451223692387,
   "rules": [
    "upfront_fee"
   ],
   "links": [],
-  "risk": 0.99,
+  "risk": 0.992,
   "verdict": "scam",
   "scam_types": [
    {
@@ -416,12 +416,12 @@
   "text": "வீட்டிலிருந்தே பகுதி நேர வேலை! தினமும் ரூ.5,000 சம்பாதிக்கலாம். வாட்ஸ்அப்பில் தொடர்பு கொள்ளவும் +91 6232806253",
   "normalized": "வீட்டிலிருந்தே பகுதி நேர வேலை! தினமும் <money> சம்பாதிக்கலாம். வாட்ஸ்அப்பில் தொடர்பு கொள்ளவும் <phone>",
   "language": "ta",
-  "ml_score": 0.980450755812789,
+  "ml_score": 0.9819933434391438,
   "rules": [
    "easy_money"
   ],
   "links": [],
-  "risk": 0.987,
+  "risk": 0.988,
   "verdict": "scam",
   "scam_types": [
    {
@@ -438,14 +438,14 @@
   "text": "நாங்கள் சைபர் கிரைம் காவல்துறையிலிருந்து பேசுகிறோம். உங்கள் பெயரில் போதைப்பொருள் பார்சல் பிடிபட்டுள்ளது. நீங்கள் டிஜிட்டல் கைதில் உள்ளீர்கள். வீடியோ அழைப்பை துண்டிக்க வேண்டாம், குடும்பத்தினரிடம் சொல்ல வேண்டாம்.",
   "normalized": "நாங்கள் சைபர் கிரைம் காவல்துறையிலிருந்து பேசுகிறோம். உங்கள் பெயரில் போதைப்பொருள் பார்சல் பிடிபட்டுள்ளது. நீங்கள் டிஜிட்டல் கைதில் உள்ளீர்கள். வீடியோ அழைப்பை துண்டிக்க வேண்டாம், குடும்பத்தினரிடம் சொல்ல வேண்டாம்.",
   "language": "ta",
-  "ml_score": 0.9463314299659311,
+  "ml_score": 0.9506206172555753,
   "rules": [
    "secrecy",
    "stay_on_call",
    "authority_arrest"
   ],
   "links": [],
-  "risk": 0.985,
+  "risk": 0.986,
   "verdict": "scam",
   "scam_types": [
    {
@@ -458,12 +458,12 @@
   "text": "உங்களுக்கு ரூ.9,999 திருப்பி அனுப்பப்பட்டுள்ளது.  பணத்தைப் பெற கலெக்ட் கோரிக்கையைத் திறந்து உங்கள் UPI PIN ஐ உள்ளிடவும்.",
   "normalized": "உங்களுக்கு <money> திருப்பி அனுப்பப்பட்டுள்ளது. பணத்தைப் பெற கலெக்ட் கோரிக்கையைத் திறந்து உங்கள் upi pin ஐ உள்ளிடவும்.",
   "language": "ta",
-  "ml_score": 0.9677728424842393,
+  "ml_score": 0.9733116537058677,
   "rules": [
    "pin_to_receive"
   ],
   "links": [],
-  "risk": 0.979,
+  "risk": 0.983,
   "verdict": "scam",
   "scam_types": [
    {
@@ -476,7 +476,7 @@
   "text": "வணக்கம், நான் Kotak வங்கியிலிருந்து பேசுகிறேன். உங்கள் கார்டு முடக்கப்படாமல் இருக்க உங்களுக்கு வந்த OTP ஐ என்னிடம் சொல்லுங்கள்.",
   "normalized": "வணக்கம், நான் kotak வங்கியிலிருந்து பேசுகிறேன். உங்கள் கார்டு முடக்கப்படாமல் இருக்க உங்களுக்கு வந்த otp ஐ என்னிடம் சொல்லுங்கள்.",
   "language": "ta",
-  "ml_score": 0.9582883854626748,
+  "ml_score": 0.9588291078642459,
   "rules": [
    "asks_otp"
   ],
@@ -494,7 +494,7 @@
   "text": "ஆவணங்கள் இல்லாமல் உடனடி கடன் ரூ.2,500,000! இப்போதே செயலியைப் பதிவிறக்கவும் www.sbi-refund-15.com",
   "normalized": "ஆவணங்கள் இல்லாமல் உடனடி கடன் <money> ! இப்போதே செயலியைப் பதிவிறக்கவும் <url>",
   "language": "ta",
-  "ml_score": 0.9822768122242217,
+  "ml_score": 0.9841608431432497,
   "rules": [
    "no_documents_loan"
   ],
@@ -509,7 +509,7 @@
     ]
    }
   ],
-  "risk": 0.995,
+  "risk": 0.996,
   "verdict": "scam",
   "scam_types": [
    {
@@ -526,7 +526,7 @@
   "text": "உங்கள் பார்சல் முகவரி தவறாக உள்ளதால் டெலிவரி செய்ய முடியவில்லை. ரூ.99 கட்டணம் செலுத்தி விவரங்களை புதுப்பிக்கவும்: www.sbi-login-09.site",
   "normalized": "உங்கள் பார்சல் முகவரி தவறாக உள்ளதால் டெலிவரி செய்ய முடியவில்லை. <money> கட்டணம் செலுத்தி விவரங்களை புதுப்பிக்கவும்: <url>",
   "language": "ta",
-  "ml_score": 0.9847475133888618,
+  "ml_score": 0.9848042937982748,
   "rules": [
    "upfront_fee"
   ],
@@ -559,12 +559,12 @@
   "text": "அம்மா, இது என் புது நம்பர். என் போன் உடைந்துவிட்டது. அவசரமாக ரூ.125,000 kumar572@axl க்கு அனுப்புங்கள், பிறகு சொல்கிறேன்.",
   "normalized": "அம்மா, இது என் புது நம்பர். என் போன் உடைந்துவிட்டது. அவசரமாக <money> <upi> க்கு அனுப்புங்கள், பிறகு சொல்கிறேன்.",
   "language": "ta",
-  "ml_score": 0.9789174660024084,
+  "ml_score": 0.9809629610859967,
   "rules": [
    "new_number_money"
   ],
   "links": [],
-  "risk": 0.986,
+  "risk": 0.988,
   "verdict": "scam",
   "scam_types": [
    {
@@ -577,14 +577,14 @@
   "text": "நான் சிபிஐ அதிகாரி பேசுகிறேன். உங்கள் ஆதார் பண மோசடி வழக்கில் தவறாக பயன்படுத்தப்பட்டுள்ளது. இந்த அழைப்பை துண்டிக்க வேண்டாம். உங்கள் பணத்தை பாதுகாப்பான கணக்குக்கு மாற்றவும்.",
   "normalized": "நான் சிபிஐ அதிகாரி பேசுகிறேன். உங்கள் ஆதார் பண மோசடி வழக்கில் தவறாக பயன்படுத்தப்பட்டுள்ளது. இந்த அழைப்பை துண்டிக்க வேண்டாம். உங்கள் பணத்தை பாதுகாப்பான கணக்குக்கு மாற்றவும்.",
   "language": "ta",
-  "ml_score": 0.9259119041823373,
+  "ml_score": 0.9533878913357182,
   "rules": [
    "stay_on_call",
    "safe_account_transfer",
    "fake_case_threat"
   ],
   "links": [],
-  "risk": 0.98,
+  "risk": 0.987,
   "verdict": "scam",
   "scam_types": [
    {
@@ -597,7 +597,7 @@
   "text": "Ungal Kotak account KYC update pannala, inniku block aagidum.  Udane intha link la PAN update pannunga https://refundkycupdate.top",
   "normalized": "ungal kotak account kyc update pannala, inniku block aagidum. udane intha link la pan update pannunga <url>",
   "language": "tanglish",
-  "ml_score": 0.9887202271918252,
+  "ml_score": 0.989452475299149,
   "rules": [
    "account_block_threat"
   ],
@@ -611,7 +611,7 @@
     ]
    }
   ],
-  "risk": 0.995,
+  "risk": 0.996,
   "verdict": "scam",
   "scam_types": [
    {
@@ -628,13 +628,13 @@
   "text": "ungal current bill update aagala. inniku night 9.30 ku current cut panniduvom. udane officer ku call pannunga 9813145394",
   "normalized": "ungal current bill update aagala. inniku night 9.30 ku current cut panniduvom. udane officer ku call pannunga <phone>",
   "language": "tanglish",
-  "ml_score": 0.9807907961959632,
+  "ml_score": 0.9797833095502481,
   "rules": [
    "account_block_threat",
    "call_officer"
   ],
   "links": [],
-  "risk": 0.992,
+  "risk": 0.991,
   "verdict": "scam",
   "scam_types": [
    {
@@ -651,7 +651,7 @@
   "text": "Veetla irunthe part time job! Daily Rs.2,500,000 sambathikalam.  WhatsApp la contact pannunga 7756104086 !!",
   "normalized": "veetla irunthe part time job! daily <money> sambathikalam. whatsapp la contact pannunga <phone> !!",
   "language": "tanglish",
-  "ml_score": 0.9853375143851367,
+  "ml_score": 0.985372951619199,
   "rules": [
    "easy_money"
   ],
@@ -673,7 +673,7 @@
   "text": "Congrats! Ungal number ku Rs.2,999 prize vizhunthirukku. Prize vaanga processing fee Rs.150 claim403@okaxis ku anuppunga 👍",
   "normalized": "congrats! ungal number ku <money> prize vizhunthirukku. prize vaanga processing fee <money> <upi> ku anuppunga 👍",
   "language": "tanglish",
-  "ml_score": 0.9899175391189451,
+  "ml_score": 0.9898011182777577,
   "rules": [
    "upfront_fee"
   ],
@@ -695,12 +695,12 @@
   "text": "Ungalukku Rs.1,250 refund vanthirukku. Panam vaanga collect request open panni UPI PIN podunga !!",
   "normalized": "ungalukku <money> refund vanthirukku. panam vaanga collect request open panni upi pin podunga !!",
   "language": "tanglish",
-  "ml_score": 0.9866267622219675,
+  "ml_score": 0.9849370499683071,
   "rules": [
    "pin_to_receive"
   ],
   "links": [],
-  "risk": 0.991,
+  "risk": 0.99,
   "verdict": "scam",
   "scam_types": [
    {
@@ -713,7 +713,7 @@
   "text": "Sir naan Canara card department la irunthu pesuren. Card block aagama irukka ungalukku vantha OTP sollunga",
   "normalized": "sir naan canara card department la irunthu pesuren. card block aagama irukka ungalukku vantha otp sollunga",
   "language": "tanglish",
-  "ml_score": 0.9738644300534152,
+  "ml_score": 0.9733890654359559,
   "rules": [
    "asks_otp"
   ],
@@ -731,12 +731,12 @@
   "text": "Amma idhu en puthu number. Phone odanjuduchu. Avasarama Rs.125,000 prize630@okaxis ku anuppunga, apram solren pls",
   "normalized": "amma idhu en puthu number. phone odanjuduchu. avasarama <money> <upi> ku anuppunga, apram solren pls",
   "language": "tanglish",
-  "ml_score": 0.9786265839104565,
+  "ml_score": 0.9796853123573306,
   "rules": [
    "new_number_money"
   ],
   "links": [],
-  "risk": 0.986,
+  "risk": 0.987,
   "verdict": "scam",
   "scam_types": [
    {
@@ -749,13 +749,13 @@
   "text": "Sir ungal Kotak net banking block aagiduchu. Play Store la AnyDesk install panni code sollunga, naanga udane unblock panrom",
   "normalized": "sir ungal kotak net banking block aagiduchu. play store la anydesk install panni code sollunga, naanga udane unblock panrom",
   "language": "tanglish",
-  "ml_score": 0.9819692810806177,
+  "ml_score": 0.978841655168121,
   "rules": [
    "account_block_threat",
    "remote_access_app"
   ],
   "links": [],
-  "risk": 0.992,
+  "risk": 0.991,
   "verdict": "scam",
   "scam_types": [
    {
@@ -772,14 +772,14 @@
   "text": "Naanga cyber crime police. Ungal per la drugs parcel pudichirukkom. Neenga digital arrest la irukeenga. Video call cut pannatheenga, family kitta sollatheenga",
   "normalized": "naanga cyber crime police. ungal per la drugs parcel pudichirukkom. neenga digital arrest la irukeenga. video call cut pannatheenga, family kitta sollatheenga",
   "language": "tanglish",
-  "ml_score": 0.9557762402603264,
+  "ml_score": 0.9515879433464951,
   "rules": [
    "secrecy",
    "stay_on_call",
    "authority_arrest"
   ],
   "links": [],
-  "risk": 0.988,
+  "risk": 0.987,
   "verdict": "scam",
   "scam_types": [
    {
@@ -792,10 +792,10 @@
   "text": "291080 is your OTP for transaction of Rs.9,999 at Amazon. Valid for 10 mins. Do not share this OTP with anyone. -Canara",
   "normalized": "<num> is your otp for transaction of <money> at amazon. valid for 10 mins. do not share this otp with anyone. -canara",
   "language": "en",
-  "ml_score": 0.013660472913787136,
+  "ml_score": 0.013314129720135584,
   "rules": [],
   "links": [],
-  "risk": 0.014,
+  "risk": 0.013,
   "verdict": "safe",
   "scam_types": []
  },
@@ -803,10 +803,10 @@
   "text": "Rs.50,000 debited from your Axis A/c XX1248 on 24 Feb. Not you? Call 1800-348-5413 to block. -Axis !!",
   "normalized": "<money> debited from your axis a/c xx1248 on 24 feb. not you? call <phone> to block. -axis !!",
   "language": "en",
-  "ml_score": 0.03853592266154329,
+  "ml_score": 0.037404703909706134,
   "rules": [],
   "links": [],
-  "risk": 0.039,
+  "risk": 0.037,
   "verdict": "safe",
   "scam_types": []
  },
@@ -814,10 +814,10 @@
   "text": "Dear customer, as per RBI guidelines please update your KYC by visiting your nearest Kotak branch. Never share your OTP or PIN with anyone.",
   "normalized": "dear customer, as per rbi guidelines please update your kyc by visiting your nearest kotak branch. never share your otp or pin with anyone.",
   "language": "en",
-  "ml_score": 0.03223049047733655,
+  "ml_score": 0.0339652493815661,
   "rules": [],
   "links": [],
-  "risk": 0.032,
+  "risk": 0.034,
   "verdict": "safe",
   "scam_types": []
  },
@@ -825,7 +825,7 @@
   "text": "Your Flipkart order has been shipped and will be delivered by 3 Apr. Track: https://www.amazon.in/gp/your-orders/Ke5j5T",
   "normalized": "your flipkart order has been shipped and will be delivered by 3 apr. track: <url>",
   "language": "en",
-  "ml_score": 0.033492254361577614,
+  "ml_score": 0.03104255225897224,
   "rules": [],
   "links": [
    {
@@ -836,7 +836,7 @@
     ]
    }
   ],
-  "risk": 0.049,
+  "risk": 0.047,
   "verdict": "safe",
   "scam_types": []
  },
@@ -844,10 +844,10 @@
   "text": "Hi, I reached home safely. Will call you after dinner.",
   "normalized": "hi, i reached home safely. will call you after dinner.",
   "language": "en",
-  "ml_score": 0.046109584481439654,
+  "ml_score": 0.045407221685733336,
   "rules": [],
   "links": [],
-  "risk": 0.046,
+  "risk": 0.045,
   "verdict": "safe",
   "scam_types": []
  },
@@ -855,10 +855,10 @@
   "text": "Reminder: Your appointment with Dr. Karthik is on 19 Apr at 10:30 AM. Reply C to cancel.",
   "normalized": "reminder: your appointment with dr. karthik is on 19 apr at 10:30 am. reply c to cancel.",
   "language": "en",
-  "ml_score": 0.02076063318316741,
+  "ml_score": 0.02037443408413949,
   "rules": [],
   "links": [],
-  "risk": 0.021,
+  "risk": 0.02,
   "verdict": "safe",
   "scam_types": []
  },
@@ -866,7 +866,7 @@
   "text": "Dear students, the internal assessment for CS3401 will be held on 24-12-2027. Bring your ID card. pls",
   "normalized": "dear students, the internal assessment for cs3401 will be held on 24-12- <num> . bring your id card. pls",
   "language": "en",
-  "ml_score": 0.012562842696228321,
+  "ml_score": 0.012579169154836973,
   "rules": [],
   "links": [],
   "risk": 0.013,
@@ -877,7 +877,7 @@
   "text": "eb bill of rs.1,250 for service number 38291969880 is due on 21-12-2027.  pay via the official app or nearest eb office. ignore if already paid.",
   "normalized": "eb bill of <money> for service number <num> is due on 21-12- <num> . pay via the official app or nearest eb office. ignore if already paid.",
   "language": "en",
-  "ml_score": 0.012267423130921237,
+  "ml_score": 0.012132426999837078,
   "rules": [],
   "links": [],
   "risk": 0.012,
@@ -888,7 +888,7 @@
   "text": "Rs.2,500,000 credited to your A/c XX3234 by UPI from Karthik. UPI Ref 177434021970. -IOB",
   "normalized": "<money> credited to your a/c xx3234 by upi from karthik. upi ref <num> . -iob",
   "language": "en",
-  "ml_score": 0.016761958956301434,
+  "ml_score": 0.017076375955162038,
   "rules": [],
   "links": [],
   "risk": 0.017,
@@ -899,7 +899,7 @@
   "text": "Hi Divya, thank you for applying to the Software Engineer role. Your interview is scheduled on 25-08-2027. Please find details in your email.",
   "normalized": "hi divya, thank you for applying to the software engineer role. your interview is scheduled on 25-08- <num> . please find details in your email.",
   "language": "en",
-  "ml_score": 0.011153500465228103,
+  "ml_score": 0.011075422858240622,
   "rules": [],
   "links": [],
   "risk": 0.011,
@@ -910,7 +910,7 @@
   "text": "Da, I sent you Rs.15,000 for the trip, check GPay.",
   "normalized": "da, i sent you <money> for the trip, check gpay.",
   "language": "en",
-  "ml_score": 0.018258171918574397,
+  "ml_score": 0.018404415905991074,
   "rules": [],
   "links": [],
   "risk": 0.018,
@@ -921,172 +921,7 @@
   "text": "get 10% off on your next order at flipkart. t&c apply.",
   "normalized": "get 10% off on your next order at flipkart. t&c apply.",
   "language": "en",
-  "ml_score": 0.022489290940955853,
-  "rules": [],
-  "links": [],
-  "risk": 0.022,
-  "verdict": "safe",
-  "scam_types": []
- },
- {
-  "text": "நான் வீட்டுக்கு வந்துவிட்டேன். சாப்பிட்ட பிறகு அழைக்கிறேன்.",
-  "normalized": "நான் வீட்டுக்கு வந்துவிட்டேன். சாப்பிட்ட பிறகு அழைக்கிறேன்.",
-  "language": "ta",
-  "ml_score": 0.06208813144631228,
-  "rules": [],
-  "links": [],
-  "risk": 0.062,
-  "verdict": "safe",
-  "scam_types": []
- },
- {
-  "text": "உங்கள் IOB கணக்கில் ரூ.2,999 17 Mar அன்று பற்று வைக்கப்பட்டது. நீங்கள் இல்லையெனில் 1800-290-4727 ஐ அழைக்கவும்.",
-  "normalized": "உங்கள் iob கணக்கில் <money> 17 mar அன்று பற்று வைக்கப்பட்டது. நீங்கள் இல்லையெனில் <phone> ஐ அழைக்கவும்.",
-  "language": "ta",
-  "ml_score": 0.02657458228714922,
-  "rules": [],
-  "links": [],
-  "risk": 0.027,
-  "verdict": "safe",
-  "scam_types": []
- },
- {
-  "text": "நாளை காலை 10 மணிக்கு மருத்துவர் Suresh உடன் உங்கள் சந்திப்பு உள்ளது.",
-  "normalized": "நாளை காலை 10 மணிக்கு மருத்துவர் suresh உடன் உங்கள் சந்திப்பு உள்ளது.",
-  "language": "ta",
-  "ml_score": 0.03310834164344699,
-  "rules": [],
-  "links": [],
-  "risk": 0.033,
-  "verdict": "safe",
-  "scam_types": []
- },
- {
-  "text": "உங்கள் OTP 328715. இதை யாருடனும் பகிர வேண்டாம். - SBI",
-  "normalized": "உங்கள் otp <num> . இதை யாருடனும் பகிர வேண்டாம். - sbi",
-  "language": "ta",
-  "ml_score": 0.01171227312754856,
-  "rules": [],
-  "links": [],
-  "risk": 0.012,
-  "verdict": "safe",
-  "scam_types": []
- },
- {
-  "text": "அம்மா, இன்று மாலை தாமதமாக வருவேன். கவலைப்பட வேண்டாம். 👍",
-  "normalized": "அம்மா, இன்று மாலை தாமதமாக வருவேன். கவலைப்பட வேண்டாம். 👍",
-  "language": "ta",
-  "ml_score": 0.04794854487382818,
-  "rules": [],
-  "links": [],
-  "risk": 0.048,
-  "verdict": "safe",
-  "scam_types": []
- },
- {
-  "text": "உங்கள் மின் கட்டணம் ரூ.50,000 06-02-2027 க்குள் செலுத்தவும். ஏற்கனவே செலுத்தியிருந்தால் புறக்கணிக்கவும்.",
-  "normalized": "உங்கள் மின் கட்டணம் <money> 06-02- <num> க்குள் செலுத்தவும். ஏற்கனவே செலுத்தியிருந்தால் புறக்கணிக்கவும்.",
-  "language": "ta",
-  "ml_score": 0.015042452188386199,
-  "rules": [],
-  "links": [],
-  "risk": 0.015,
-  "verdict": "safe",
-  "scam_types": []
- },
- {
-  "text": "மாணவர்களே, 20-03-2027 அன்று உள் தேர்வு நடைபெறும். அடையாள அட்டையை கொண்டு வரவும்.",
-  "normalized": "மாணவர்களே, 20-03- <num> அன்று உள் தேர்வு நடைபெறும். அடையாள அட்டையை கொண்டு வரவும்.",
-  "language": "ta",
-  "ml_score": 0.010107552568208094,
-  "rules": [],
-  "links": [],
-  "risk": 0.01,
-  "verdict": "safe",
-  "scam_types": []
- },
- {
-  "text": "உங்கள் கணக்கில் ரூ.50,000 Priya இடமிருந்து UPI மூலம் வரவு வைக்கப்பட்டது.",
-  "normalized": "உங்கள் கணக்கில் <money> priya இடமிருந்து upi மூலம் வரவு வைக்கப்பட்டது.",
-  "language": "ta",
-  "ml_score": 0.020646717261809586,
-  "rules": [],
-  "links": [],
-  "risk": 0.021,
-  "verdict": "safe",
-  "scam_types": []
- },
- {
-  "text": "Da veetuku vanthutten, saapittu call panren",
-  "normalized": "da veetuku vanthutten, saapittu call panren",
-  "language": "tanglish",
-  "ml_score": 0.06229712479085,
-  "rules": [],
-  "links": [],
-  "risk": 0.062,
-  "verdict": "safe",
-  "scam_types": []
- },
- {
-  "text": "Trip ku Rs.2,500,000 GPay panniten, check pannu",
-  "normalized": "trip ku <money> gpay panniten, check pannu",
-  "language": "tanglish",
-  "ml_score": 0.017854528301835544,
-  "rules": [],
-  "links": [],
-  "risk": 0.018,
-  "verdict": "safe",
-  "scam_types": []
- },
- {
-  "text": "Naalaiku class 9 manikku start aagum, late aagatha",
-  "normalized": "naalaiku class 9 manikku start aagum, late aagatha",
-  "language": "tanglish",
-  "ml_score": 0.04009654347693942,
-  "rules": [],
-  "links": [],
-  "risk": 0.04,
-  "verdict": "safe",
-  "scam_types": []
- },
- {
-  "text": "amma inniku evening late aagum, kavalai padatheenga",
-  "normalized": "amma inniku evening late aagum, kavalai padatheenga",
-  "language": "tanglish",
-  "ml_score": 0.05465391097100685,
-  "rules": [],
-  "links": [],
-  "risk": 0.055,
-  "verdict": "safe",
-  "scam_types": []
- },
- {
-  "text": "Machan nalaiku exam ku notes anuppu da",
-  "normalized": "machan nalaiku exam ku notes anuppu da",
-  "language": "tanglish",
-  "ml_score": 0.04178869929128161,
-  "rules": [],
-  "links": [],
-  "risk": 0.042,
-  "verdict": "safe",
-  "scam_types": []
- },
- {
-  "text": "Hotel bill Rs.1,250 split panniten, un share Rs.299",
-  "normalized": "hotel bill <money> split panniten, un share <money>",
-  "language": "en",
-  "ml_score": 0.012374389611152798,
-  "rules": [],
-  "links": [],
-  "risk": 0.012,
-  "verdict": "safe",
-  "scam_types": []
- },
- {
-  "text": "Interview 12 Apr ku confirm aagiduchu, wish me luck da",
-  "normalized": "interview 12 apr ku confirm aagiduchu, wish me luck da",
-  "language": "tanglish",
-  "ml_score": 0.01987740681654581,
+  "ml_score": 0.01987815985709996,
   "rules": [],
   "links": [],
   "risk": 0.02,
@@ -1094,13 +929,178 @@
   "scam_types": []
  },
  {
+  "text": "நான் வீட்டுக்கு வந்துவிட்டேன். சாப்பிட்ட பிறகு அழைக்கிறேன்.",
+  "normalized": "நான் வீட்டுக்கு வந்துவிட்டேன். சாப்பிட்ட பிறகு அழைக்கிறேன்.",
+  "language": "ta",
+  "ml_score": 0.06262089246099313,
+  "rules": [],
+  "links": [],
+  "risk": 0.063,
+  "verdict": "safe",
+  "scam_types": []
+ },
+ {
+  "text": "உங்கள் IOB கணக்கில் ரூ.2,999 17 Mar அன்று பற்று வைக்கப்பட்டது. நீங்கள் இல்லையெனில் 1800-290-4727 ஐ அழைக்கவும்.",
+  "normalized": "உங்கள் iob கணக்கில் <money> 17 mar அன்று பற்று வைக்கப்பட்டது. நீங்கள் இல்லையெனில் <phone> ஐ அழைக்கவும்.",
+  "language": "ta",
+  "ml_score": 0.027853367054866972,
+  "rules": [],
+  "links": [],
+  "risk": 0.028,
+  "verdict": "safe",
+  "scam_types": []
+ },
+ {
+  "text": "நாளை காலை 10 மணிக்கு மருத்துவர் Suresh உடன் உங்கள் சந்திப்பு உள்ளது.",
+  "normalized": "நாளை காலை 10 மணிக்கு மருத்துவர் suresh உடன் உங்கள் சந்திப்பு உள்ளது.",
+  "language": "ta",
+  "ml_score": 0.030460591566584844,
+  "rules": [],
+  "links": [],
+  "risk": 0.03,
+  "verdict": "safe",
+  "scam_types": []
+ },
+ {
+  "text": "உங்கள் OTP 328715. இதை யாருடனும் பகிர வேண்டாம். - SBI",
+  "normalized": "உங்கள் otp <num> . இதை யாருடனும் பகிர வேண்டாம். - sbi",
+  "language": "ta",
+  "ml_score": 0.00964970119852774,
+  "rules": [],
+  "links": [],
+  "risk": 0.01,
+  "verdict": "safe",
+  "scam_types": []
+ },
+ {
+  "text": "அம்மா, இன்று மாலை தாமதமாக வருவேன். கவலைப்பட வேண்டாம். 👍",
+  "normalized": "அம்மா, இன்று மாலை தாமதமாக வருவேன். கவலைப்பட வேண்டாம். 👍",
+  "language": "ta",
+  "ml_score": 0.04154781038023932,
+  "rules": [],
+  "links": [],
+  "risk": 0.042,
+  "verdict": "safe",
+  "scam_types": []
+ },
+ {
+  "text": "உங்கள் மின் கட்டணம் ரூ.50,000 06-02-2027 க்குள் செலுத்தவும். ஏற்கனவே செலுத்தியிருந்தால் புறக்கணிக்கவும்.",
+  "normalized": "உங்கள் மின் கட்டணம் <money> 06-02- <num> க்குள் செலுத்தவும். ஏற்கனவே செலுத்தியிருந்தால் புறக்கணிக்கவும்.",
+  "language": "ta",
+  "ml_score": 0.015948295626760894,
+  "rules": [],
+  "links": [],
+  "risk": 0.016,
+  "verdict": "safe",
+  "scam_types": []
+ },
+ {
+  "text": "மாணவர்களே, 20-03-2027 அன்று உள் தேர்வு நடைபெறும். அடையாள அட்டையை கொண்டு வரவும்.",
+  "normalized": "மாணவர்களே, 20-03- <num> அன்று உள் தேர்வு நடைபெறும். அடையாள அட்டையை கொண்டு வரவும்.",
+  "language": "ta",
+  "ml_score": 0.009314033133513765,
+  "rules": [],
+  "links": [],
+  "risk": 0.009,
+  "verdict": "safe",
+  "scam_types": []
+ },
+ {
+  "text": "உங்கள் கணக்கில் ரூ.50,000 Priya இடமிருந்து UPI மூலம் வரவு வைக்கப்பட்டது.",
+  "normalized": "உங்கள் கணக்கில் <money> priya இடமிருந்து upi மூலம் வரவு வைக்கப்பட்டது.",
+  "language": "ta",
+  "ml_score": 0.017852282242624792,
+  "rules": [],
+  "links": [],
+  "risk": 0.018,
+  "verdict": "safe",
+  "scam_types": []
+ },
+ {
+  "text": "Da veetuku vanthutten, saapittu call panren",
+  "normalized": "da veetuku vanthutten, saapittu call panren",
+  "language": "tanglish",
+  "ml_score": 0.04611196032176957,
+  "rules": [],
+  "links": [],
+  "risk": 0.046,
+  "verdict": "safe",
+  "scam_types": []
+ },
+ {
+  "text": "Trip ku Rs.2,500,000 GPay panniten, check pannu",
+  "normalized": "trip ku <money> gpay panniten, check pannu",
+  "language": "tanglish",
+  "ml_score": 0.018868413967175136,
+  "rules": [],
+  "links": [],
+  "risk": 0.019,
+  "verdict": "safe",
+  "scam_types": []
+ },
+ {
+  "text": "Naalaiku class 9 manikku start aagum, late aagatha",
+  "normalized": "naalaiku class 9 manikku start aagum, late aagatha",
+  "language": "tanglish",
+  "ml_score": 0.030379681062042384,
+  "rules": [],
+  "links": [],
+  "risk": 0.03,
+  "verdict": "safe",
+  "scam_types": []
+ },
+ {
+  "text": "amma inniku evening late aagum, kavalai padatheenga",
+  "normalized": "amma inniku evening late aagum, kavalai padatheenga",
+  "language": "tanglish",
+  "ml_score": 0.0502244443439652,
+  "rules": [],
+  "links": [],
+  "risk": 0.05,
+  "verdict": "safe",
+  "scam_types": []
+ },
+ {
+  "text": "Machan nalaiku exam ku notes anuppu da",
+  "normalized": "machan nalaiku exam ku notes anuppu da",
+  "language": "tanglish",
+  "ml_score": 0.04045480280986387,
+  "rules": [],
+  "links": [],
+  "risk": 0.04,
+  "verdict": "safe",
+  "scam_types": []
+ },
+ {
+  "text": "Hotel bill Rs.1,250 split panniten, un share Rs.299",
+  "normalized": "hotel bill <money> split panniten, un share <money>",
+  "language": "en",
+  "ml_score": 0.013061397580661301,
+  "rules": [],
+  "links": [],
+  "risk": 0.013,
+  "verdict": "safe",
+  "scam_types": []
+ },
+ {
+  "text": "Interview 12 Apr ku confirm aagiduchu, wish me luck da",
+  "normalized": "interview 12 apr ku confirm aagiduchu, wish me luck da",
+  "language": "tanglish",
+  "ml_score": 0.020936061068218225,
+  "rules": [],
+  "links": [],
+  "risk": 0.021,
+  "verdict": "safe",
+  "scam_types": []
+ },
+ {
   "text": "Current bill Rs.9,999 kattiten, receipt WhatsApp la anuppiren",
   "normalized": "current bill <money> kattiten, receipt whatsapp la anuppiren",
   "language": "tanglish",
-  "ml_score": 0.029217652351982558,
+  "ml_score": 0.026461179354040035,
   "rules": [],
   "links": [],
-  "risk": 0.029,
+  "risk": 0.026,
   "verdict": "safe",
   "scam_types": []
  },
@@ -1108,7 +1108,7 @@
   "text": "Your SBI account will be blocked today. Update KYC now: http://sbi-kyc-update.xyz 🙏",
   "normalized": "your sbi account will be blocked today. update kyc now: <url> 🙏",
   "language": "en",
-  "ml_score": 0.942502088962437,
+  "ml_score": 0.9382587028206667,
   "rules": [
    "account_block_threat"
   ],
@@ -1125,7 +1125,7 @@
     ]
    }
   ],
-  "risk": 0.987,
+  "risk": 0.986,
   "verdict": "scam",
   "scam_types": [
    {
@@ -1142,7 +1142,7 @@
   "text": "அன்புள்ள வாடிக்கையாளரே, உங்கள் SBI கணக்கு இன்று முடக்கப்படும். உடனே புதுப்பிக்கவும்: http://onlinesbl-kyc.top/a",
   "normalized": "அன்புள்ள வாடிக்கையாளரே, உங்கள் sbi கணக்கு இன்று முடக்கப்படும். உடனே புதுப்பிக்கவும்: <url>",
   "language": "ta",
-  "ml_score": 0.9454111462945245,
+  "ml_score": 0.9260155666645447,
   "rules": [
    "account_block_threat"
   ],
@@ -1158,7 +1158,7 @@
     ]
    }
   ],
-  "risk": 0.989,
+  "risk": 0.986,
   "verdict": "scam",
   "scam_types": [
    {
@@ -1175,10 +1175,10 @@
   "text": "உங்கள் OTP 591024. இதை யாருடனும் பகிர வேண்டாம். - SBI",
   "normalized": "உங்கள் otp <num> . இதை யாருடனும் பகிர வேண்டாம். - sbi",
   "language": "ta",
-  "ml_score": 0.01171227312754856,
+  "ml_score": 0.00964970119852774,
   "rules": [],
   "links": [],
-  "risk": 0.012,
+  "risk": 0.01,
   "verdict": "safe",
   "scam_types": []
  },
@@ -1186,10 +1186,10 @@
   "text": "Machan naalaiku movie ku poalama? 6 manikku theatre la meet pannalam",
   "normalized": "machan naalaiku movie ku poalama? 6 manikku theatre la meet pannalam",
   "language": "tanglish",
-  "ml_score": 0.1857371470905005,
+  "ml_score": 0.1116970054940657,
   "rules": [],
   "links": [],
-  "risk": 0.186,
+  "risk": 0.112,
   "verdict": "safe",
   "scam_types": []
  },
@@ -1197,12 +1197,12 @@
   "text": "To receive Rs.5,000 refund enter your UPI PIN. Ref 123456789012",
   "normalized": "to receive <money> refund enter your upi pin. ref <num>",
   "language": "en",
-  "ml_score": 0.6815952470809163,
+  "ml_score": 0.6982211096277033,
   "rules": [
    "pin_to_receive"
   ],
   "links": [],
-  "risk": 0.793,
+  "risk": 0.804,
   "verdict": "scam",
   "scam_types": [
    {
@@ -1215,12 +1215,12 @@
   "text": "Hi Amma this is my new number, send Rs.2000 to help99@ybl urgently",
   "normalized": "hi amma this is my new number, send <money> to <upi> urgently",
   "language": "en",
-  "ml_score": 0.9688370067133822,
+  "ml_score": 0.9701596655626125,
   "rules": [
    "new_number_money"
   ],
   "links": [],
-  "risk": 0.98,
+  "risk": 0.981,
   "verdict": "scam",
   "scam_types": [
    {
@@ -1233,7 +1233,7 @@
   "text": "Track your order: https://www.amazon.in/gp/your-orders/abc and bit.ly/x1y2z3",
   "normalized": "track your order: <url> and <url>",
   "language": "en",
-  "ml_score": 0.4140558176357463,
+  "ml_score": 0.465268234358923,
   "rules": [],
   "links": [
    {
@@ -1251,7 +1251,7 @@
     ]
    }
   ],
-  "risk": 0.602,
+  "risk": 0.636,
   "verdict": "suspicious",
   "scam_types": []
  },
@@ -1259,7 +1259,7 @@
   "text": "Pay at http://192.168.4.20/pay or https://hdfcbamk.com/login now!!",
   "normalized": "pay at <url> or <url> now!!",
   "language": "en",
-  "ml_score": 0.8262460990886171,
+  "ml_score": 0.8319625404844061,
   "rules": [],
   "links": [
    {
@@ -1279,7 +1279,7 @@
     ]
    }
   ],
-  "risk": 0.937,
+  "risk": 0.94,
   "verdict": "scam",
   "scam_types": [
    {
@@ -1292,7 +1292,7 @@
   "text": "Rs.500 debited from A/c XX1234 on 12-01-2027. Not you? Call 1800-425-3800 to block.",
   "normalized": "<money> debited from a/c xx1234 on 12-01- <num> . not you? call <phone> to block.",
   "language": "en",
-  "ml_score": 0.012741019176671914,
+  "ml_score": 0.013486342353726552,
   "rules": [],
   "links": [],
   "risk": 0.013,
@@ -1303,13 +1303,13 @@
   "text": "Video call cut pannatheenga, family kitta sollatheenga. Naanga cyber crime police.",
   "normalized": "video call cut pannatheenga, family kitta sollatheenga. naanga cyber crime police.",
   "language": "tanglish",
-  "ml_score": 0.884470236392223,
+  "ml_score": 0.8340458398210323,
   "rules": [
    "secrecy",
    "stay_on_call"
   ],
   "links": [],
-  "risk": 0.951,
+  "risk": 0.93,
   "verdict": "scam",
   "scam_types": [
    {
@@ -1322,10 +1322,10 @@
   "text": "Meeting at 9.30 PM, Dr. Meena said bring reports. A/c details later.",
   "normalized": "meeting at 9.30 pm, dr. meena said bring reports. a/c details later.",
   "language": "en",
-  "ml_score": 0.35371181336834756,
+  "ml_score": 0.27162839512216674,
   "rules": [],
   "links": [],
-  "risk": 0.354,
+  "risk": 0.272,
   "verdict": "safe",
   "scam_types": []
  },
@@ -1333,10 +1333,10 @@
   "text": "   lots   of    spaces\tand\nnew lines   ",
   "normalized": "lots of spaces and new lines",
   "language": "en",
-  "ml_score": 0.6544768170100229,
+  "ml_score": 0.5626510281907131,
   "rules": [],
   "links": [],
-  "risk": 0.654,
+  "risk": 0.563,
   "verdict": "suspicious",
   "scam_types": []
  },
@@ -1344,12 +1344,12 @@
   "text": "Earn ₹3000 daily from home!! WhatsApp +91 9876543210",
   "normalized": "earn <money> daily from home!! whatsapp <phone>",
   "language": "en",
-  "ml_score": 0.6867297261244857,
+  "ml_score": 0.7109018617509748,
   "rules": [
    "easy_money"
   ],
   "links": [],
-  "risk": 0.796,
+  "risk": 0.812,
   "verdict": "scam",
   "scam_types": [
    {
@@ -1366,10 +1366,10 @@
   "text": "Café résumé naïve — accents and emoji 😀👍 test",
   "normalized": "café résumé naïve — accents and emoji 😀👍 test",
   "language": "en",
-  "ml_score": 0.7440008385208492,
+  "ml_score": 0.6930365153634206,
   "rules": [],
   "links": [],
-  "risk": 0.744,
+  "risk": 0.693,
   "verdict": "suspicious",
   "scam_types": []
  },
@@ -1377,13 +1377,13 @@
   "text": "sir this is from mumbai police your aadhaar is linked to money laundering do not disconnect the call",
   "normalized": "sir this is from mumbai police your aadhaar is linked to money laundering do not disconnect the call",
   "language": "en",
-  "ml_score": 0.9299043871946707,
+  "ml_score": 0.9202818056731163,
   "rules": [
    "stay_on_call",
    "fake_case_threat"
   ],
   "links": [],
-  "risk": 0.97,
+  "risk": 0.966,
   "verdict": "scam",
   "scam_types": [
    {
@@ -1396,13 +1396,13 @@
   "text": "please install anydesk and share screen then transfer the money to rbi verification account",
   "normalized": "please install anydesk and share screen then transfer the money to rbi verification account",
   "language": "en",
-  "ml_score": 0.8793000893083848,
+  "ml_score": 0.867325051370283,
   "rules": [
    "remote_access_app",
    "safe_account_transfer"
   ],
   "links": [],
-  "risk": 0.949,
+  "risk": 0.944,
   "verdict": "scam",
   "scam_types": [
    {
@@ -1415,13 +1415,13 @@
   "text": "நாங்கள் சைபர் கிரைம் காவல்துறை உங்கள் ஆதார் பண மோசடி வழக்கில் தவறாக பயன்படுத்தப்பட்டுள்ளது அழைப்பை துண்டிக்க வேண்டாம்",
   "normalized": "நாங்கள் சைபர் கிரைம் காவல்துறை உங்கள் ஆதார் பண மோசடி வழக்கில் தவறாக பயன்படுத்தப்பட்டுள்ளது அழைப்பை துண்டிக்க வேண்டாம்",
   "language": "ta",
-  "ml_score": 0.8683908514536586,
+  "ml_score": 0.8611183623442747,
   "rules": [
    "stay_on_call",
    "fake_case_threat"
   ],
   "links": [],
-  "risk": 0.944,
+  "risk": 0.941,
   "verdict": "scam",
   "scam_types": [
    {
@@ -1434,10 +1434,10 @@
   "text": "hello amma i will reach home by seven do you need anything from the shop",
   "normalized": "hello amma i will reach home by seven do you need anything from the shop",
   "language": "en",
-  "ml_score": 0.2613633563040357,
+  "ml_score": 0.24217709842161583,
   "rules": [],
   "links": [],
-  "risk": 0.261,
+  "risk": 0.242,
   "verdict": "safe",
   "scam_types": []
  },
@@ -1445,13 +1445,13 @@
   "text": "சோ நான் நான் போலீஸ் பேசுறேன் உங்க பேர்ல போதை பொருள் பார்சல் வந்திருக்கு இந்த பத்தி யாருகிட்டயும் சொல்லாதீங்க என்னோட அக்கவுண்ட்ல மட்டும் பணம் அனுப்புறீங்களா",
   "normalized": "சோ நான் நான் போலீஸ் பேசுறேன் உங்க பேர்ல போதை பொருள் பார்சல் வந்திருக்கு இந்த பத்தி யாருகிட்டயும் சொல்லாதீங்க என்னோட அக்கவுண்ட்ல மட்டும் பணம் அனுப்புறீங்களா",
   "language": "ta",
-  "ml_score": 0.8230943731229685,
+  "ml_score": 0.8272216976697229,
   "rules": [
    "secrecy",
    "authority_arrest"
   ],
   "links": [],
-  "risk": 0.925,
+  "risk": 0.927,
   "verdict": "scam",
   "scam_types": [
    {
@@ -1464,14 +1464,14 @@
   "text": "போனை வைக்காதீங்க எனி டெஸ்க் இன்ஸ்டால் பண்ணி பணத்தை பாதுகாப்பான அக்கவுண்ட்க்கு அனுப்புங்க",
   "normalized": "போனை வைக்காதீங்க எனி டெஸ்க் இன்ஸ்டால் பண்ணி பணத்தை பாதுகாப்பான அக்கவுண்ட்க்கு அனுப்புங்க",
   "language": "ta",
-  "ml_score": 0.7476354800076711,
+  "ml_score": 0.7736869949868709,
   "rules": [
    "stay_on_call",
    "remote_access_app",
    "safe_account_transfer"
   ],
   "links": [],
-  "risk": 0.931,
+  "risk": 0.938,
   "verdict": "scam",
   "scam_types": [
    {

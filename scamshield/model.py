@@ -98,3 +98,21 @@ def save(pipe: Pipeline, path) -> None:
 
 def load(path) -> Pipeline:
     return joblib.load(path)
+
+
+def real_holdout_split(real: pd.DataFrame, test_frac: float = 0.3, seed: int = 42):
+    """Split real messages into (train, test), stratified by label and language.
+
+    The test part is the only data used to report accuracy: it never trains a model.
+    Same seed everywhere (local trainer and Colab notebook), so every model is scored
+    on exactly the same real messages.
+    """
+    rng = np.random.default_rng(seed)
+    test_idx = []
+    for _, group in real.groupby(["label", "lang"], sort=True):
+        idx = group.index.to_numpy().copy()
+        rng.shuffle(idx)
+        n_test = int(round(len(idx) * test_frac))
+        test_idx.extend(idx[:n_test].tolist())
+    test_mask = real.index.isin(test_idx)
+    return real[~test_mask].reset_index(drop=True), real[test_mask].reset_index(drop=True)
