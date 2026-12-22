@@ -16,6 +16,7 @@ import 'engine/engine.dart';
 import 'engine/ocr_choice.dart';
 import 'engine/upi.dart';
 import 'scan_page.dart';
+import 'theme.dart';
 
 void main() => runApp(const ScamShieldApp());
 
@@ -32,7 +33,7 @@ class ScamShieldApp extends StatelessWidget {
     return MaterialApp(
       title: 'ScamShield',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF1E5AA8), useMaterial3: true),
+      theme: Silk.theme(),
       home: const HomePage(),
     );
   }
@@ -41,6 +42,10 @@ class ScamShieldApp extends StatelessWidget {
 /// UI text in English and Tamil.
 const _strings = <String, (String, String)>{
   'title': ('ScamShield', 'ஸ்கேம்ஷீல்ட்'),
+  'tagline': ('Your shield against scams · மோசடிக்கு எதிரான கவசம்', 'மோசடிக்கு எதிரான உங்கள் கவசம் · ScamShield'),
+  'check_title': ('Check a message', 'செய்தியைச் சரிபார்க்கவும்'),
+  'protect_on_title': ('Protected', 'பாதுகாப்பு இயங்குகிறது'),
+  'protect_off_title': ('Protection is off', 'பாதுகாப்பு முடக்கத்தில்'),
   'hint': ('Paste or type a message to check', 'சரிபார்க்க செய்தியை ஒட்டவும் அல்லது தட்டச்சு செய்யவும்'),
   'check': ('Check message', 'சரிபார்'),
   'paste': ('Paste', 'ஒட்டு'),
@@ -369,13 +374,28 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(t('title')),
+      appBar: SilkAppBar(
+        title: t('title'),
+        subtitle: t('tagline'),
         actions: [
-          IconButton(tooltip: t('family'), onPressed: _editFamily, icon: const Icon(Icons.family_restroom)),
-          TextButton(
-            onPressed: () => setState(() => _tamil = !_tamil),
-            child: Text(_tamil ? 'English' : 'தமிழ்'),
+          IconButton(
+            tooltip: t('family'),
+            onPressed: _editFamily,
+            icon: const Icon(Icons.family_restroom, color: Silk.goldLight),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(right: 4),
+            child: OutlinedButton(
+              style: OutlinedButton.styleFrom(
+                foregroundColor: Silk.goldLight,
+                side: const BorderSide(color: Silk.gold),
+                minimumSize: const Size(0, 36),
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                shape: const StadiumBorder(),
+              ),
+              onPressed: () => setState(() => _tamil = !_tamil),
+              child: Text(_tamil ? 'English' : 'தமிழ்'),
+            ),
           ),
         ],
       ),
@@ -384,105 +404,91 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         builder: (context, snap) {
           if (snap.hasError) return Center(child: Text('Could not load the detector: ${snap.error}'));
           if (!snap.hasData) return const Center(child: CircularProgressIndicator());
+          final textTheme = Theme.of(context).textTheme;
           return ListView(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
             children: [
-              if (_protectionOn != null)
-                Card(
-                  color: _protectionOn! ? const Color(0xFFE8F5E9) : const Color(0xFFFFF8E1),
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    // Button under the text, so long Tamil text gets the full width.
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Icon(_protectionOn! ? Icons.verified_user : Icons.shield_outlined),
-                        const SizedBox(width: 12),
-                        Expanded(child: Text(t(_protectionOn! ? 'protect_on' : 'protect_off'))),
-                      ]),
-                      if (!_protectionOn!) ...[
-                        const SizedBox(height: 8),
-                        FilledButton(onPressed: _turnOnProtection, child: Text(t('turn_on'))),
-                      ],
-                      if (!_protectionOn! && _triedProtection) ...[
-                        const SizedBox(height: 12),
-                        Text(t('restricted_help'), style: Theme.of(context).textTheme.bodySmall),
-                        const SizedBox(height: 4),
-                        OutlinedButton(
-                          onPressed: () => _protection.invokeMethod<void>('openAppInfo'),
-                          child: Text(t('open_app_info')),
-                        ),
-                      ],
-                    ]),
+              if (_protectionOn != null) _protectionCard(context),
+              const SizedBox(height: 14),
+              SectionTitle(t('check_title')),
+              OrnateCard(
+                padding: const EdgeInsets.all(12),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  TextField(
+                    controller: _controller,
+                    minLines: 4,
+                    maxLines: 8,
+                    decoration: InputDecoration(hintText: t('hint')),
                   ),
-                ),
-              const SizedBox(height: 8),
-              TextField(
-                controller: _controller,
-                minLines: 4,
-                maxLines: 8,
-                decoration: InputDecoration(hintText: t('hint'), border: const OutlineInputBorder()),
+                  const SizedBox(height: 12),
+                  Row(children: [
+                    Expanded(
+                      child: FilledButton.icon(
+                        onPressed: _check,
+                        icon: const Icon(Icons.shield, color: Silk.goldLight),
+                        label: Text(t('check')),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    OutlinedButton(
+                      onPressed: _paste,
+                      style: OutlinedButton.styleFrom(minimumSize: const Size(52, 52), padding: EdgeInsets.zero),
+                      child: Tooltip(message: t('paste'), child: const Icon(Icons.content_paste)),
+                    ),
+                    const SizedBox(width: 8),
+                    OutlinedButton(
+                      onPressed: () => setState(() {
+                        _controller.clear();
+                        _result = null;
+                        _sourceNote = null;
+                      }),
+                      style: OutlinedButton.styleFrom(minimumSize: const Size(52, 52), padding: EdgeInsets.zero),
+                      child: Tooltip(message: t('clear'), child: const Icon(Icons.close)),
+                    ),
+                  ]),
+                ]),
               ),
-              const SizedBox(height: 12),
-              Row(children: [
+              const SizedBox(height: 16),
+              Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Expanded(
-                  child: FilledButton.icon(
-                    onPressed: _check,
-                    icon: const Icon(Icons.shield_outlined),
-                    label: Text(t('check')),
+                  child: Medallion(
+                    icon: Icons.image_search,
+                    label: t('screenshot'),
+                    onTap: _busy ? null : _pickScreenshot,
                   ),
                 ),
-                const SizedBox(width: 8),
-                OutlinedButton.icon(onPressed: _paste, icon: const Icon(Icons.content_paste), label: Text(t('paste'))),
-                IconButton(
-                  tooltip: t('clear'),
-                  onPressed: () => setState(() {
-                    _controller.clear();
-                    _result = null;
-                    _sourceNote = null;
-                  }),
-                  icon: const Icon(Icons.clear),
-                ),
-              ]),
-              const SizedBox(height: 8),
-              Row(children: [
                 Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: _busy ? null : _pickScreenshot,
-                    icon: const Icon(Icons.image_search),
-                    label: Text(t('screenshot')),
+                  child: Medallion(
+                    icon: Icons.qr_code_scanner,
+                    label: t('scan'),
+                    onTap: _busy ? null : _scanQr,
                   ),
                 ),
-                const SizedBox(width: 8),
                 Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: _busy ? null : _scanQr,
-                    icon: const Icon(Icons.qr_code_scanner),
-                    label: Text(t('scan')),
+                  child: Medallion(
+                    icon: Icons.phone_in_talk,
+                    label: t('call_guard'),
+                    onTap: () async {
+                      final engine = await _engine;
+                      if (!context.mounted) return;
+                      await Navigator.of(context).push(MaterialPageRoute(
+                        builder: (_) => CallGuardPage(engine: engine, t: t, tamil: _tamil),
+                      ));
+                    },
                   ),
                 ),
               ]),
-              const SizedBox(height: 8),
-              FilledButton.tonalIcon(
-                onPressed: () async {
-                  final engine = await _engine;
-                  if (!context.mounted) return;
-                  await Navigator.of(context).push(MaterialPageRoute(
-                    builder: (_) => CallGuardPage(engine: engine, t: t, tamil: _tamil),
-                  ));
-                },
-                icon: const Icon(Icons.phone_in_talk),
-                label: Text(t('call_guard')),
-              ),
               if (_busy) ...[
                 const SizedBox(height: 16),
                 const LinearProgressIndicator(),
+                const SizedBox(height: 6),
                 Text(t('reading'), textAlign: TextAlign.center),
               ],
               const SizedBox(height: 16),
               if (_sourceNote != null && _result != null)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Text(t(_sourceNote!), style: Theme.of(context).textTheme.bodySmall),
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Text(t(_sourceNote!), style: textTheme.bodySmall),
                 ),
               if (_result != null)
                 _ResultCard(
@@ -494,17 +500,28 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                   familyName: _familyName,
                 ),
               if (_result == null) ...[
-                Text(t('try'), style: Theme.of(context).textTheme.titleSmall),
-                const SizedBox(height: 8),
+                SectionTitle(t('try')),
                 for (final ex in _examples)
-                  Card(
-                    child: ListTile(
-                      dense: true,
-                      title: Text(ex, maxLines: 2, overflow: TextOverflow.ellipsis),
-                      onTap: () {
-                        _controller.text = ex;
-                        _check();
-                      },
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Material(
+                      color: Colors.transparent,
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(16),
+                        onTap: () {
+                          _controller.text = ex;
+                          _check();
+                        },
+                        child: OrnateCard(
+                          padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+                          child: Row(children: [
+                            const Icon(Icons.format_quote, color: Silk.gold),
+                            const SizedBox(width: 10),
+                            Expanded(child: Text(ex, maxLines: 2, overflow: TextOverflow.ellipsis)),
+                            const Icon(Icons.chevron_right, color: Silk.gold),
+                          ]),
+                        ),
+                      ),
                     ),
                   ),
               ],
@@ -512,6 +529,50 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           );
         },
       ),
+    );
+  }
+
+  Widget _protectionCard(BuildContext context) {
+    final on = _protectionOn!;
+    final accent = on ? Silk.safe : Silk.maroon;
+    return OrnateCard(
+      padding: const EdgeInsets.all(14),
+      // Button under the text, so long Tamil text gets the full width.
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: accent.withValues(alpha: 0.1),
+              border: Border.all(color: Silk.gold),
+            ),
+            child: Icon(on ? Icons.verified_user : Icons.shield_outlined, color: accent, size: 22),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(t(on ? 'protect_on_title' : 'protect_off_title'), style: Silk.heading(16, color: accent)),
+              const SizedBox(height: 2),
+              Text(t(on ? 'protect_on' : 'protect_off')),
+            ]),
+          ),
+        ]),
+        if (!on) ...[
+          const SizedBox(height: 12),
+          FilledButton(onPressed: _turnOnProtection, child: Text(t('turn_on'))),
+        ],
+        if (!on && _triedProtection) ...[
+          const SizedBox(height: 12),
+          Text(t('restricted_help'), style: Theme.of(context).textTheme.bodySmall),
+          const SizedBox(height: 6),
+          OutlinedButton(
+            onPressed: () => _protection.invokeMethod<void>('openAppInfo'),
+            child: Text(t('open_app_info')),
+          ),
+        ],
+      ]),
     );
   }
 }
@@ -536,98 +597,116 @@ class _ResultCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (color, icon) = switch (result.verdict) {
-      Verdict.scam => (const Color(0xFFC62828), Icons.dangerous),
-      Verdict.suspicious => (const Color(0xFFEF8F00), Icons.warning_amber_rounded),
-      Verdict.safe => (const Color(0xFF2E7D32), Icons.verified_user),
+      Verdict.scam => (Silk.scam, Icons.gpp_bad),
+      Verdict.suspicious => (Silk.suspicious, Icons.warning_amber_rounded),
+      Verdict.safe => (Silk.safe, Icons.verified_user),
     };
     final textTheme = Theme.of(context).textTheme;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(12)),
-        child: Row(children: [
-          Icon(icon, color: Colors.white, size: 40),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(t(result.verdict.name),
-                style: textTheme.titleMedium!.copyWith(color: Colors.white, fontWeight: FontWeight.w600)),
-          ),
+      VerdictBanner(color: color, icon: icon, message: t(result.verdict.name), risk: result.risk),
+      const SizedBox(height: 14),
+      OrnateCard(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Row(children: [
+            Expanded(
+              child: result.verdict != Verdict.safe && result.scamTypes.isNotEmpty
+                  ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(t('looks_like'), style: textTheme.bodySmall),
+                      const SizedBox(height: 2),
+                      Text(tamil ? result.scamTypes.first.ta : result.scamTypes.first.en,
+                          style: Silk.heading(17, color: color)),
+                    ])
+                  : Text('${t('risk')}: ${(result.risk * 100).round()}%', style: Silk.heading(16, color: color)),
+            ),
+            IconButton.outlined(
+              tooltip: t('speak'),
+              onPressed: onSpeak,
+              style: IconButton.styleFrom(side: const BorderSide(color: Silk.gold), foregroundColor: Silk.maroon),
+              icon: const Icon(Icons.volume_up),
+            ),
+          ]),
+          if (result.reasons.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            SectionTitle(t('why')),
+            for (final r in result.reasons)
+              ReasonLine(
+                text: tamil ? r.ta : r.en,
+                color: color,
+                icon: r.source == 'link' ? Icons.link : null,
+              ),
+          ],
+          if (result.links.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            SectionTitle(t('links')),
+            for (final l in result.links)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(children: [
+                  const Icon(Icons.public, size: 18, color: Silk.gold),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(l.domain.isEmpty ? l.url : l.domain, style: const TextStyle(fontWeight: FontWeight.w600)),
+                      Text(l.url, maxLines: 1, overflow: TextOverflow.ellipsis, style: textTheme.bodySmall),
+                    ]),
+                  ),
+                  Text('${(l.risk * 100).round()}%',
+                      style: TextStyle(color: Silk.verdictColor(l.risk >= 0.6 ? 'scam' : l.risk >= 0.3 ? 'suspicious' : 'safe'),
+                          fontWeight: FontWeight.w700)),
+                ]),
+              ),
+          ],
         ]),
       ),
-      const SizedBox(height: 12),
-      Row(children: [
-        Text('${t('risk')}: ${(result.risk * 100).round()}%'),
-        const SizedBox(width: 12),
-        Expanded(
-          child: LinearProgressIndicator(
-            value: result.risk,
-            color: color,
-            minHeight: 8,
-            borderRadius: BorderRadius.circular(4),
-          ),
-        ),
-        IconButton(tooltip: t('speak'), onPressed: onSpeak, icon: const Icon(Icons.volume_up)),
-      ]),
-      if (result.verdict != Verdict.safe && result.scamTypes.isNotEmpty) ...[
-        const SizedBox(height: 8),
-        Text('${t('looks_like')}: ${tamil ? result.scamTypes.first.ta : result.scamTypes.first.en}',
-            style: textTheme.titleSmall!.copyWith(color: color)),
-      ],
       if (result.upi case final upi?) ...[
-        const SizedBox(height: 8),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(t('upi_title'), style: textTheme.titleSmall),
-              const SizedBox(height: 6),
-              if (upi.payeeName.isNotEmpty) Text('${t('payee')}: ${upi.payeeName}'),
-              Text('${t('upi_id')}: ${upi.payeeAddress}'),
-              if (upi.amount != null) Text('${t('amount')}: ₹${upi.amount!.toStringAsFixed(2)}'),
-              if (upi.note.isNotEmpty) Text('${t('note')}: ${upi.note}'),
+        const SizedBox(height: 12),
+        OrnateCard(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              const Icon(Icons.currency_rupee, color: Silk.gold),
+              const SizedBox(width: 8),
+              Expanded(child: Text(t('upi_title'), style: Silk.heading(16, color: Silk.maroon))),
             ]),
-          ),
+            const SizedBox(height: 8),
+            if (upi.payeeName.isNotEmpty) _kv(t('payee'), upi.payeeName),
+            _kv(t('upi_id'), upi.payeeAddress),
+            if (upi.amount != null) _kv(t('amount'), '₹${upi.amount!.toStringAsFixed(2)}'),
+            if (upi.note.isNotEmpty) _kv(t('note'), upi.note),
+          ]),
         ),
-      ],
-      if (result.reasons.isNotEmpty) ...[
-        const SizedBox(height: 8),
-        Text(t('why'), style: textTheme.titleSmall),
-        for (final r in result.reasons)
-          ListTile(
-            dense: true,
-            contentPadding: EdgeInsets.zero,
-            leading: Icon(r.source == 'link' ? Icons.link : Icons.report_gmailerrorred, color: color),
-            title: Text(tamil ? r.ta : r.en),
-          ),
-      ],
-      if (result.links.isNotEmpty) ...[
-        const SizedBox(height: 8),
-        Text(t('links'), style: textTheme.titleSmall),
-        for (final l in result.links)
-          ListTile(
-            dense: true,
-            contentPadding: EdgeInsets.zero,
-            title: Text(l.domain.isEmpty ? l.url : l.domain),
-            subtitle: Text(l.url, maxLines: 1, overflow: TextOverflow.ellipsis),
-            trailing: Text('${(l.risk * 100).round()}%'),
-          ),
       ],
       if (result.verdict != Verdict.safe) ...[
-        const SizedBox(height: 8),
+        const SizedBox(height: 12),
         OutlinedButton.icon(
           onPressed: onTellFamily,
           icon: const Icon(Icons.sms_outlined),
           label: Text(familyName.isEmpty ? t('tell_family') : '${t('tell_family')}: $familyName'),
         ),
-      ],
-      if (result.verdict != Verdict.safe)
-        Card(
-          color: const Color(0xFFFFF3E0),
-          margin: const EdgeInsets.only(top: 12),
-          child: Padding(padding: const EdgeInsets.all(12), child: Text(t('helpline'))),
+        const SizedBox(height: 12),
+        OrnateCard(
+          color: const Color(0xFFFFF4E0),
+          padding: const EdgeInsets.all(14),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Icon(Icons.support_agent, color: Silk.maroon),
+            const SizedBox(width: 12),
+            Expanded(child: Text(t('helpline'))),
+          ]),
         ),
-      const SizedBox(height: 12),
-      Text(t('private'), style: textTheme.bodySmall, textAlign: TextAlign.center),
+      ],
+      const SizedBox(height: 14),
+      Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        const Icon(Icons.lock_outline, size: 14, color: Silk.inkSoft),
+        const SizedBox(width: 6),
+        Flexible(child: Text(t('private'), style: textTheme.bodySmall, textAlign: TextAlign.center)),
+      ]),
     ]);
   }
+
+  Widget _kv(String k, String v) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 2),
+        child: Text.rich(TextSpan(children: [
+          TextSpan(text: '$k: ', style: const TextStyle(color: Silk.inkSoft)),
+          TextSpan(text: v, style: const TextStyle(fontWeight: FontWeight.w600)),
+        ])),
+      );
 }

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
 import 'engine/engine.dart';
+import 'theme.dart';
 
 /// Call Guard: turns speech into text and checks it with the scam detector.
 ///
@@ -133,23 +134,29 @@ class _CallGuardPageState extends State<CallGuardPage> {
   @override
   Widget build(BuildContext context) {
     final r = _worst;
-    final (color, message) = switch (r?.verdict) {
-      Verdict.scam => (const Color(0xFFC62828), t('cg_scam')),
-      Verdict.suspicious => (const Color(0xFFEF8F00), t('cg_suspicious')),
-      _ => (const Color(0xFF2E7D32), t('cg_safe')),
+    final (color, message, icon) = switch (r?.verdict) {
+      Verdict.scam => (Silk.scam, t('cg_scam'), Icons.call_end),
+      Verdict.suspicious => (Silk.suspicious, t('cg_suspicious'), Icons.warning_amber_rounded),
+      _ => (Silk.safe, t('cg_safe'), Icons.hearing),
     };
     final textTheme = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: Text(t('call_guard'))),
-      body: ListView(padding: const EdgeInsets.all(16), children: [
-        Text(t('cg_help')),
+      appBar: SilkAppBar(title: t('call_guard')),
+      body: ListView(padding: const EdgeInsets.fromLTRB(16, 12, 16, 28), children: [
+        OrnateCard(
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Icon(Icons.record_voice_over, color: Silk.gold),
+            const SizedBox(width: 12),
+            Expanded(child: Text(t('cg_help'))),
+          ]),
+        ),
         if (_inCall)
-          Card(
-            color: const Color(0xFFFFF3E0),
+          OrnateCard(
+            color: const Color(0xFFFFF4E0),
             margin: const EdgeInsets.only(top: 12),
-            child: Padding(padding: const EdgeInsets.all(12), child: Text(t('cg_in_call'))),
+            child: Text(t('cg_in_call')),
           ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 16),
         SegmentedButton<bool>(
           segments: const [
             ButtonSegment(value: true, label: Text('தமிழ்')),
@@ -158,48 +165,65 @@ class _CallGuardPageState extends State<CallGuardPage> {
           selected: {_tamilSpeech},
           onSelectionChanged: _wantListening ? null : (s) => setState(() => _tamilSpeech = s.first),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 14),
         FilledButton.icon(
           onPressed: _wantListening ? _stop : _start,
-          icon: Icon(_wantListening ? Icons.stop : Icons.hearing),
+          icon: Icon(_wantListening ? Icons.stop_circle_outlined : Icons.hearing, color: Silk.goldLight),
           label: Text(t(_wantListening ? 'cg_stop' : 'cg_start')),
         ),
         if (!_available)
           Padding(padding: const EdgeInsets.only(top: 12), child: Text(t('cg_unavailable'))),
         if (_wantListening) ...[
-          const SizedBox(height: 12),
+          const SizedBox(height: 14),
           const LinearProgressIndicator(),
-          Text(t('cg_listening'), textAlign: TextAlign.center),
+          const SizedBox(height: 6),
+          Text(t('cg_listening'), textAlign: TextAlign.center, style: Silk.heading(14, color: Silk.maroon)),
         ],
         if (r != null || _wantListening) ...[
           const SizedBox(height: 16),
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(12)),
-            child: Text(message,
-                style: textTheme.titleMedium!.copyWith(color: Colors.white, fontWeight: FontWeight.w600)),
-          ),
-          if (r != null)
-            for (final reason in r.reasons)
-              ListTile(
-                dense: true,
-                contentPadding: EdgeInsets.zero,
-                leading: Icon(Icons.report_gmailerrorred, color: color),
-                title: Text(_tamilSpeech ? reason.ta : reason.en),
-              ),
+          VerdictBanner(color: color, icon: icon, message: message),
+          if (r != null && r.reasons.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            OrnateCard(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                for (final reason in r.reasons)
+                  ReasonLine(text: _tamilSpeech ? reason.ta : reason.en, color: color),
+              ]),
+            ),
+          ],
           if (r != null && r.verdict != Verdict.safe)
-            Card(
-              color: const Color(0xFFFFF3E0),
-              child: Padding(padding: const EdgeInsets.all(12), child: Text(t('helpline'))),
+            OrnateCard(
+              color: const Color(0xFFFFF4E0),
+              margin: const EdgeInsets.only(top: 12),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                const Icon(Icons.support_agent, color: Silk.maroon),
+                const SizedBox(width: 12),
+                Expanded(child: Text(t('helpline'))),
+              ]),
             ),
         ],
         if (_transcript.isNotEmpty) ...[
-          const SizedBox(height: 12),
-          Text(t('cg_heard'), style: textTheme.titleSmall),
-          Text(_transcript, maxLines: 8, overflow: TextOverflow.ellipsis),
+          const SizedBox(height: 8),
+          SectionTitle(t('cg_heard')),
+          OrnateCard(
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Icon(Icons.format_quote, color: Silk.gold),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(_transcript,
+                    maxLines: 8,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontStyle: FontStyle.italic, height: 1.45)),
+              ),
+            ]),
+          ),
         ],
         const SizedBox(height: 16),
-        Text(t('cg_privacy'), style: textTheme.bodySmall),
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Icon(Icons.lock_outline, size: 14, color: Silk.inkSoft),
+          const SizedBox(width: 6),
+          Expanded(child: Text(t('cg_privacy'), style: textTheme.bodySmall)),
+        ]),
       ]),
     );
   }

@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
+import 'theme.dart';
+
 /// Opens the camera and returns the first QR code's raw text (or null if closed).
 class ScanPage extends StatefulWidget {
   const ScanPage({super.key, required this.title});
@@ -31,7 +33,7 @@ class _ScanPageState extends State<ScanPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(widget.title)),
+      appBar: SilkAppBar(title: widget.title),
       body: Stack(alignment: Alignment.center, children: [
         MobileScanner(controller: _controller, onDetect: _onDetect),
         IgnorePointer(
@@ -39,7 +41,7 @@ class _ScanPageState extends State<ScanPage> {
             width: 240,
             height: 240,
             decoration: BoxDecoration(
-              border: Border.all(color: Colors.white, width: 3),
+              border: Border.all(color: Silk.gold, width: 3),
               borderRadius: BorderRadius.circular(16),
             ),
           ),
