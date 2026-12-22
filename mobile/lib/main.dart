@@ -10,6 +10,7 @@ import 'package:tesseract_ocr/tesseract_ocr.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'background.dart';
+import 'call_guard.dart';
 
 import 'engine/engine.dart';
 import 'engine/ocr_choice.dart';
@@ -82,6 +83,26 @@ const _strings = <String, (String, String)>{
   'tell_family': ('Tell family', 'குடும்பத்தினரிடம் சொல்'),
   'family_sms': ('ScamShield: I got a message that looks like a scam. Please call me before I do anything.',
       'ஸ்கேம்ஷீல்ட்: எனக்கு மோசடி போன்ற ஒரு செய்தி வந்துள்ளது. நான் எதுவும் செய்யும் முன் என்னை அழைக்கவும்.'),
+  'call_guard': ('Call Guard', 'அழைப்பு பாதுகாவலர்'),
+  'cg_help': ('Use this on a second phone or tablet next to a call on speaker, or after a call: say what the caller told you. '
+          'ScamShield listens for scam lines and warns you here.',
+      'ஸ்பீக்கரில் உள்ள அழைப்பின் அருகே இன்னொரு போனில் பயன்படுத்தவும், அல்லது அழைப்பு முடிந்ததும் அழைத்தவர் சொன்னதை சொல்லவும். '
+          'மோசடி வார்த்தைகளைக் கேட்டு இங்கே எச்சரிக்கும்.'),
+  'cg_in_call': ('A call is active on this phone. Android does not let other apps hear the microphone during a call, '
+          'so use Call Guard on another phone, or after the call.',
+      'இந்த போனில் அழைப்பு நடக்கிறது. அழைப்பின் போது மற்ற செயலிகள் மைக்ரோஃபோனைக் கேட்க Android அனுமதிப்பதில்லை. '
+          'எனவே இன்னொரு போனில் அல்லது அழைப்புக்குப் பிறகு பயன்படுத்தவும்.'),
+  'cg_start': ('Start listening', 'கேட்கத் தொடங்கு'),
+  'cg_stop': ('Stop', 'நிறுத்து'),
+  'cg_listening': ('Listening…', 'கேட்கிறது…'),
+  'cg_heard': ('Heard', 'கேட்டது'),
+  'cg_unavailable': ('Speech recognition is not available on this phone.', 'இந்த போனில் பேச்சு அறிதல் இல்லை.'),
+  'cg_scam': ('HANG UP NOW. This call sounds like a scam.', 'உடனே அழைப்பைத் துண்டிக்கவும். இது மோசடி அழைப்பு போல் தெரிகிறது.'),
+  'cg_suspicious': ('Be careful. Do not share any OTP or PIN, and do not send money.',
+      'கவனம். OTP, PIN எதையும் பகிர வேண்டாம், பணம் அனுப்ப வேண்டாம்.'),
+  'cg_safe': ('No scam lines heard so far.', 'இதுவரை மோசடி வார்த்தைகள் கேட்கவில்லை.'),
+  'cg_privacy': ("Nothing is recorded or saved. Your phone's speech service turns speech into text and may use the internet.",
+      'எதுவும் பதிவு செய்யப்படுவதில்லை. உங்கள் போனின் பேச்சு சேவை பேச்சை உரையாக மாற்றுகிறது; இணையத்தைப் பயன்படுத்தலாம்.'),
   'private': ('Checked on your phone. Nothing was sent anywhere.',
       'உங்கள் போனிலேயே சரிபார்க்கப்பட்டது. எதுவும் வெளியே அனுப்பப்படவில்லை.'),
 };
@@ -410,6 +431,18 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                   ),
                 ),
               ]),
+              const SizedBox(height: 8),
+              FilledButton.tonalIcon(
+                onPressed: () async {
+                  final engine = await _engine;
+                  if (!context.mounted) return;
+                  await Navigator.of(context).push(MaterialPageRoute(
+                    builder: (_) => CallGuardPage(engine: engine, t: t, tamil: _tamil),
+                  ));
+                },
+                icon: const Icon(Icons.phone_in_talk),
+                label: Text(t('call_guard')),
+              ),
               if (_busy) ...[
                 const SizedBox(height: 16),
                 const LinearProgressIndicator(),

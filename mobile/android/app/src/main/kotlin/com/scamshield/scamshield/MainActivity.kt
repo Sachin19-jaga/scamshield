@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.media.AudioManager
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
@@ -39,6 +40,11 @@ class MainActivity : FlutterActivity() {
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "scamshield/protection").setMethodCallHandler { call, result ->
             when (call.method) {
                 "isEnabled" -> result.success(listenerEnabled())
+                // Android silences other apps' microphone during calls; Call Guard explains this.
+                "isInCall" -> {
+                    val mode = getSystemService(AudioManager::class.java).mode
+                    result.success(mode == AudioManager.MODE_IN_CALL || mode == AudioManager.MODE_IN_COMMUNICATION)
+                }
                 "openSettings" -> {
                     startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
                     result.success(null)

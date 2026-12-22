@@ -40,6 +40,11 @@ EXTRA_GOLDEN = [
     "   lots   of    spaces\tand\nnew lines   ",
     "Earn ₹3000 daily from home!! WhatsApp +91 9876543210",
     "Café résumé naïve — accents and emoji 😀👍 test",
+    # Call Guard: speech-recognizer style text (no punctuation)
+    "sir this is from mumbai police your aadhaar is linked to money laundering do not disconnect the call",
+    "please install anydesk and share screen then transfer the money to rbi verification account",
+    "நாங்கள் சைபர் கிரைம் காவல்துறை உங்கள் ஆதார் பண மோசடி வழக்கில் தவறாக பயன்படுத்தப்பட்டுள்ளது அழைப்பை துண்டிக்க வேண்டாம்",
+    "hello amma i will reach home by seven do you need anything from the shop",
 ]
 
 

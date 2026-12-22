@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Scam warning notifications (asked for at runtime on Android 13+). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- Call Guard: speech to text (asked for at runtime). -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <application
         android:label="ScamShield"
         android:name="${applicationName}"
@@ -66,6 +68,10 @@
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- Call Guard uses the phone's speech recognizer. -->
+        <intent>
+            <action android:name="android.speech.RecognitionService"/>
         </intent>
         <!-- "Tell family" opens the SMS app (url_launcher). -->
         <intent>

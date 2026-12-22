@@ -94,6 +94,25 @@ RULES: tuple[Rule, ...] = (
         "Asks you to call an 'officer' on a personal number.",
         "ஒரு தனிப்பட்ட எண்ணில் 'அதிகாரியை' அழைக்கச் சொல்கிறது.",
     ),
+    # ---- Spoken scam-call lines (used by Call Guard, also seen in messages) ----
+    Rule(
+        "remote_access_app",
+        (r"anydesk|any desk|teamviewer|team viewer|rustdesk|quick ?support|screen ?shar|ஸ்கிரீன் ஷேர்",),
+        "Asks you to install a screen-sharing app or share your screen. This gives them control of your phone and bank.",
+        "திரை பகிர்வு செயலியை நிறுவச் சொல்கிறது. இதனால் உங்கள் போனும் வங்கியும் அவர்கள் கட்டுப்பாட்டில் போகும்.",
+    ),
+    Rule(
+        "safe_account_transfer",
+        (r"(safe|secure|verification|rbi|government|escrow) account|பாதுகாப்பான கணக்கு|safe account ku",),
+        "Asks you to move money to a 'safe' or 'verification' account. No police, RBI or bank ever asks for this.",
+        "பணத்தை 'பாதுகாப்பான' அல்லது 'சரிபார்ப்பு' கணக்குக்கு மாற்றச் சொல்கிறது. காவல்துறை, RBI அல்லது வங்கி இதை ஒருபோதும் கேட்காது.",
+    ),
+    Rule(
+        "fake_case_threat",
+        (r"money laundering|hawala|aadhaa?r\b.{0,40}(misuse|linked|used)|பண மோசடி வழக்கு|ஆதார்.{0,30}(தவறாக|பயன்படுத்த)",),
+        "Claims your Aadhaar or account is linked to a crime such as money laundering. This is a common 'digital arrest' script.",
+        "உங்கள் ஆதார் அல்லது கணக்கு பண மோசடி போன்ற குற்றத்துடன் தொடர்புடையது என்று கூறுகிறது. இது பொதுவான 'டிஜிட்டல் கைது' மோசடி.",
+    ),
     Rule(
         "no_documents_loan",
         (r"loan|கடன்", r"without documents|no documents|ஆவணங்கள் இல்லாமல்|instant|உடனடி"),

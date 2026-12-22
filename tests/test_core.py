@@ -73,6 +73,11 @@ def test_unknown_plain_domain_is_not_flagged():
     ("Video call cut pannatheenga, family kitta sollatheenga", "stay_on_call"),
     ("சைபர் கிரைம் காவல்துறை: உங்கள் பெயரில் போதை பார்சல்", "authority_arrest"),
     ("Hi Amma this is my new number, send money urgently", "new_number_money"),
+    # spoken call-script lines, as a speech recognizer writes them (no punctuation)
+    ("sir please install anydesk app so we can verify your account", "remote_access_app"),
+    ("you must transfer the amount to rbi verification account for checking", "safe_account_transfer"),
+    ("your aadhaar number is linked to a money laundering case in mumbai", "fake_case_threat"),
+    ("உங்கள் ஆதார் எண் பண மோசடி வழக்கில் தவறாக பயன்படுத்தப்பட்டுள்ளது", "fake_case_threat"),
 ])
 def test_rules_fire_on_scam_tactics(text, rule):
     assert rule in {r.id for r in match_rules(normalize(text))}

@@ -954,5 +954,54 @@
   "links": [],
   "risk": 0.65,
   "verdict": "suspicious"
+ },
+ {
+  "text": "sir this is from mumbai police your aadhaar is linked to money laundering do not disconnect the call",
+  "normalized": "sir this is from mumbai police your aadhaar is linked to money laundering do not disconnect the call",
+  "language": "en",
+  "ml_score": 0.7244656328401688,
+  "rules": [
+   "stay_on_call",
+   "fake_case_threat"
+  ],
+  "links": [],
+  "risk": 0.884,
+  "verdict": "scam"
+ },
+ {
+  "text": "please install anydesk and share screen then transfer the money to rbi verification account",
+  "normalized": "please install anydesk and share screen then transfer the money to rbi verification account",
+  "language": "en",
+  "ml_score": 0.48956041844696124,
+  "rules": [
+   "remote_access_app",
+   "safe_account_transfer"
+  ],
+  "links": [],
+  "risk": 0.784,
+  "verdict": "scam"
+ },
+ {
+  "text": "நாங்கள் சைபர் கிரைம் காவல்துறை உங்கள் ஆதார் பண மோசடி வழக்கில் தவறாக பயன்படுத்தப்பட்டுள்ளது அழைப்பை துண்டிக்க வேண்டாம்",
+  "normalized": "நாங்கள் சைபர் கிரைம் காவல்துறை உங்கள் ஆதார் பண மோசடி வழக்கில் தவறாக பயன்படுத்தப்பட்டுள்ளது அழைப்பை துண்டிக்க வேண்டாம்",
+  "language": "ta",
+  "ml_score": 0.7245101396262429,
+  "rules": [
+   "stay_on_call",
+   "fake_case_threat"
+  ],
+  "links": [],
+  "risk": 0.884,
+  "verdict": "scam"
+ },
+ {
+  "text": "hello amma i will reach home by seven do you need anything from the shop",
+  "normalized": "hello amma i will reach home by seven do you need anything from the shop",
+  "language": "en",
+  "ml_score": 0.1774325256339948,
+  "rules": [],
+  "links": [],
+  "risk": 0.177,
+  "verdict": "safe"
  }
 ]

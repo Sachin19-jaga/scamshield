@@ -99,6 +99,33 @@
   "ta": "ஒரு தனிப்பட்ட எண்ணில் 'அதிகாரியை' அழைக்கச் சொல்கிறது."
  },
  {
+  "id": "remote_access_app",
+  "all_of": [
+   "anydesk|any desk|teamviewer|team viewer|rustdesk|quick ?support|screen ?shar|ஸ்கிரீன் ஷேர்"
+  ],
+  "none_of": [],
+  "en": "Asks you to install a screen-sharing app or share your screen. This gives them control of your phone and bank.",
+  "ta": "திரை பகிர்வு செயலியை நிறுவச் சொல்கிறது. இதனால் உங்கள் போனும் வங்கியும் அவர்கள் கட்டுப்பாட்டில் போகும்."
+ },
+ {
+  "id": "safe_account_transfer",
+  "all_of": [
+   "(safe|secure|verification|rbi|government|escrow) account|பாதுகாப்பான கணக்கு|safe account ku"
+  ],
+  "none_of": [],
+  "en": "Asks you to move money to a 'safe' or 'verification' account. No police, RBI or bank ever asks for this.",
+  "ta": "பணத்தை 'பாதுகாப்பான' அல்லது 'சரிபார்ப்பு' கணக்குக்கு மாற்றச் சொல்கிறது. காவல்துறை, RBI அல்லது வங்கி இதை ஒருபோதும் கேட்காது."
+ },
+ {
+  "id": "fake_case_threat",
+  "all_of": [
+   "money laundering|hawala|aadhaa?r\\b.{0,40}(misuse|linked|used)|பண மோசடி வழக்கு|ஆதார்.{0,30}(தவறாக|பயன்படுத்த)"
+  ],
+  "none_of": [],
+  "en": "Claims your Aadhaar or account is linked to a crime such as money laundering. This is a common 'digital arrest' script.",
+  "ta": "உங்கள் ஆதார் அல்லது கணக்கு பண மோசடி போன்ற குற்றத்துடன் தொடர்புடையது என்று கூறுகிறது. இது பொதுவான 'டிஜிட்டல் கைது' மோசடி."
+ },
+ {
   "id": "no_documents_loan",
   "all_of": [
    "loan|கடன்",
