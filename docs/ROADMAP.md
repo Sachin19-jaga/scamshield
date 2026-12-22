@@ -26,8 +26,9 @@
 - [x] UPI QR checker: decodes upi://pay, warns that scanning always pays, flags refund/prize bait
 - [x] QR scanning with the camera, or from a screenshot
 - [x] Screenshot checker with on-device OCR (ML Kit, English and Tanglish); share screenshots to the app
-- [ ] Tamil OCR for screenshots (ML Kit has no Tamil): Tesseract `tam`, from the KisanSaathi pipeline
-- [ ] Tamil voice warning (text-to-speech)
+- [x] Tamil OCR for screenshots: Tesseract `tam+eng` (tessdata_fast) next to ML Kit, choosing by Tamil share
+- [ ] Measure OCR accuracy on real Tamil / dark-mode WhatsApp screenshots (CER, as in KisanSaathi)
+- [x] Tamil voice warning (text-to-speech)
 
 ## Phase 4: Call guard and scam-pattern graph (weeks 9–10)
 - [ ] Speakerphone listening with faster-whisper → flag scam scripts as they happen

@@ -4,8 +4,11 @@ import 'package:flutter_tts/flutter_tts.dart';
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:tesseract_ocr/ocr_engine_config.dart';
+import 'package:tesseract_ocr/tesseract_ocr.dart';
 
 import 'engine/engine.dart';
+import 'engine/ocr_choice.dart';
 import 'engine/upi.dart';
 import 'scan_page.dart';
 
@@ -61,8 +64,8 @@ const _strings = <String, (String, String)>{
   'reading': ('Reading the image…', 'படத்தை படிக்கிறது…'),
   'no_text': ('No text or QR code found in this image.', 'இந்த படத்தில் உரை அல்லது QR குறியீடு இல்லை.'),
   'image_failed': ('Could not read this image.', 'இந்த படத்தை படிக்க முடியவில்லை.'),
-  'ocr_note': ('Text read from the image. Tamil letters in images are not supported yet (English and Tanglish only).',
-      'படத்திலிருந்து உரை படிக்கப்பட்டது. படங்களில் உள்ள தமிழ் எழுத்துகள் இன்னும் ஆதரிக்கப்படவில்லை (ஆங்கிலம், Tanglish மட்டும்).'),
+  'ocr_note': ('Text read from the image. Reading can make mistakes: check it matches the screenshot.',
+      'படத்திலிருந்து உரை படிக்கப்பட்டது. படிப்பதில் பிழை இருக்கலாம்: ஸ்கிரீன்ஷாட்டுடன் சரிபார்க்கவும்.'),
   'qr_note': ('Checked the QR code.', 'QR குறியீடு சரிபார்க்கப்பட்டது.'),
   'upi_title': ('UPI payment in this QR code', 'இந்த QR குறியீட்டில் உள்ள UPI கட்டணம்'),
   'payee': ('Pays to', 'பணம் செல்லும் நபர்'),
@@ -173,7 +176,8 @@ class _HomePageState extends State<HomePage> {
         await _showQrResult(qr);
         return;
       }
-      final text = (await recognizer.processImage(InputImage.fromFilePath(path))).text.trim();
+      final mlkit = (await recognizer.processImage(InputImage.fromFilePath(path))).text;
+      final (text, _) = chooseOcrText(mlkit: mlkit, tesseract: await _tesseract(path));
       if (text.isEmpty) {
         _snack(t('no_text'));
         return;
@@ -186,6 +190,22 @@ class _HomePageState extends State<HomePage> {
       await recognizer.close();
       await scanner.dispose();
       if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  /// Tamil-capable OCR. Returns '' if Tesseract fails, so ML Kit's result is still used.
+  Future<String> _tesseract(String path) async {
+    try {
+      return await TesseractOcr.extractText(
+        path,
+        config: const OCRConfig(
+          language: 'tam+eng',
+          engine: OCREngine.tesseract,
+          options: {TesseractConfig.preserveInterwordSpaces: '1'},
+        ),
+      );
+    } catch (_) {
+      return '';
     }
   }
 

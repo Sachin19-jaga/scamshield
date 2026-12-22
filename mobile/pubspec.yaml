@@ -39,6 +39,7 @@ dependencies:
   mobile_scanner: ^7.5.1
   google_mlkit_text_recognition: ^1.0.3
   image_picker: ^1.2.4
+  tesseract_ocr: ^0.6.0
 
 dev_dependencies:
   flutter_test:
@@ -69,6 +70,10 @@ flutter:
     - assets/rules.json
     - assets/links.json
     - assets/normalize.json
+    # Tesseract models for Tamil screenshots (tessdata_fast; see assets/tessdata_config.json).
+    - assets/tessdata_config.json
+    - assets/tessdata/tam.traineddata
+    - assets/tessdata/eng.traineddata
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
