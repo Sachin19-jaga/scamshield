@@ -54,7 +54,7 @@ const _strings = <String, (String, String)>{
   'speak': ('Read aloud', 'சத்தமாக படி'),
   'helpline': ('Lost money? Call 1930 (National Cyber Crime Helpline) at once, or report at cybercrime.gov.in',
       'பணம் இழந்தீர்களா? உடனே 1930 ஐ அழைக்கவும் (தேசிய சைபர் குற்ற உதவி எண்) அல்லது cybercrime.gov.in இல் புகார் செய்யவும்'),
-  'screenshot': ('Screenshot', 'ஸ்கிரீன்ஷாட்'),
+  'screenshot': ('Screenshot', 'படம்'),
   'scan': ('Scan QR', 'QR ஸ்கேன்'),
   'scan_title': ('Point the camera at a QR code', 'QR குறியீட்டை நோக்கி கேமராவை காட்டவும்'),
   'reading': ('Reading the image…', 'படத்தை படிக்கிறது…'),
@@ -73,6 +73,11 @@ const _strings = <String, (String, String)>{
   'protect_off': ('Turn on automatic protection to check new WhatsApp and SMS messages as they arrive.',
       'புதிய WhatsApp, SMS செய்திகளை வந்தவுடன் சரிபார்க்க தானியங்கி பாதுகாப்பை இயக்கவும்.'),
   'turn_on': ('Turn on', 'இயக்கு'),
+  'restricted_help': ('Still off? Android blocks this for apps installed from a file ("Restricted setting"). '
+          'Open App info, tap ⋮ at the top right, choose "Allow restricted settings", then tap Turn on again.',
+      'இன்னும் இயங்கவில்லையா? கோப்பிலிருந்து நிறுவிய செயலிகளுக்கு Android இதைத் தடுக்கிறது ("Restricted setting"). '
+          'App info திறந்து, மேலே வலதுபுறம் ⋮ அழுத்தி, "Allow restricted settings" தேர்வு செய்து, மீண்டும் இயக்கு அழுத்தவும்.'),
+  'open_app_info': ('Open App info', 'App info திற'),
   'protect_help': ('On the next screen, allow "Notification access" for ScamShield.',
       'அடுத்த திரையில் ScamShield க்கு "Notification access" அனுமதி கொடுக்கவும்.'),
   'family': ('Family contact', 'குடும்பத் தொடர்பு'),
@@ -131,6 +136,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   bool _busy = false;
   String? _sourceNote; // which _strings key explains where the checked text came from
   bool? _protectionOn; // null until known (or not on Android)
+  bool _triedProtection = false; // the user went to the settings at least once
   String _familyName = '';
   String _familyPhone = '';
 
@@ -267,6 +273,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   }
 
   Future<void> _turnOnProtection() async {
+    setState(() => _triedProtection = true);
     _snack(t('protect_help'));
     await _protection.invokeMethod<void>('requestNotificationPermission');
     await _protection.invokeMethod<void>('openSettings');
@@ -378,12 +385,29 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               if (_protectionOn != null)
                 Card(
                   color: _protectionOn! ? const Color(0xFFE8F5E9) : const Color(0xFFFFF8E1),
-                  child: ListTile(
-                    leading: Icon(_protectionOn! ? Icons.verified_user : Icons.shield_outlined),
-                    title: Text(t(_protectionOn! ? 'protect_on' : 'protect_off')),
-                    trailing: _protectionOn!
-                        ? null
-                        : FilledButton(onPressed: _turnOnProtection, child: Text(t('turn_on'))),
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    // Button under the text, so long Tamil text gets the full width.
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Icon(_protectionOn! ? Icons.verified_user : Icons.shield_outlined),
+                        const SizedBox(width: 12),
+                        Expanded(child: Text(t(_protectionOn! ? 'protect_on' : 'protect_off'))),
+                      ]),
+                      if (!_protectionOn!) ...[
+                        const SizedBox(height: 8),
+                        FilledButton(onPressed: _turnOnProtection, child: Text(t('turn_on'))),
+                      ],
+                      if (!_protectionOn! && _triedProtection) ...[
+                        const SizedBox(height: 12),
+                        Text(t('restricted_help'), style: Theme.of(context).textTheme.bodySmall),
+                        const SizedBox(height: 4),
+                        OutlinedButton(
+                          onPressed: () => _protection.invokeMethod<void>('openAppInfo'),
+                          child: Text(t('open_app_info')),
+                        ),
+                      ],
+                    ]),
                   ),
                 ),
               const SizedBox(height: 8),
