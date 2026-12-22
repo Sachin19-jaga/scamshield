@@ -1,8 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_tts/flutter_tts.dart';
+import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:mobile_scanner/mobile_scanner.dart';
 
 import 'engine/engine.dart';
+import 'engine/upi.dart';
+import 'scan_page.dart';
 
 Future<ScamEngine> loadEngine() async {
   Future<String> a(String name) => rootBundle.loadString('assets/$name');
@@ -50,6 +55,20 @@ const _strings = <String, (String, String)>{
   'speak': ('Read aloud', 'சத்தமாக படி'),
   'helpline': ('Lost money? Call 1930 (National Cyber Crime Helpline) at once, or report at cybercrime.gov.in',
       'பணம் இழந்தீர்களா? உடனே 1930 ஐ அழைக்கவும் (தேசிய சைபர் குற்ற உதவி எண்) அல்லது cybercrime.gov.in இல் புகார் செய்யவும்'),
+  'screenshot': ('Screenshot', 'ஸ்கிரீன்ஷாட்'),
+  'scan': ('Scan QR', 'QR ஸ்கேன்'),
+  'scan_title': ('Point the camera at a QR code', 'QR குறியீட்டை நோக்கி கேமராவை காட்டவும்'),
+  'reading': ('Reading the image…', 'படத்தை படிக்கிறது…'),
+  'no_text': ('No text or QR code found in this image.', 'இந்த படத்தில் உரை அல்லது QR குறியீடு இல்லை.'),
+  'image_failed': ('Could not read this image.', 'இந்த படத்தை படிக்க முடியவில்லை.'),
+  'ocr_note': ('Text read from the image. Tamil letters in images are not supported yet (English and Tanglish only).',
+      'படத்திலிருந்து உரை படிக்கப்பட்டது. படங்களில் உள்ள தமிழ் எழுத்துகள் இன்னும் ஆதரிக்கப்படவில்லை (ஆங்கிலம், Tanglish மட்டும்).'),
+  'qr_note': ('Checked the QR code.', 'QR குறியீடு சரிபார்க்கப்பட்டது.'),
+  'upi_title': ('UPI payment in this QR code', 'இந்த QR குறியீட்டில் உள்ள UPI கட்டணம்'),
+  'payee': ('Pays to', 'பணம் செல்லும் நபர்'),
+  'upi_id': ('UPI ID', 'UPI ஐடி'),
+  'amount': ('Amount', 'தொகை'),
+  'note': ('Note', 'குறிப்பு'),
   'private': ('Checked on your phone. Nothing was sent anywhere.',
       'உங்கள் போனிலேயே சரிபார்க்கப்பட்டது. எதுவும் வெளியே அனுப்பப்படவில்லை.'),
 };
@@ -74,6 +93,8 @@ class _HomePageState extends State<HomePage> {
   late final Future<ScamEngine> _engine = loadEngine();
   Analysis? _result;
   bool _tamil = true;
+  bool _busy = false;
+  String? _sourceNote; // which _strings key explains where the checked text came from
 
   String t(String key) => _tamil ? _strings[key]!.$2 : _strings[key]!.$1;
 
@@ -84,11 +105,23 @@ class _HomePageState extends State<HomePage> {
   void initState() {
     super.initState();
     _share.setMethodCallHandler((call) async {
-      if (call.method == 'sharedText' && call.arguments is String) _checkText(call.arguments as String);
+      if (call.method == 'shared') _handleShare(call.arguments);
     });
-    _share.invokeMethod<String>('getInitialText').then((text) {
-      if (text != null && text.isNotEmpty) _checkText(text);
-    }).catchError((_) {}); // no Android host (e.g. tests): nothing shared
+    _share.invokeMethod<Object?>('getInitialShare').then(_handleShare).catchError((_) {
+      // No Android host (e.g. tests): nothing shared.
+    });
+  }
+
+  /// [share] is {"kind": "text" | "image", "value": text or image file path}.
+  void _handleShare(Object? share) {
+    if (share is! Map) return;
+    final value = share['value'];
+    if (value is! String || value.isEmpty) return;
+    if (share['kind'] == 'image') {
+      _checkImage(value);
+    } else {
+      _checkText(value);
+    }
   }
 
   void _checkText(String text) {
@@ -96,12 +129,69 @@ class _HomePageState extends State<HomePage> {
     _check();
   }
 
-  Future<void> _check() async {
+  Future<void> _check({String? sourceNote}) async {
     final text = _controller.text.trim();
     if (text.isEmpty) return;
     final engine = await _engine;
-    setState(() => _result = engine.analyze(text));
+    setState(() {
+      _result = engine.analyze(text);
+      _sourceNote = sourceNote;
+    });
     FocusManager.instance.primaryFocus?.unfocus();
+  }
+
+  Future<void> _showQrResult(String raw) async {
+    final engine = await _engine;
+    setState(() {
+      _controller.text = raw;
+      _result = checkQr(raw, engine);
+      _sourceNote = 'qr_note';
+    });
+  }
+
+  Future<void> _scanQr() async {
+    final raw = await Navigator.of(context).push<String>(
+      MaterialPageRoute(builder: (_) => ScanPage(title: t('scan_title'))),
+    );
+    if (raw != null) await _showQrResult(raw);
+  }
+
+  Future<void> _pickScreenshot() async {
+    final file = await ImagePicker().pickImage(source: ImageSource.gallery);
+    if (file != null) await _checkImage(file.path);
+  }
+
+  /// A QR code in the image wins; otherwise read the text with on-device OCR.
+  Future<void> _checkImage(String path) async {
+    setState(() => _busy = true);
+    final scanner = MobileScannerController(autoStart: false, formats: const [BarcodeFormat.qrCode]);
+    final recognizer = TextRecognizer(script: TextRecognitionScript.latin);
+    try {
+      final capture = await scanner.analyzeImage(path);
+      final qr = capture?.barcodes.map((b) => b.rawValue).whereType<String>().firstOrNull;
+      if (qr != null && qr.isNotEmpty) {
+        await _showQrResult(qr);
+        return;
+      }
+      final text = (await recognizer.processImage(InputImage.fromFilePath(path))).text.trim();
+      if (text.isEmpty) {
+        _snack(t('no_text'));
+        return;
+      }
+      _controller.text = text;
+      await _check(sourceNote: 'ocr_note');
+    } catch (_) {
+      _snack(t('image_failed'));
+    } finally {
+      await recognizer.close();
+      await scanner.dispose();
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  void _snack(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _paste() async {
@@ -170,11 +260,40 @@ class _HomePageState extends State<HomePage> {
                   onPressed: () => setState(() {
                     _controller.clear();
                     _result = null;
+                    _sourceNote = null;
                   }),
                   icon: const Icon(Icons.clear),
                 ),
               ]),
+              const SizedBox(height: 8),
+              Row(children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: _busy ? null : _pickScreenshot,
+                    icon: const Icon(Icons.image_search),
+                    label: Text(t('screenshot')),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: _busy ? null : _scanQr,
+                    icon: const Icon(Icons.qr_code_scanner),
+                    label: Text(t('scan')),
+                  ),
+                ),
+              ]),
+              if (_busy) ...[
+                const SizedBox(height: 16),
+                const LinearProgressIndicator(),
+                Text(t('reading'), textAlign: TextAlign.center),
+              ],
               const SizedBox(height: 16),
+              if (_sourceNote != null && _result != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Text(t(_sourceNote!), style: Theme.of(context).textTheme.bodySmall),
+                ),
               if (_result != null) _ResultCard(result: _result!, t: t, tamil: _tamil, onSpeak: _speak),
               if (_result == null) ...[
                 Text(t('try'), style: Theme.of(context).textTheme.titleSmall),
@@ -242,6 +361,22 @@ class _ResultCard extends StatelessWidget {
         ),
         IconButton(tooltip: t('speak'), onPressed: onSpeak, icon: const Icon(Icons.volume_up)),
       ]),
+      if (result.upi case final upi?) ...[
+        const SizedBox(height: 8),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(t('upi_title'), style: textTheme.titleSmall),
+              const SizedBox(height: 6),
+              if (upi.payeeName.isNotEmpty) Text('${t('payee')}: ${upi.payeeName}'),
+              Text('${t('upi_id')}: ${upi.payeeAddress}'),
+              if (upi.amount != null) Text('${t('amount')}: ₹${upi.amount!.toStringAsFixed(2)}'),
+              if (upi.note.isNotEmpty) Text('${t('note')}: ${upi.note}'),
+            ]),
+          ),
+        ),
+      ],
       if (result.reasons.isNotEmpty) ...[
         const SizedBox(height: 8),
         Text(t('why'), style: textTheme.titleSmall),

@@ -10,6 +10,7 @@ import 'dart:io' show InternetAddress;
 import 'dart:math' as math;
 
 import 'py_regex.dart';
+import 'upi.dart' show UpiPayment;
 
 enum Verdict { safe, suspicious, scam }
 
@@ -37,6 +38,7 @@ class Analysis {
     required this.mlScore,
     required this.reasons,
     required this.links,
+    this.upi,
   });
   final Verdict verdict;
   final double risk;
@@ -44,6 +46,9 @@ class Analysis {
   final double mlScore;
   final List<Reason> reasons;
   final List<LinkReport> links;
+
+  /// Set when the input was a UPI payment QR code.
+  final UpiPayment? upi;
 }
 
 // ---------------------------------------------------------------- normalise

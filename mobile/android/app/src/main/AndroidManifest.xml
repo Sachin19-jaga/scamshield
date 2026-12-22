@@ -24,11 +24,12 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
-            <!-- "Share" a message from WhatsApp / SMS / any app to ScamShield. -->
+            <!-- "Share" a message or a screenshot from WhatsApp / SMS / Gallery to ScamShield. -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <data android:mimeType="text/plain"/>
+                <data android:mimeType="image/*"/>
             </intent-filter>
             <!-- Select text in any app, then tap "ScamShield" in the selection menu. -->
             <intent-filter>

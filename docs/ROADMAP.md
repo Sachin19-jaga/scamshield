@@ -18,12 +18,15 @@
 - [x] Colab notebook: MuRIL vs multilingual MiniLM vs baseline, ONNX int8 export
 - [ ] Run the notebook on Colab and record the results
 - [ ] Run the int8 model in the app (onnxruntime) and measure size (MB) and speed (ms) on a real phone
-- [ ] Receive messages shared from WhatsApp and SMS (Android share sheet)
+- [x] Receive text shared from WhatsApp / SMS, and from the text selection menu
+- [x] APK built by GitHub Actions (Smart App Control blocks local Flutter builds)
 - [ ] Read incoming SMS and WhatsApp notifications (NotificationListenerService)
 
 ## Phase 3: Links, screenshots, voice (weeks 7–8)
-- [ ] Screenshot checker using the Tamil OCR pipeline from KisanSaathi
-- [ ] QR code check (decode → link checker)
+- [x] UPI QR checker: decodes upi://pay, warns that scanning always pays, flags refund/prize bait
+- [x] QR scanning with the camera, or from a screenshot
+- [x] Screenshot checker with on-device OCR (ML Kit, English and Tanglish); share screenshots to the app
+- [ ] Tamil OCR for screenshots (ML Kit has no Tamil): Tesseract `tam`, from the KisanSaathi pipeline
 - [ ] Tamil voice warning (text-to-speech)
 
 ## Phase 4: Call guard and scam-pattern graph (weeks 9–10)
