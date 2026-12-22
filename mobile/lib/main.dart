@@ -19,6 +19,11 @@ import 'scan_page.dart';
 
 void main() => runApp(const ScamShieldApp());
 
+/// Entry point for automatic protection (ScamNotificationListener.kt starts it by name).
+/// It must live in main.dart: the engine resolves a named entry point in the main library.
+@pragma('vm:entry-point')
+Future<void> notificationMain() => runNotificationEngine();
+
 class ScamShieldApp extends StatelessWidget {
   const ScamShieldApp({super.key});
 

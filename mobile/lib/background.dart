@@ -25,10 +25,10 @@ Map<String, Object?> summarize(Analysis r) => {
       'type_en': r.scamTypes.isEmpty ? null : r.scamTypes.first.en,
     };
 
-/// Entry point for the background engine started by ScamNotificationListener.kt.
+/// Runs the detector for the background engine started by ScamNotificationListener.kt.
 /// It checks message texts from notifications and answers with [summarize].
-@pragma('vm:entry-point')
-Future<void> notificationMain() async {
+/// Called from `notificationMain` in main.dart: Android looks the entry point up in main.dart.
+Future<void> runNotificationEngine() async {
   WidgetsFlutterBinding.ensureInitialized();
   final engine = await loadEngine();
   const channel = MethodChannel('scamshield/background');

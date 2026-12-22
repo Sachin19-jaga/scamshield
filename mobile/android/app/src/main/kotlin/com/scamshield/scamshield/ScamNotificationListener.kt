@@ -17,7 +17,7 @@ import io.flutter.plugin.common.MethodChannel
 /**
  * Automatic protection: reads new message notifications (WhatsApp, SMS, Telegram),
  * checks the text with the same Dart detector as the app (run in a background
- * Flutter engine, entry point `notificationMain` in lib/background.dart), and posts
+ * Flutter engine, entry point `notificationMain` in lib/main.dart), and posts
  * a warning notification for scam or suspicious messages.
  *
  * Nothing leaves the phone. The user must enable this in Android's
