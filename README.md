@@ -37,16 +37,18 @@ python -m venv .venv
 ## Current results (baseline, synthetic data only, 22 Dec 2026)
 
 5-fold cross-validation with **whole templates held out**, so test messages use wordings the model
-never saw. The data is 1,341 synthetic messages from 58 templates.
+never saw. The data is 1,399 synthetic messages from 62 templates (after adding call-script templates).
 
 | Setup | Precision | Recall | F1 |
 |---|---|---|---|
-| ML classifier alone | 0.85 | 0.76 | 0.80 |
-| Full system, verdict "scam" | 0.90 | 0.71 | 0.80 |
-| Full system, verdict "suspicious" or "scam" | 0.87 | 1.00 | 0.93 |
+| ML classifier alone | 0.84 | 0.88 | 0.86 |
+| Full system, verdict "scam" | 0.94 | 0.91 | 0.93 |
+| Full system, verdict "suspicious" or "scam" | 0.85 | 1.00 | 0.92 |
 
 Fixing the word tokenizer so it no longer splits Tamil words at vowel signs raised the
-classifier's Tamil F1 from 0.69 to 0.81 (overall 0.74 → 0.80).
+classifier's Tamil F1 from 0.69 to 0.81 (overall 0.74 → 0.80). Adding four templates and three
+rules then changed the numbers above; part of that change comes from different template groups
+landing in each fold, so do not read it as a clean improvement.
 
 **Read these carefully:** the data is synthetic, and the rules were written while looking at the
 same templates, so the full-system recall is optimistic. The ML model alone fails on scam types
