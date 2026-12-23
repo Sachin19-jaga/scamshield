@@ -161,10 +161,13 @@ class SilkAppBar extends StatelessWidget implements PreferredSizeWidget {
                 const Padding(padding: EdgeInsets.only(left: 14, right: 10), child: ShieldEmblem(size: 44)),
               Expanded(
                 child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: Silk.heading(subtitle == null ? 21 : 24, color: Silk.cream, weight: FontWeight.w700)),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(title,
+                        maxLines: 1,
+                        style: Silk.heading(subtitle == null ? 21 : 24, color: Silk.cream, weight: FontWeight.w700)),
+                  ),
                   if (subtitle != null)
                     Text(subtitle!,
                         maxLines: 1,
@@ -394,7 +397,13 @@ class RiskGauge extends StatelessWidget {
       child: CustomPaint(
         painter: _GaugePainter(risk.clamp(0, 1).toDouble()),
         child: Center(
-          child: Text('${(risk * 100).round()}%', style: Silk.heading(18, color: Silk.cream, weight: FontWeight.w700)),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text('${(risk * 100).round()}%', style: Silk.heading(18, color: Silk.cream, weight: FontWeight.w700)),
+            ),
+          ),
         ),
       ),
     );

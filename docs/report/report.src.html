@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ScamShield: On-Device Tamil-English Scam Detection - Project Report</title>
+<style>
+@font-face{font-family:"NSTamil";src:url("../../mobile/assets/fonts/NotoSerifTamil-SemiBold.ttf");font-weight:400 700}
+@page{size:A4;margin:24mm 20mm 22mm 28mm;@bottom-center{content:counter(page);font:10pt "Times New Roman",serif;color:#444}}
+@page:first{@bottom-center{content:none}}
+*{box-sizing:border-box}
+body{font:12pt/1.5 "Times New Roman","Nirmala UI","NSTamil",serif;color:#111;text-align:justify;margin:0}
+.ta{font-family:"Nirmala UI","NSTamil",serif}
+h1{font-size:18pt;text-align:center;text-transform:uppercase;margin:0 0 14pt;page-break-before:always;letter-spacing:.5pt}
+h1 .chno{display:block;font-size:12pt;letter-spacing:2pt;color:#6E1423;margin-bottom:4pt}
+h1.plain{page-break-before:always}
+h2{font-size:14pt;margin:18pt 0 6pt;color:#3F0A13;page-break-after:avoid}
+h3{font-size:12pt;margin:12pt 0 4pt;page-break-after:avoid}
+p{margin:0 0 8pt}
+ul,ol{margin:0 0 8pt 0;padding-left:20pt}
+li{margin-bottom:3pt}
+table{border-collapse:collapse;width:100%;margin:6pt 0 4pt;font-size:10.5pt;page-break-inside:avoid;text-align:left}
+th,td{border:1px solid #777;padding:3.5pt 5pt;vertical-align:top}
+th{background:#efe6d3}
+caption{caption-side:top;text-align:center;font-weight:bold;font-size:10.5pt;margin-bottom:3pt}
+figure{margin:10pt 0;text-align:center;page-break-inside:avoid}
+figcaption{font-size:10.5pt;font-weight:bold;margin-top:4pt;text-align:center}
+.phones{display:flex;justify-content:center;gap:10pt}
+.phones img{width:4.6cm;border:1px solid #999;border-radius:6pt}
+code{font:9.5pt Consolas,"Courier New",monospace;background:#f3f0e8;padding:0 2pt}
+pre{font:9pt/1.35 Consolas,"Courier New",monospace;background:#f6f3ec;border:1px solid #ccc;padding:6pt;margin:6pt 0;white-space:pre-wrap;text-align:left;page-break-inside:avoid}
+.note{border-left:3pt solid #C9A44C;background:#faf5e6;padding:5pt 8pt;margin:8pt 0;font-size:11pt}
+.cover{page-break-after:always;text-align:center;padding-top:6mm}
+.cover h1{page-break-before:avoid;font-size:22pt;margin:18pt 0 6pt;text-transform:none}
+.cover .small{font-size:11pt}
+.cover .big{font-size:14pt;font-weight:bold}
+.ph{background:#fff3a8}
+table.toc{page-break-inside:auto}
+.toc td{border:0;padding:1.5pt 0}
+.toc td.n{text-align:right;width:28pt}
+.toc tr.h1 td{font-weight:bold;padding-top:6pt}
+.toc tr.h2 td:first-child{padding-left:16pt}
+.toc{font-size:11pt}
+.sig{display:flex;justify-content:space-between;margin-top:60pt}
+.sig div{text-align:center;width:30%;border-top:1px solid #000;padding-top:4pt;font-size:11pt}
+svg text{font-family:"Times New Roman","Nirmala UI",serif}
+</style>
+</head>
+<body>
+
+<!-- ===================== COVER ===================== -->
+<section class="cover">
+<div class="big">A PROJECT REPORT</div>
+<div class="small" style="margin-top:4pt">submitted in partial fulfilment of the requirements for the award of the degree of</div>
+<div class="big" style="margin-top:6pt">BACHELOR OF ENGINEERING<br>in<br>COMPUTER SCIENCE AND ENGINEERING</div>
+<h1>ScamShield</h1>
+<div class="big" style="font-size:15pt">An On-Device Tamil&ndash;English Scam Detector<br>for Messages, Links, UPI QR Codes, Screenshots and Calls</div>
+<svg width="120" height="120" viewBox="0 0 120 120" style="margin:26pt 0 20pt"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#EBD9A6"/><stop offset=".5" stop-color="#C9A44C"/><stop offset="1" stop-color="#9C7A2E"/></linearGradient></defs><circle cx="60" cy="60" r="56" fill="url(#gg)"/><circle cx="60" cy="60" r="50" fill="#3F0A13"/><path d="M60 24l28 12v22c0 18-12 32-28 38-16-6-28-20-28-38V36z" fill="#C9A44C"/><path d="M46 60l10 10 20-22" fill="none" stroke="#3F0A13" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="small">Submitted by</div>
+<div class="big">JAGADISH J</div>
+<div class="small">Register No.: <span class="ph">[REGISTER NUMBER]</span></div>
+<div class="small" style="margin-top:14pt">Under the guidance of</div>
+<div class="big"><span class="ph">[GUIDE NAME, DESIGNATION]</span></div>
+<div class="small" style="margin-top:18pt"><span class="ph">[DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING]</span><br><span class="ph">[COLLEGE NAME, MADURAI]</span><br><span class="ph">[AFFILIATING UNIVERSITY]</span></div>
+<div class="small" style="margin-top:14pt">Academic year 2026&ndash;2027</div>
+</section>
+
+<!-- ===================== CERTIFICATE ===================== -->
+<h1 class="plain" style="page-break-before:avoid">Certificate</h1>
+<p style="margin-top:24pt">This is to certify that the project report entitled <b>&ldquo;ScamShield: An On-Device Tamil&ndash;English Scam Detector for Messages, Links, UPI QR Codes, Screenshots and Calls&rdquo;</b> is a bonafide record of the work carried out by <b>JAGADISH J</b> (Register No. <span class="ph">[REGISTER NUMBER]</span>) in partial fulfilment of the requirements for the award of the degree of Bachelor of Engineering in Computer Science and Engineering during the academic year 2026&ndash;2027.</p>
+<div class="sig"><div>Project Guide</div><div>Head of the Department</div></div>
+<p style="margin-top:50pt">Submitted for the project viva-voce examination held on ____________________.</p>
+<div class="sig"><div>Internal Examiner</div><div>External Examiner</div></div>
+
+<h1 class="plain">Declaration</h1>
+<p style="margin-top:20pt">I hereby declare that this project report, <b>&ldquo;ScamShield&rdquo;</b>, is the original work carried out by me under the guidance of <span class="ph">[GUIDE NAME]</span> and has not been submitted to any other university or institution for the award of any degree. All data that I did not create myself is identified in Chapter 5 and Appendix B together with its source and licence. Messages written by the author or by an AI assistant for training purposes are labelled as such and were never used to measure accuracy.</p>
+<p style="text-align:right;margin-top:50pt">JAGADISH J<br>Place: Madurai<br>Date:</p>
+
+<h1 class="plain">Acknowledgement</h1>
+<p style="margin-top:20pt">I thank my project guide <span class="ph">[GUIDE NAME]</span>, the Head of the Department and the faculty of the Department of Computer Science and Engineering of <span class="ph">[COLLEGE NAME]</span> for their guidance and encouragement. I also thank my family and friends, who tested the application on their phones and helped me understand the kinds of scam messages they receive. I acknowledge the open-source community, whose libraries (scikit-learn, Flutter, Tesseract, Hugging Face Transformers) and openly licensed datasets made this work possible.</p>
+
+<!-- ===================== ABSTRACT ===================== -->
+<h1 class="plain" id="abstract">Abstract</h1>
+<p>Online financial fraud is a daily danger for smartphone users in India. Scam messages impersonate banks, electricity boards, courier companies and even the police (&ldquo;digital arrest&rdquo;), and many victims read Tamil more comfortably than English. Existing protections are mostly English-only, depend on cloud servers that must read the user&rsquo;s private messages, and rarely explain <i>why</i> a message is dangerous.</p>
+<p>This project presents <b>ScamShield</b>, an Android application that detects scams in Tamil, English and romanised Tamil (Tanglish) entirely on the phone. It combines (i) a character and word TF-IDF logistic-regression classifier, (ii) fourteen explainable rules for common scam tactics, and (iii) a link analyser that detects look-alike domains, URL shorteners, suspicious endings and brand misuse. The three signals are combined with a noisy-OR rule into a verdict (safe, suspicious or scam) and a risk score, and a small scam-pattern graph names the likely scam type. The app protects automatically by reading incoming WhatsApp and SMS notifications through a background engine, checks screenshots (OCR with a Tamil model), UPI QR codes and spoken call scripts (&ldquo;Call Guard&rdquo;), speaks warnings in Tamil, and can alert a family member.</p>
+<p>The detector was first written in Python, then re-implemented in Dart and verified against the Python outputs on 82 golden cases. Evaluation followed a strict protocol: AI-written training messages were never used for testing, and 30% of the real messages collected from public sources (448 messages) were held out. On those 135 unseen real messages (31 scams, 104 normal) the full app flagged 29 of 31 scams with 1 false alarm among 104 normal messages; a model trained without real data produced 39 false alarms. Fine-tuned multilingual transformers (MuRIL and MiniLM) did not beat the 1.5&nbsp;MB on-device model, which was therefore kept. The small test set, the absence of real Tanglish scams and of real Tamil normal messages are stated as limitations.</p>
+<p><b>Keywords:</b> scam detection, Tamil, on-device machine learning, explainable AI, Flutter, notification listener, OCR, UPI, privacy.</p>
+
+<!-- ===================== TOC ===================== -->
+<h1 class="plain" id="toc-h">Table of Contents</h1>
+<!--TOC-->
+<h1 class="plain" id="lof-h">List of Figures</h1>
+<!--LOF-->
+
+<!-- ===================== CHAPTER 1 ===================== -->
+<h1 id="ch1"><span class="chno">Chapter 1</span>Introduction</h1>
+<h2 id="s1-1">1.1 Background</h2>
+<p>Smartphones, UPI payments and messaging apps have made everyday life easier for millions of people in Tamil Nadu, but they have also created a large audience for fraudsters. Typical scams reach the victim as a message or call: a &ldquo;bank&rdquo; says the account will be blocked unless KYC is updated through a link; an &ldquo;electricity board&rdquo; says the connection will be cut tonight; a &ldquo;courier&rdquo; reports a parcel with illegal goods; a &ldquo;police officer&rdquo; places the victim under &ldquo;digital arrest&rdquo; on a video call and demands money for a &ldquo;safe account&rdquo;; a relative on a &ldquo;new number&rdquo; asks for urgent money; a part-time &ldquo;task job&rdquo; asks for a deposit. These messages use urgency, fear, authority and secrecy to stop the victim from thinking.</p>
+<p>Victims in Tamil Nadu often receive such messages in Tamil, in Tanglish (Tamil typed in English letters) or in English mixed with Tamil words. Most automatic filters are trained for English text and treat Tamil poorly. The national helpline 1930 and the portal cybercrime.gov.in exist for reporting, but they act after the money is lost.</p>
+
+<h2 id="s1-2">1.2 Problem Statement</h2>
+<p>To design and build a mobile application that can recognise scam messages, links, UPI payment QR codes, screenshots and spoken scam scripts in <b>Tamil, English and Tanglish</b>, that works <b>on the phone without sending private data anywhere</b>, and that <b>explains its decision in simple Tamil or English</b> so that an ordinary user can understand why a message is dangerous.</p>
+
+<h2 id="s1-3">1.3 Objectives</h2>
+<ol>
+<li>Build a bilingual detector that combines machine learning, explainable rules and link analysis.</li>
+<li>Run the complete detector on the phone, offline, so that no message leaves the device.</li>
+<li>Protect users automatically by checking incoming WhatsApp and SMS notifications in the background.</li>
+<li>Support the other ways scams arrive: screenshots (Tamil OCR), UPI QR codes and spoken call scripts.</li>
+<li>Give warnings the user can act on: reasons in Tamil/English, spoken Tamil warnings, scam-type name, family alert and helpline 1930.</li>
+<li>Evaluate honestly: keep the test data separate from anything written by the author or an AI assistant, and report limits clearly.</li>
+</ol>
+
+<h2 id="s1-4">1.4 Scope and Limitations</h2>
+<p>ScamShield is a <i>decision-support aid</i>, not a guarantee. It targets Android phones. It works on text the phone can read (notifications, pasted or shared text, OCR text, speech-to-text). It cannot read end-to-end encrypted chats it is not shown, does not block messages, and cannot listen to another app&rsquo;s microphone during a phone call because Android forbids that (Section 4.6). The application was developed as an academic project and has not been released on a public app store.</p>
+
+<h2 id="s1-5">1.5 Organisation of the Report</h2>
+<p>Chapter 2 reviews related work. Chapter 3 analyses the requirements. Chapter 4 presents the design, Chapter 5 the implementation, and Chapter 6 the testing and results. Chapter 7 concludes with future work. Appendices list the detection rules, data sources and project structure.</p>
+
+<!-- ===================== CHAPTER 2 ===================== -->
+<h1 id="ch2"><span class="chno">Chapter 2</span>Literature Survey</h1>
+<h2 id="s2-1">2.1 Text-based Spam and Scam Detection</h2>
+<p>SMS spam filtering is a long-studied problem. Almeida, Hidalgo and Yamakami [1] released the SMS Spam Collection, still widely used as a benchmark, and showed that bag-of-words features with linear classifiers and Naive Bayes perform strongly. Character n-gram TF-IDF with a linear model remains a hard baseline to beat on short, noisy text because it tolerates misspellings, transliteration and mixed scripts, which are all common in Tamil messages. The scikit-learn library [3] provides these components.</p>
+<p>Transformer encoders such as BERT [4] improve many language tasks. For Indian languages, MuRIL [2] is a BERT model pre-trained by Google on 17 Indian languages and on transliterated text, and MiniLM-based sentence encoders [6, 7] offer smaller multilingual models. Their size (hundreds of MB) makes them harder to run inside a phone application, and, as Chapter 6 shows, they did not outperform a lightweight model on the small real-world dataset available to this project.</p>
+
+<h2 id="s2-2">2.2 Existing Protection Tools</h2>
+<ul>
+<li><b>Spam filters inside messaging apps</b> (for example Google Messages spam protection) label spam and can work on the device, but target general spam and are not designed around Tamil scam scripts or explanations in Tamil.</li>
+<li><b>Caller-identification apps</b> (for example Truecaller) rely on crowd-sourced reports of phone numbers. They help against known numbers but not against a new number or a message with a fake link.</li>
+<li><b>Government reporting channels</b>: the national helpline 1930, the National Cyber Crime Reporting Portal [8] and the Department of Telecommunications&rsquo; Sanchar Saathi portal let victims report fraud. They are reactive.</li>
+<li><b>Public-sector scam apps</b> in other countries (for example a government application with a similar name in Singapore) show that users value a simple &ldquo;is this a scam?&rdquo; check; ScamShield in this report is an independent student project with no connection to any of them.</li>
+</ul>
+
+<h2 id="s2-3">2.3 Other Techniques Used in the Project</h2>
+<ul>
+<li><b>Look-alike domain detection</b> uses edit distance [9] and character substitutions (for example &ldquo;0&rdquo; for &ldquo;o&rdquo;) to catch domains such as <code>onlinesbl-kyc.top</code> imitating <code>onlinesbi</code>.</li>
+<li><b>OCR for Tamil</b> is provided by Tesseract [10] with the Tamil language model; Google ML Kit text recognition handles Latin script.</li>
+<li><b>UPI QR codes</b> carry a standard payment link (&ldquo;upi://pay?pa=&hellip;&rdquo;) defined by NPCI [11], so the payee, amount and note can be shown to the user before they pay.</li>
+<li><b>Graph representations</b> of scam types and tactics follow the idea of knowledge graphs (Neo4j [12]) and are used here to name the scam type and to power GraphRAG-style explanations.</li>
+</ul>
+
+<h2 id="s2-4">2.4 Research Gap</h2>
+<table>
+<caption>Table 2.1: Comparison of approaches</caption>
+<tr><th>Capability</th><th>General spam filters</th><th>Caller-ID apps</th><th>Reporting portals</th><th>ScamShield (this work)</th></tr>
+<tr><td>Tamil and Tanglish scam text</td><td>Limited</td><td>No</td><td>n/a</td><td>Yes</td></tr>
+<tr><td>Runs fully on the phone</td><td>Partly</td><td>No (server look-up)</td><td>No</td><td>Yes</td></tr>
+<tr><td>Explains the reason</td><td>Rarely</td><td>No</td><td>No</td><td>Yes (Tamil/English)</td></tr>
+<tr><td>Checks links and look-alike domains</td><td>Partly</td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><td>UPI QR code check</td><td>No</td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><td>Screenshot (Tamil OCR) check</td><td>No</td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><td>Spoken call-script check</td><td>No</td><td>No</td><td>No</td><td>Yes (second phone or after call)</td></tr>
+</table>
+<p>The comparison is qualitative and based on the publicly described purpose of each tool category; it is not a benchmark of specific products. The gap this project addresses is an <b>explainable, private, Tamil-first, multi-channel</b> detector.</p>
+
+<!-- ===================== CHAPTER 3 ===================== -->
+<h1 id="ch3"><span class="chno">Chapter 3</span>System Analysis</h1>
+<h2 id="s3-1">3.1 Existing System and Its Drawbacks</h2>
+<ul>
+<li>Tamil and Tanglish messages are poorly handled.</li>
+<li>Cloud-based checking requires uploading private messages, which many users and organisations reject.</li>
+<li>A bare &ldquo;spam&rdquo; label gives no reason, so users ignore it.</li>
+<li>Scams in images, QR codes and phone calls are outside most filters.</li>
+<li>Protection is not automatic: the user must remember to check each message.</li>
+</ul>
+<h2 id="s3-2">3.2 Proposed System</h2>
+<p>ScamShield is installed once. After the user grants notification access, every new WhatsApp or SMS message is checked on the phone within a moment. If the message looks suspicious, a warning notification explains the reason in Tamil and English. The user can also paste or share text, pick a screenshot, scan a UPI QR code or use Call Guard. All analysis uses a 1.5 MB model and rule files stored inside the app.</p>
+<h2 id="s3-3">3.3 Requirements</h2>
+<table>
+<caption>Table 3.1: Functional requirements</caption>
+<tr><th>ID</th><th>Requirement</th></tr>
+<tr><td>FR1</td><td>Classify text as safe, suspicious or scam with a risk score, in Tamil, English and Tanglish.</td></tr>
+<tr><td>FR2</td><td>List the reasons for the verdict in the chosen language.</td></tr>
+<tr><td>FR3</td><td>Analyse every link: look-alike domain, shortener, suspicious ending, bait words, missing HTTPS.</td></tr>
+<tr><td>FR4</td><td>Name the likely scam type (for example &ldquo;Fake KYC update&rdquo;).</td></tr>
+<tr><td>FR5</td><td>Check incoming WhatsApp/SMS notifications automatically and raise an alert.</td></tr>
+<tr><td>FR6</td><td>Read text from screenshots (Tamil and English) and analyse it.</td></tr>
+<tr><td>FR7</td><td>Scan UPI QR codes, show payee/amount/note and warn about suspicious payees.</td></tr>
+<tr><td>FR8</td><td>Call Guard: listen to spoken Tamil/English and warn when scam lines are heard.</td></tr>
+<tr><td>FR9</td><td>Read the result aloud in Tamil or English.</td></tr>
+<tr><td>FR10</td><td>Offer &ldquo;Tell family&rdquo; (pre-filled SMS) and show helpline 1930.</td></tr>
+</table>
+<table>
+<caption>Table 3.2: Non-functional requirements</caption>
+<tr><th>Quality</th><th>Requirement</th></tr>
+<tr><td>Privacy</td><td>No message, image or audio is sent to any server by the app.</td></tr>
+<tr><td>Offline</td><td>Detection works without internet (speech-to-text may use the phone&rsquo;s speech service).</td></tr>
+<tr><td>Explainability</td><td>Each warning is backed by a named tactic or link signal.</td></tr>
+<tr><td>Size and speed</td><td>Detection model small enough to ship inside the app (1.5 MB) and run instantly.</td></tr>
+<tr><td>Usability</td><td>Bilingual interface; large text; simple actions.</td></tr>
+<tr><td>Maintainability</td><td>One tested rule set shared by Python and Dart (golden tests).</td></tr>
+</table>
+<h2 id="s3-4">3.4 Hardware and Software Requirements</h2>
+<table>
+<caption>Table 3.3: Environment</caption>
+<tr><th>Item</th><th>Details</th></tr>
+<tr><td>Target device</td><td>Android phone (developed and tested on Redmi Note 12 5G, Android 14, HyperOS)</td></tr>
+<tr><td>Development PC</td><td>Windows 11, Python 3.11, Flutter 3.50 (Dart 3.14), Android SDK, Git</td></tr>
+<tr><td>Python libraries</td><td>scikit-learn, pandas, joblib, FastAPI, pytest, (Transformers, PyTorch for experiments)</td></tr>
+<tr><td>Flutter packages</td><td>flutter_tts, speech_to_text, mobile_scanner, google_mlkit_text_recognition, tesseract_ocr, image_picker, shared_preferences, url_launcher</td></tr>
+<tr><td>Build and test</td><td>GitHub Actions (CI) for tests and APK build; no paid service is used</td></tr>
+</table>
+<h2 id="s3-5">3.5 Feasibility</h2>
+<p><b>Technical:</b> all components are available as open-source libraries, and the 1.5 MB model runs on any recent phone. <b>Economic:</b> the project uses only free tools and a personal phone. <b>Operational:</b> the user only needs to grant one Android permission (Notification access); everything else works from a single screen.</p>
+
+<!-- ===================== CHAPTER 4 ===================== -->
+<h1 id="ch4"><span class="chno">Chapter 4</span>System Design</h1>
+<h2 id="s4-1">4.1 Overall Architecture</h2>
+<p>The application has four layers: <b>inputs</b> (the ways a scam can reach the user), the <b>Android and Flutter layer</b> that collects and presents data, the <b>detection engine</b> that makes the decision, and the <b>outputs</b> shown to the user. A separate offline <b>training pipeline</b> produces the model and rules that are copied into the app as JSON assets.</p>
+
+<figure id="fig4-1">
+<svg viewBox="0 0 700 470" width="100%" role="img" aria-label="System architecture">
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#3F0A13"/></marker></defs>
+<style>.b{fill:#faf5e6;stroke:#6E1423;stroke-width:1.3}.d{fill:#6E1423;stroke:#3F0A13}.t{font-size:11px;fill:#111;text-anchor:middle}.tw{font-size:11px;fill:#fff;text-anchor:middle;font-weight:bold}.l{font-size:11px;font-weight:bold;fill:#6E1423}.a{stroke:#3F0A13;stroke-width:1.4;fill:none;marker-end:url(#ar)}</style>
+<text class="l" x="8" y="16">INPUTS</text>
+<rect class="b" x="8" y="22" width="125" height="40" rx="6"/><text class="t" x="70" y="39">WhatsApp / SMS</text><text class="t" x="70" y="53">notifications</text>
+<rect class="b" x="143" y="22" width="125" height="40" rx="6"/><text class="t" x="205" y="39">Paste / Share /</text><text class="t" x="205" y="53">Process-text</text>
+<rect class="b" x="278" y="22" width="125" height="40" rx="6"/><text class="t" x="340" y="39">Screenshot</text><text class="t" x="340" y="53">(image)</text>
+<rect class="b" x="413" y="22" width="125" height="40" rx="6"/><text class="t" x="475" y="39">UPI QR code</text><text class="t" x="475" y="53">(camera)</text>
+<rect class="b" x="548" y="22" width="144" height="40" rx="6"/><text class="t" x="620" y="39">Spoken call script</text><text class="t" x="620" y="53">(microphone)</text>
+<text class="l" x="214" y="94" style="font-size:10px">ANDROID + FLUTTER</text>
+<rect class="b" x="8" y="100" width="125" height="58" rx="6"/><text class="t" x="70" y="118">Notification</text><text class="t" x="70" y="132">ListenerService</text><text class="t" x="70" y="146">(Kotlin) + bg engine</text>
+<rect class="b" x="143" y="100" width="125" height="58" rx="6"/><text class="t" x="205" y="122">MainActivity</text><text class="t" x="205" y="136">share channel</text>
+<rect class="b" x="278" y="100" width="125" height="58" rx="6"/><text class="t" x="340" y="118">OCR</text><text class="t" x="340" y="132">ML Kit (Latin) +</text><text class="t" x="340" y="146">Tesseract (Tamil)</text>
+<rect class="b" x="413" y="100" width="125" height="58" rx="6"/><text class="t" x="475" y="122">mobile_scanner</text><text class="t" x="475" y="136">UPI link parser</text>
+<rect class="b" x="548" y="100" width="144" height="58" rx="6"/><text class="t" x="620" y="122">speech_to_text</text><text class="t" x="620" y="136">Call Guard page</text>
+<path class="a" d="M70 62 V100"/><path class="a" d="M205 62 V100"/><path class="a" d="M340 62 V100"/><path class="a" d="M475 62 V100"/><path class="a" d="M620 62 V100"/>
+<text class="l" x="350" y="190" style="font-size:10px">DETECTION ENGINE</text>
+<rect x="8" y="196" width="684" height="130" rx="8" fill="#fff" stroke="#C9A44C" stroke-width="2"/>
+<rect class="b" x="20" y="208" width="105" height="48" rx="6"/><text class="t" x="72" y="228">Normalise +</text><text class="t" x="72" y="242">language id</text>
+<rect class="b" x="140" y="208" width="120" height="48" rx="6"/><text class="t" x="200" y="226">TF-IDF + logistic</text><text class="t" x="200" y="240">regression (1.5 MB)</text>
+<rect class="b" x="140" y="264" width="120" height="48" rx="6"/><text class="t" x="200" y="282">14 tactic rules</text><text class="t" x="200" y="296">(Tamil/English)</text>
+<rect class="b" x="275" y="236" width="120" height="48" rx="6"/><text class="t" x="335" y="250">Link analyser</text><text class="t" x="335" y="264">+ UPI payee check</text><text class="t" x="335" y="277" style="font-size:9px">(reads URLs in text)</text>
+<rect class="d" x="415" y="236" width="115" height="48" rx="6"/><text class="tw" x="472" y="254">Noisy-OR</text><text class="tw" x="472" y="268">risk + verdict</text>
+<rect class="b" x="550" y="236" width="130" height="48" rx="6"/><text class="t" x="615" y="254">Scam-pattern graph</text><text class="t" x="615" y="268">(scam type)</text>
+<path class="a" d="M125 232 H140"/><path class="a" d="M125 232 L132 232 L132 288 H140"/><path class="a" d="M260 222 H405 V250 H415"/><path class="a" d="M260 300 H405 V270 H415"/><path class="a" d="M395 260 H415"/><path class="a" d="M530 260 H550"/>
+<path class="a" d="M70 158 V196"/><path class="a" d="M205 158 V196"/><path class="a" d="M340 158 V196"/><path class="a" d="M475 158 V196"/><path class="a" d="M620 158 V196"/>
+<text class="l" x="8" y="352">OUTPUTS</text>
+<rect class="b" x="8" y="358" width="160" height="44" rx="6"/><text class="t" x="88" y="376">Verdict card: risk,</text><text class="t" x="88" y="390">reasons, links, type</text>
+<rect class="b" x="178" y="358" width="160" height="44" rx="6"/><text class="t" x="258" y="376">Alert notification</text><text class="t" x="258" y="390">(background)</text>
+<rect class="b" x="348" y="358" width="160" height="44" rx="6"/><text class="t" x="428" y="376">Tamil / English</text><text class="t" x="428" y="390">voice warning</text>
+<rect class="b" x="518" y="358" width="174" height="44" rx="6"/><text class="t" x="605" y="376">Tell family SMS +</text><text class="t" x="605" y="390">helpline 1930</text>
+<path class="a" d="M350 326 V342 H88 V358"/><path class="a" d="M350 326 V342 H258 V358"/><path class="a" d="M350 326 V358 H348" style="display:none"/><path class="a" d="M350 326 V342 H428 V358"/><path class="a" d="M350 326 V342 H605 V358"/>
+<text class="l" x="8" y="432">OFFLINE TRAINING PIPELINE (Python, GitHub Actions)</text>
+<text class="t" x="20" y="322" style="font-size:9px;text-anchor:start">Dart, offline, 1.5 MB model</text><text class="t" x="350" y="452" style="text-anchor:middle">data (synthetic + generated + real) &#8594; train &amp; evaluate &#8594; export model/rules/graph JSON &#8594; app assets &#8594; signed APK</text>
+</svg>
+<figcaption>Figure 4.1: Overall architecture of ScamShield</figcaption>
+</figure>
+
+<h2 id="s4-2">4.2 Detection Pipeline</h2>
+<p>Every input first becomes text. The same pipeline then runs in the same order, whether the text came from a notification, an OCR result or speech.</p>
+<figure id="fig4-2">
+<svg viewBox="0 0 700 215" width="100%" role="img" aria-label="Detection pipeline">
+<style>.b2{fill:#faf5e6;stroke:#6E1423;stroke-width:1.3}.t2{font-size:11px;text-anchor:middle;fill:#111}.d2{fill:#6E1423}.w2{font-size:11px;text-anchor:middle;fill:#fff;font-weight:bold}.a2{stroke:#3F0A13;stroke-width:1.4;fill:none;marker-end:url(#ar2)}</style>
+<defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#3F0A13"/></marker></defs>
+<rect class="b2" x="5" y="80" width="75" height="50" rx="6"/><text class="t2" x="42" y="102">Message</text><text class="t2" x="42" y="116">text</text>
+<rect class="b2" x="105" y="80" width="105" height="50" rx="6"/><text class="t2" x="157" y="98">Normalise:</text><text class="t2" x="157" y="112">&lt;url&gt; &lt;upi&gt; &lt;money&gt;</text><text class="t2" x="157" y="124">&lt;phone&gt; &lt;num&gt;</text>
+<rect class="b2" x="245" y="8" width="130" height="50" rx="6"/><text class="t2" x="310" y="28">ML score</text><text class="t2" x="310" y="42">p(scam) from TF-IDF</text><text class="t2" x="310" y="54">+ logistic regression</text>
+<rect class="b2" x="245" y="82" width="130" height="50" rx="6"/><text class="t2" x="310" y="102">Tactic rules (14)</text><text class="t2" x="310" y="116">matches &#8594; reasons</text>
+<rect class="b2" x="245" y="156" width="130" height="50" rx="6"/><text class="t2" x="310" y="176">Link analyser</text><text class="t2" x="310" y="190">risk per URL</text>
+<rect class="d2" x="415" y="80" width="105" height="54" rx="6"/><text class="w2" x="467" y="100">Noisy-OR</text><text class="w2" x="467" y="114">combine</text><text class="w2" x="467" y="128">3 signals</text>
+<rect class="b2" x="555" y="48" width="140" height="48" rx="6"/><text class="t2" x="625" y="68">Verdict by threshold</text><text class="t2" x="625" y="82">&#8805;0.75 scam, &#8805;0.45 suspicious</text>
+<rect class="b2" x="555" y="116" width="140" height="48" rx="6"/><text class="t2" x="625" y="136">Scam-pattern graph</text><text class="t2" x="625" y="150">tactics &#8594; scam type</text>
+<path class="a2" d="M80 105 H105"/><path class="a2" d="M210 105 H228 V33 H245"/><path class="a2" d="M210 105 H245"/><path class="a2" d="M210 105 H228 V181 H245"/>
+<path class="a2" d="M375 33 H395 V100 H415"/><path class="a2" d="M375 107 H415"/><path class="a2" d="M375 181 H395 V115 H415"/>
+<path class="a2" d="M520 107 H538 V72 H555"/><path class="a2" d="M520 107 H538 V140 H555"/>
+</svg>
+<figcaption>Figure 4.2: Detection pipeline</figcaption>
+</figure>
+
+<h3>4.2.1 Normalisation and language detection</h3>
+<p>URLs, e-mail addresses, UPI IDs, money amounts, phone numbers and other numbers are replaced by tokens (<code>&lt;url&gt;</code>, <code>&lt;upi&gt;</code>, <code>&lt;money&gt;</code>, <code>&lt;phone&gt;</code>, <code>&lt;num&gt;</code>). The model therefore learns the <i>shape</i> of a message rather than memorising specific numbers or domains. Language is detected without a model: if at least 30% of letters are Tamil script the text is Tamil; if it contains at least two common Tanglish words (such as <i>anuppunga</i>, <i>udane</i>, <i>inniku</i>) it is Tanglish; otherwise English.</p>
+<h3>4.2.2 Machine-learning classifier</h3>
+<p>A TF-IDF vectoriser combines <b>character n-grams (2&ndash;5, within word boundaries)</b> with <b>word unigrams and bigrams</b>. A custom token pattern keeps Tamil words intact, because the default Python word pattern splits Tamil words at vowel signs; fixing this raised the Tamil F1 score on the development data from 0.69 to 0.81. A balanced logistic regression (C = 4) outputs the scam probability.</p>
+<h3>4.2.3 Tactic rules</h3>
+<p>Fourteen regular-expression rules capture well-known scam tactics, each with an English and a Tamil explanation (Appendix A): asking for UPI PIN to receive money, asking for OTP, secrecy, pressure to stay on a call, police or customs arrest threats, account-block threats, upfront fees, &ldquo;new number&rdquo; money requests, easy-money promises, &ldquo;call the officer&rdquo;, remote-access apps (AnyDesk), &ldquo;safe account&rdquo; transfers, fake money-laundering cases and no-document loans. Genuine bank texts such as &ldquo;Do not share this OTP&rdquo; are excluded by negative patterns, which reduces false alarms. Rules were later extended with everyday <i>spoken</i> Tamil forms (for example &ldquo;போலீஸ்&rdquo; for police and &ldquo;சொல்லாதீங்க&rdquo; for &ldquo;do not tell&rdquo;) after real-phone testing of Call Guard showed that formal written Tamil alone was not enough.</p>
+<h3>4.2.4 Link analyser</h3>
+<p>Every URL is scored from several independent signals: official-domain allow-list; look-alike domains (character substitution and Levenshtein distance against a list of banks, government sites and brands, including each hyphen-separated part); brand name inside a non-official domain; URL shorteners; raw IP addresses; punycode; suspicious endings (.top, .xyz, &hellip;); bait words such as <i>kyc</i>, <i>verify</i>, <i>refund</i>; many hyphens; and missing HTTPS. The signals are combined with a noisy-OR and each triggered signal produces a plain-language reason.</p>
+<h3>4.2.5 Combining the evidence</h3>
+<p>Each source of evidence independently reduces the chance that the message is safe:</p>
+<pre>safe  = (1 - p_ml) * (1 - 0.8 * link_risk) * (1 - 0.35) ^ (number_of_rules_matched)
+risk  = 1 - safe
+verdict = scam if risk >= 0.75; suspicious if risk >= 0.45; otherwise safe</pre>
+<p>This &ldquo;noisy-OR&rdquo; behaves sensibly: one weak signal rarely triggers a scam verdict, but several independent weak signals together do, and a very risky link or several tactics can raise the risk even if the classifier is unsure. The weights (0.8 for links, 0.35 per rule) and thresholds were chosen on development data and are stored in one place.</p>
+
+<h2 id="s4-3">4.3 Scam-Pattern Graph</h2>
+<p>A small graph links <b>12 scam types</b> (KYC, UPI refund, electricity bill, digital arrest, job/task, lottery, courier, loan, OTP theft, investment, family impersonation, screen-share) to the <b>tactics</b> that typically appear in them, with a weight on each edge. Given the tactics matched in a message, the scam type is ranked by cosine similarity between the message&rsquo;s tactic vector and each type&rsquo;s vector. A type is named only if its score is at least 0.35, so the app says nothing when it is unsure. The same graph can be loaded into Neo4j for visualisation and graph queries.</p>
+<figure id="fig4-3">
+<svg viewBox="0 0 640 190" width="88%" role="img" aria-label="Scam type graph example">
+<style>.n1{fill:#6E1423}.n2{fill:#faf5e6;stroke:#C9A44C;stroke-width:1.5}.tx{font-size:11px;text-anchor:middle;fill:#111}.tw3{font-size:11px;text-anchor:middle;fill:#fff;font-weight:bold}.e{stroke:#9C7A2E;stroke-width:1.3}</style>
+<g><line class="e" x1="130" y1="95" x2="330" y2="25"/><line class="e" x1="130" y1="95" x2="330" y2="75"/><line class="e" x1="130" y1="95" x2="330" y2="125"/>
+<line class="e" x1="130" y1="95" x2="330" y2="170"/><line class="e" x1="520" y1="95" x2="330" y2="75"/><line class="e" x1="520" y1="95" x2="330" y2="125"/><line class="e" x1="520" y1="95" x2="330" y2="170"/></g>
+<rect class="n1" x="40" y="70" width="180" height="50" rx="25"/><text class="tw3" x="130" y="92">Fake KYC update</text><text class="tw3" x="130" y="108">(scam type)</text>
+<rect class="n1" x="430" y="70" width="180" height="50" rx="25"/><text class="tw3" x="520" y="92">Electricity bill threat</text><text class="tw3" x="520" y="108">(scam type)</text>
+<rect class="n2" x="250" y="8" width="160" height="34" rx="17"/><text class="tx" x="330" y="29">asks to update KYC</text>
+<rect class="n2" x="250" y="58" width="160" height="34" rx="17"/><text class="tx" x="330" y="79">account-block threat</text>
+<rect class="n2" x="250" y="108" width="160" height="34" rx="17"/><text class="tx" x="330" y="129">suspicious link</text>
+<rect class="n2" x="250" y="153" width="160" height="34" rx="17"/><text class="tx" x="330" y="174">urgency (today / tonight)</text>
+</svg>
+<figcaption>Figure 4.3: Scam types connected to shared tactics (simplified view of the graph)</figcaption>
+</figure>
+
+<h2 id="s4-4">4.4 Automatic Protection (Background Checking)</h2>
+<p>Android allows an app to receive copies of other apps&rsquo; notifications once the user grants <i>Notification access</i>. ScamShield registers a <code>NotificationListenerService</code> (Kotlin) for WhatsApp, WhatsApp Business, Telegram, Google/Samsung Messages and the default SMS app. When a notification arrives the service starts a <b>headless Flutter engine</b> that runs the same Dart detector, sends it the text and receives the verdict. If the verdict is scam or suspicious, the service posts a high-priority alert, whose tap opens the app with the message.</p>
+<figure id="fig4-4">
+<svg viewBox="0 0 700 250" width="100%" role="img" aria-label="Background protection sequence">
+<style>.h{font-size:11px;font-weight:bold;text-anchor:middle;fill:#fff}.m{font-size:11.5px;fill:#111}.ll{stroke:#999;stroke-dasharray:4 3}.ar3{stroke:#3F0A13;stroke-width:1.4;fill:none;marker-end:url(#ar3)}</style>
+<defs><marker id="ar3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#3F0A13"/></marker></defs>
+<rect x="10" y="4" width="120" height="26" rx="5" fill="#6E1423"/><text class="h" x="70" y="21">WhatsApp / SMS</text>
+<rect x="190" y="4" width="130" height="26" rx="5" fill="#6E1423"/><text class="h" x="255" y="21">NotificationListener</text>
+<rect x="390" y="4" width="130" height="26" rx="5" fill="#6E1423"/><text class="h" x="455" y="21">Dart engine (bg)</text>
+<rect x="580" y="4" width="115" height="26" rx="5" fill="#6E1423"/><text class="h" x="637" y="21">User</text>
+<line class="ll" x1="70" y1="30" x2="70" y2="240"/><line class="ll" x1="255" y1="30" x2="255" y2="240"/><line class="ll" x1="455" y1="30" x2="455" y2="240"/><line class="ll" x1="637" y1="30" x2="637" y2="240"/>
+<path class="ar3" d="M70 55 H255"/><text class="m" x="80" y="50">1  new message notification</text>
+<text class="m" x="262" y="82">2  filter (watched app, not seen in last 60 s)</text>
+<path class="ar3" d="M255 112 H455"/><text class="m" x="262" y="107">3  start engine (once), send text</text>
+<path class="ar3" d="M455 142 H255" /><text class="m" x="262" y="137">4  verdict + reasons (Tamil / English)</text>
+<path class="ar3" d="M255 175 H637"/><text class="m" x="262" y="170">5  alert notification if scam or suspicious</text>
+<path class="ar3" d="M637 205 H455" /><text class="m" x="466" y="200">6  tap opens app with the message</text>
+</svg>
+<figcaption>Figure 4.4: Sequence of automatic protection</figcaption>
+</figure>
+<p>Duplicate notifications from the same app are ignored for 60 seconds, but a message repeated later is checked again, because real scammers often resend the same text.</p>
+
+<h2 id="s4-5">4.5 Screenshots, QR Codes and Text Sharing</h2>
+<p><b>Screenshots.</b> The image is read by two OCR engines: Google ML Kit (Latin script, fast) and Tesseract with the Tamil+English model. A small decision function prefers the Tesseract result when it finds at least ten Tamil characters making at least 20% of the text. The OCR text then goes through the normal pipeline. <b>QR codes.</b> The camera decodes the QR; if it is a UPI link, the payee name, UPI ID, amount and note are shown and the payee is checked against bank and government names (word-boundary matching prevents false hits such as &ldquo;axis&rdquo; inside &ldquo;okaxis&rdquo;). <b>Sharing.</b> Using Android&rsquo;s share menu or &ldquo;Process text&rdquo;, the user can send any text or image from another app straight to ScamShield.</p>
+<h2 id="s4-6">4.6 Call Guard and an Android Limitation</h2>
+<p>Call Guard turns on the speech recogniser (Tamil or English) and analyses what it hears; the worst result seen stays on screen and the phone vibrates for a scam. During testing it became clear that <b>Android silences the microphone for ordinary apps while a phone call is active</b>; only accessibility services and privileged system apps are exempt. Using an accessibility service as a workaround would be a misuse of that permission and a security risk, so it was deliberately <b>not</b> done. Call Guard is therefore used on a second phone next to a call on speaker, or after the call by repeating what the caller said. The app detects an active call and tells the user this.</p>
+<h2 id="s4-7">4.7 Data Design and Evaluation Protocol</h2>
+<p>Three kinds of data are used, kept strictly separate (Figure 4.5). <b>Synthetic</b> messages (1,399, from 62 hand-designed templates) bootstrap the model. <b>Generated</b> messages (117 Tamil and Tanglish messages written by an AI assistant) add Tamil Nadu scam styles and genuine messages that look alarming; they are used <b>only for training</b>. <b>Real</b> messages (448) were copied word for word from public sources. Thirty per cent of the real messages (135) are held out, stratified by label and language; <b>accuracy is reported only on this held-out real set</b>. The same split is used by the local trainer and the transformer experiments, so every model is scored on identical messages. Template-level cross-validation (whole templates held out) is used on the larger synthetic data to guard against memorising wording.</p>
+<figure id="fig4-5">
+<svg viewBox="0 0 700 200" width="100%" role="img" aria-label="Data split">
+<style>.c1{fill:#faf5e6;stroke:#6E1423;stroke-width:1.3}.c2{fill:#6E1423}.c3{fill:#1F6E55}.tt{font-size:11px;text-anchor:middle;fill:#111}.tw{font-size:11px;text-anchor:middle;fill:#fff;font-weight:bold}.ln{stroke:#3F0A13;stroke-width:1.4;fill:none;marker-end:url(#ar5)}</style>
+<defs><marker id="ar5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#3F0A13"/></marker></defs>
+<rect class="c1" x="10" y="8" width="190" height="44" rx="6"/><text class="tt" x="105" y="27">Synthetic: 1,399 messages</text><text class="tt" x="105" y="42">(62 templates)</text>
+<rect class="c1" x="10" y="64" width="190" height="44" rx="6"/><text class="tt" x="105" y="83">AI-written Tamil: 117 messages</text><text class="tt" x="105" y="98">(training only)</text>
+<rect class="c1" x="10" y="134" width="190" height="56" rx="6"/><text class="tt" x="105" y="153">Real public messages: 448</text><text class="tt" x="105" y="168">103 scam + 345 normal</text><text class="tt" x="105" y="182" style="font-size:10px">split 70% / 30%</text>
+<path class="ln" d="M200 30 H250 V70 H300"/><path class="ln" d="M200 86 H300"/>
+<path class="ln" d="M200 150 H250 V104 H300"/><text class="tt" x="262" y="125" style="font-size:10px;text-anchor:start">70% = 313</text>
+<rect class="c2" x="300" y="52" width="150" height="62" rx="6"/><text class="tw" x="375" y="76">TRAIN</text><text class="tw" x="375" y="92">1,829 messages</text>
+<path class="ln" d="M200 172 H480" style="stroke:#1F6E55"/><text class="tt" x="340" y="166" style="font-size:10px;fill:#1F6E55">30% = 135 held out (never trained on)</text>
+<rect class="c3" x="480" y="140" width="210" height="52" rx="6"/><text class="tw" x="585" y="162">TEST: 135 real messages</text><text class="tw" x="585" y="178">31 scam, 104 normal</text>
+<text class="tt" x="585" y="112" style="font-size:11px">Only source of the accuracy</text><text class="tt" x="585" y="127" style="font-size:11px">numbers in this report</text>
+</svg>
+<figcaption>Figure 4.5: Training and test data separation</figcaption>
+</figure>
+<h2 id="s4-8">4.8 Privacy Design</h2>
+<ul>
+<li>Detection runs entirely in the app; the detection code makes no network calls.</li>
+<li>Nothing is stored except two user preferences (language, family contact) on the phone.</li>
+<li>Notification access and microphone access are requested explicitly, and the app explains them in Tamil and English.</li>
+<li>The speech-to-text service of the phone may use the internet; the app states this on the Call Guard screen.</li>
+<li>Training data from real people is never committed to the public repository; only public web text is.</li>
+</ul>
+<h2 id="s4-9">4.9 User-Interface Design</h2>
+<p>The interface follows a <b>&ldquo;Kanchipuram silk&rdquo;</b> theme: deep maroon (#6E1423) and zari gold (#C9A44C) on warm ivory, a temple-border motif along the header, serif headings in English and Tamil (Noto Serif Display and Noto Serif Tamil, bundled with the app under the SIL Open Font License), and round gold-ringed buttons for the main actions. A language toggle switches the whole interface between Tamil and English. Verdict colours (red, amber, green) were chosen to remain readable against the maroon and gold palette; the verdict is also written in words and shown with an icon, not by colour alone.</p>
+
+<!-- ===================== CHAPTER 5 ===================== -->
+<h1 id="ch5"><span class="chno">Chapter 5</span>Implementation</h1>
+<h2 id="s5-1">5.1 Technology Stack</h2>
+<table>
+<caption>Table 5.1: Technology stack</caption>
+<tr><th>Area</th><th>Technology</th><th>Purpose</th></tr>
+<tr><td>Detector (reference)</td><td>Python 3.11, scikit-learn, pandas</td><td>Training, evaluation, golden outputs</td></tr>
+<tr><td>Backend (optional)</td><td>FastAPI, Docker, Neo4j 5</td><td>/analyze, /check-link, graph storage for demos</td></tr>
+<tr><td>Mobile app</td><td>Flutter 3.50 / Dart</td><td>UI and on-device detector</td></tr>
+<tr><td>Android native</td><td>Kotlin</td><td>Notification listener, share intents, background engine</td></tr>
+<tr><td>Vision and speech</td><td>ML Kit, Tesseract (tam+eng), speech_to_text, flutter_tts</td><td>OCR, Call Guard, spoken warnings</td></tr>
+<tr><td>Experiments</td><td>PyTorch, Hugging Face Transformers, ONNX</td><td>MuRIL and MiniLM fine-tuning and export</td></tr>
+<tr><td>Delivery</td><td>Git, GitHub Actions, adb</td><td>Tests, signed APK build, install on phone</td></tr>
+</table>
+<p>The Python package is about 800 lines, the Dart app and engine about 2,100 lines and the Kotlin integration about 300 lines.</p>
+<h2 id="s5-2">5.2 Python Engine (Reference Implementation)</h2>
+<p>The package <code>scamshield</code> contains <code>normalize.py</code>, <code>links.py</code>, <code>rules.py</code>, <code>model.py</code>, <code>analyzer.py</code>, <code>graph.py</code> and the synthetic-data generator <code>seedgen.py</code>. Training and evaluation are scripted (<code>train_baseline.py</code>), and the model, rules, link lists, normalisation settings and graph are exported to JSON for the app (<code>export_mobile.py</code>). The exported TF-IDF model is only 1.5 MB.</p>
+<h2 id="s5-3">5.3 Dart Port and Parity Testing</h2>
+<p>To run offline on the phone, the whole engine was re-implemented in Dart. The risk was that a re-implementation would silently disagree with the tested Python version, especially for Tamil text (Python and Dart regular expressions treat <code>\w</code>, <code>\d</code> and <code>\b</code> differently for Unicode). A translation layer converts Python patterns to Unicode-aware Dart patterns, and a <b>golden file</b> of 82 messages (English, Tamil, Tanglish, links, call scripts and edge cases such as emoji and accents) stores the Python verdict, risk and reasons. A Dart test fails if any output differs. All 82 cases pass.</p>
+<h2 id="s5-4">5.4 Android Integration</h2>
+<ul>
+<li><b>Share and Process-text</b>: the main activity accepts text and image shares and passes them to Flutter over a method channel.</li>
+<li><b>Notification listener</b>: a Kotlin service runs a Flutter engine without a UI, using a named entry point (<code>notificationMain</code>) that loads the model assets and answers &ldquo;analyze&rdquo; calls.</li>
+<li><b>Protection channel</b>: checks whether Notification access is on, opens the right settings page, requests the notification permission and detects an active call.</li>
+<li><b>Family alert</b>: opens the SMS app with a pre-filled Tamil/English message to the saved contact.</li>
+</ul>
+<h2 id="s5-5">5.5 Build, Test and Release Pipeline</h2>
+<p>A GitHub Actions workflow runs on every push: it generates the data, trains the model, builds the graph and runs 39 Python tests; then it runs the Flutter analyser, the 93 Dart tests (including the golden parity test) and builds the release APK. The APK is signed with a permanent release key stored as an encrypted repository secret, so updates install over the previous version and keep the user&rsquo;s settings. A second manual workflow runs the transformer fine-tuning experiments on a CPU runner.</p>
+<h2 id="s5-6">5.6 Data Collection</h2>
+<p>Real messages were collected from public sources, each row keeping its URL, and only text quoted verbatim was accepted; illustrations, paraphrases, translations and made-up examples were rejected.</p>
+<table>
+<caption>Table 5.2: Real data used</caption>
+<tr><th>File</th><th>Rows</th><th>Source</th></tr>
+<tr><td>web_scam_en.csv</td><td>75 scam</td><td>Indian news reports, consumer-complaint forums, PIB Fact Check, police and bank advisories</td></tr>
+<tr><td>web_scam_ta.csv</td><td>28 scam (25 Tamil script)</td><td>Tamil fact-check sites (Fact Crescendo, YouTurn, Newschecker, Newsmeter) and news reports</td></tr>
+<tr><td>web_safe.csv</td><td>345 normal</td><td>PennyWise tracker test messages (AGPL-3.0; real Indian bank SMS formats, anonymised by its developers), India Spam SMS Classification (MIT), UCI SMS Spam Collection (CC BY 4.0)</td></tr>
+</table>
+<h2 id="s5-7">5.7 Problems Faced and How They Were Solved</h2>
+<table>
+<caption>Table 5.3: Engineering challenges</caption>
+<tr><th>Problem</th><th>Cause</th><th>Solution</th></tr>
+<tr><td>Tamil words split in the classifier</td><td>Python&rsquo;s default word pattern breaks at Tamil vowel signs</td><td>Custom Unicode token pattern; Tamil F1 0.69 &#8594; 0.81</td></tr>
+<tr><td>Dart and Python disagree on Tamil</td><td>Different Unicode behaviour of <code>\w \d \b</code></td><td>Pattern translator + 82-case golden test</td></tr>
+<tr><td>False UPI warning for &ldquo;@okaxis&rdquo;</td><td>Bank name &ldquo;axis&rdquo; matched inside the handle</td><td>Check names only in payee name/note, with word boundaries</td></tr>
+<tr><td>Release build crashed in R8</td><td>Missing ML Kit language classes</td><td>Added ProGuard rules</td></tr>
+<tr><td>Background alert never appeared</td><td>The named entry point must live in the main Dart library</td><td>Moved it into <code>main.dart</code>; found with device logs</td></tr>
+<tr><td>Repeated scam message ignored</td><td>Duplicate filter remembered texts forever</td><td>Ignore repeats for 60 s only</td></tr>
+<tr><td>Notification access blocked after sideloading</td><td>Android 13+ &ldquo;Restricted setting&rdquo; and Play Protect</td><td>Install over adb (developer route); in-app help text</td></tr>
+<tr><td>Updates would not install</td><td>Each CI build was signed with a new debug key</td><td>One permanent release key in a repository secret</td></tr>
+<tr><td>Call Guard silent during a call</td><td>Android mutes the microphone for normal apps in calls</td><td>Redesigned for a second phone / after the call; documented</td></tr>
+<tr><td>Missed everyday spoken Tamil</td><td>Rules knew only formal written Tamil</td><td>Added spoken forms after a real-phone test</td></tr>
+<tr><td>Local Flutter build blocked</td><td>Windows Smart App Control blocks a build tool</td><td>Left the security feature on; builds run on GitHub Actions</td></tr>
+</table>
+
+<!-- ===================== CHAPTER 6 ===================== -->
+<h1 id="ch6"><span class="chno">Chapter 6</span>Testing and Results</h1>
+<h2 id="s6-1">6.1 Test Strategy</h2>
+<table>
+<caption>Table 6.1: Levels of testing</caption>
+<tr><th>Level</th><th>What</th><th>Result</th></tr>
+<tr><td>Unit tests (Python)</td><td>Normaliser, language id, link scoring, rules, analyzer, graph, API</td><td>39 passed</td></tr>
+<tr><td>Unit and parity tests (Dart)</td><td>Engine vs 82 golden cases, UPI parser, OCR choice</td><td>93 passed</td></tr>
+<tr><td>Static analysis</td><td>Flutter analyser</td><td>No issues</td></tr>
+<tr><td>Model evaluation</td><td>Held-out templates (synthetic) and held-out real messages</td><td>Sections 6.3&ndash;6.5</td></tr>
+<tr><td>On-device functional tests</td><td>Manual tests on a real phone</td><td>Section 6.7</td></tr>
+</table>
+<h2 id="s6-2">6.2 Metrics</h2>
+<p>For the scam class, <i>precision</i> is the share of warnings that were real scams; <i>recall</i> is the share of scams that were caught; <i>F1</i> is their harmonic mean. A <i>false alarm</i> is a normal message flagged as a scam or suspicious. For a safety tool both matter: a missed scam can cost money, and too many false alarms make users ignore the app.</p>
+<h2 id="s6-3">6.3 Cross-Validation on Mostly Synthetic Data</h2>
+<p>With whole templates held out (so that the model cannot memorise wording), over all 1,964 messages (1,399 synthetic, 117 generated, 448 real):</p>
+<table>
+<caption>Table 6.2: Template-level cross-validation (1,964 messages)</caption>
+<tr><th>Measure</th><th>Precision</th><th>Recall</th><th>F1</th></tr>
+<tr><td>Classifier only</td><td>0.927</td><td>0.891</td><td>0.908</td></tr>
+<tr><td>Whole system, &ldquo;scam&rdquo; verdict</td><td>0.986</td><td>0.890</td><td>0.935</td></tr>
+<tr><td>Whole system, flagged (suspicious or scam)</td><td>0.914</td><td>0.987</td><td>0.949</td></tr>
+</table>
+<div class="note"><b>Interpretation.</b> These numbers are dominated by author-designed templates and are <b>not</b> evidence of real-world accuracy. They are useful only to compare design choices during development (for example, the Tamil tokeniser fix). The real-data results below are the ones to rely on.</div>
+<h2 id="s6-4">6.4 Results on Held-Out Real Messages</h2>
+<p>The 135 held-out real messages (31 scams and 104 normal messages) were never used in training. Two models were compared: <b>Before</b>, trained on synthetic and generated data only; and <b>After</b>, trained additionally on the other 70% of the real messages.</p>
+<table>
+<caption>Table 6.3: Held-out real messages, classifier only</caption>
+<tr><th>Model</th><th>Precision</th><th>Recall</th><th>F1</th></tr>
+<tr><td>Before (no real data)</td><td>0.528</td><td>0.903</td><td>0.667</td></tr>
+<tr><td><b>After (with real data)</b></td><td><b>1.000</b></td><td><b>0.935</b></td><td><b>0.967</b></td></tr>
+</table>
+<table>
+<caption>Table 6.4: Held-out real messages, whole app (model + rules + links)</caption>
+<tr><th>Model</th><th>Verdict counted</th><th>Scams caught</th><th>False alarms (of 104 normal)</th><th>Precision</th><th>Recall</th></tr>
+<tr><td>Before</td><td>suspicious or scam</td><td>30 / 31</td><td>39</td><td>0.43</td><td>0.97</td></tr>
+<tr><td><b>After</b></td><td>suspicious or scam</td><td>29 / 31</td><td><b>1</b></td><td>0.97</td><td>0.94</td></tr>
+<tr><td>After</td><td>&ldquo;scam&rdquo; only (strict)</td><td>21 / 31</td><td>0</td><td>1.00</td><td>0.68</td></tr>
+</table>
+<figure id="fig6-1">
+<svg viewBox="0 0 640 230" width="82%" role="img" aria-label="False alarms before and after">
+<style>.ax{stroke:#555;stroke-width:1}.lb{font-size:11px;fill:#111}.bv{font-size:12px;font-weight:bold;text-anchor:middle;fill:#111}</style>
+<line class="ax" x1="70" y1="20" x2="70" y2="180"/><line class="ax" x1="70" y1="180" x2="620" y2="180"/>
+<text class="lb" x="8" y="26">40</text><text class="lb" x="8" y="104">20</text><text class="lb" x="14" y="184">0</text>
+<line x1="70" y1="100" x2="620" y2="100" stroke="#ddd"/><line x1="70" y1="22" x2="620" y2="22" stroke="#ddd"/>
+<text class="lb" x="2" y="12" style="font-size:10px">normal messages wrongly flagged (of 104)</text>
+<rect x="150" y="22" width="110" height="158" fill="#A3161F"/><text class="bv" x="205" y="16">39</text>
+<rect x="420" y="176" width="110" height="4" fill="#1F6E55"/><text class="bv" x="475" y="168">1</text>
+<text class="lb" x="156" y="200">Before (no real data)</text><text class="lb" x="422" y="200">After (with real data)</text>
+</svg>
+<figcaption>Figure 6.1: False alarms on 104 held-out real normal messages</figcaption>
+</figure>
+<h3>6.4.1 How reliable are these numbers?</h3>
+<ul>
+<li><b>Small test set.</b> With only 31 scam messages, a 95% (Wilson) confidence interval for the recall 29/31 is roughly 79% to 98%. With 0 errors in 104 normal messages (classifier only), the false-alarm rate is at most about 3.6% with 95% confidence.</li>
+<li><b>Style overlap.</b> The normal messages in the test set come from the same three public datasets as those in training, so the model may partly recognise the datasets&rsquo; style. The scam messages also come from public articles and may resemble each other (near-duplicates were removed).</li>
+<li><b>Language coverage.</b> The real test set contains 8 Tamil-script scams but <b>no Tamil-script normal messages</b>, and no real Tanglish scams. The Tamil F1 of 1.0 therefore says nothing about Tamil false alarms, and the Tanglish score cannot be computed (it shows 0 because the test set has no Tanglish scam).</li>
+<li><b>Scam-type bias.</b> Public sources over-represent KYC, jobs, lottery and electricity-bill scams; &ldquo;digital arrest&rdquo; usually happens by phone and has no public message text.</li>
+</ul>
+<p>The honest conclusion is that real data cut false alarms dramatically while keeping scam recall high, on a small sample; a larger, more varied real dataset (especially from consenting users in Tamil Nadu) is the main next step.</p>
+<h2 id="s6-5">6.5 Comparison with Fine-Tuned Transformers</h2>
+<p>To check whether a larger model is worth its cost, two multilingual transformers were fine-tuned on the same training data and scored on the same 135 held-out real messages: <b>MuRIL</b> (<code>google/muril-base-cased</code>) and the multilingual sentence model <b>MiniLM-L12</b>, which was also exported to ONNX with int8 quantisation (agreement with PyTorch: 135 of 135 messages).</p>
+<table>
+<caption>Table 6.5: Model comparison on 135 held-out real messages</caption>
+<tr><th>Model</th><th>Approx. size</th><th>Precision</th><th>Recall</th><th>F1</th><th>Scams caught</th><th>False alarms</th></tr>
+<tr><td><b>TF-IDF + logistic regression (in the app)</b></td><td><b>1.5 MB</b></td><td>1.000</td><td>0.935</td><td><b>0.967</b></td><td>29 / 31</td><td>0 / 104</td></tr>
+<tr><td>MiniLM-L12 (int8 ONNX)</td><td>118 MB</td><td>0.909</td><td>0.968</td><td>0.938</td><td>30 / 31</td><td>3 / 104</td></tr>
+<tr><td>MuRIL base</td><td>about 900 MB</td><td>0.964</td><td>0.871</td><td>0.915</td><td>27 / 31</td><td>1 / 104</td></tr>
+</table>
+<p>The differences amount to one to three messages, so none of the models can be declared better on this test set. Given its size (about 80 times smaller than MiniLM), instant speed, offline operation and explainability, the lightweight model was kept in the app. The result is a sound engineering decision rather than a claim that transformers are inferior; with more real data the comparison should be repeated.</p>
+<h2 id="s6-6">6.6 Scam-Type Naming</h2>
+<p>On synthetic scam messages with held-out templates (836 messages) the graph named the correct scam type first in 81.8% of cases and within the top two in 85.7%; in 3.1% it named no type. These are not real-data numbers.</p>
+<h2 id="s6-7">6.7 On-Device Functional Testing</h2>
+<p>The author tested the installed application on one phone (Redmi Note 12 5G, Android 14, HyperOS). These are functional checks, not statistical results.</p>
+<table>
+<caption>Table 6.6: Manual tests on the phone</caption>
+<tr><th>Feature</th><th>Test</th><th>Outcome</th></tr>
+<tr><td>Paste and check</td><td>Tamil KYC scam with a look-alike link</td><td>Scam, 99%; type &ldquo;Fake KYC update&rdquo;; link reasons shown</td></tr>
+<tr><td>Paste and check</td><td>Genuine OTP message with &ldquo;do not share&rdquo;</td><td>Safe, 1%</td></tr>
+<tr><td>Automatic protection</td><td>Tamil scam sent to the phone on WhatsApp, app closed</td><td>Alert notification appeared (after the entry-point fix)</td></tr>
+<tr><td>Automatic protection</td><td>Same message sent again later</td><td>Failed at first (bug); fixed by the 60-second repeat window</td></tr>
+<tr><td>Screenshot check</td><td>Screenshot of a payment receipt</td><td>Text read by OCR and analysed (result: safe, 34%); OCR can make small mistakes, so the app shows a note to compare with the image</td></tr>
+<tr><td>UPI QR</td><td>A real Google Pay QR code</td><td>QR decoded and the UPI details shown</td></tr>
+<tr><td>Tamil voice</td><td>Read-aloud of a Tamil result</td><td>Worked</td></tr>
+<tr><td>Call Guard (English)</td><td>Spoken &ldquo;digital arrest&rdquo; script</td><td>&ldquo;Hang up now&rdquo;, with reasons</td></tr>
+<tr><td>Call Guard (Tamil)</td><td>Spoken police-parcel script</td><td>Warning shown; at first without reasons, so everyday spoken Tamil rules were added</td></tr>
+<tr><td>Update install</td><td>New build over the old app</td><td>Installed with settings kept (after the fixed signing key)</td></tr>
+</table>
+<h2 id="s6-8">6.8 Screenshots</h2>
+<figure id="fig6-2"><div class="phones">
+<img src="img/c_home.jpg" alt="Home screen in Tamil"><img src="img/c_home_en_examples.jpg" alt="Home screen in English"><img src="img/c_callguard.jpg" alt="Call Guard in Tamil">
+</div><figcaption>Figure 6.2: Home screen (Tamil), actions and examples (English), and Call Guard (Tamil)</figcaption></figure>
+<figure id="fig6-3"><div class="phones">
+<img src="img/c_screen_result_top.jpg" alt="Scam verdict"><img src="img/c_result_scam_1.jpg" alt="Scam verdict reasons"><img src="img/c_result_safe.jpg" alt="Safe verdict in Tamil">
+</div><figcaption>Figure 6.3: A scam verdict with risk gauge and reasons, and a safe verdict (Tamil)</figcaption></figure>
+
+<h2 id="s6-9">6.9 Threats to Validity</h2>
+<ul>
+<li>Small real dataset; results may change with more data.</li>
+<li>Public scam text may not match the messages users actually receive.</li>
+<li>Scammers adapt their wording; rules and the model must be updated regularly.</li>
+<li>Only one phone model was used for functional testing; behaviour of notification services differs across Android versions and manufacturers (for example, battery-saving settings on some phones can stop background services).</li>
+<li>The detector can be evaded by images or by text that is not shown in a notification.</li>
+</ul>
+
+<!-- ===================== CHAPTER 7 ===================== -->
+<h1 id="ch7"><span class="chno">Chapter 7</span>Conclusion and Future Work</h1>
+<h2 id="s7-1">7.1 Conclusion</h2>
+<p>ScamShield shows that a useful, explainable, Tamil-first scam detector can run entirely on a phone. The combination of a 1.5 MB machine-learning model, 14 rules and a link analyser, merged with a noisy-OR, reached a recall of 29 of 31 scams with 1 false alarm among 104 normal messages on held-out real messages, after real data cut false alarms from 39. Larger multilingual transformers did not improve on it in a fair comparison. The application also covers automatic notification checking, screenshots, UPI QR codes, spoken call scripts, spoken Tamil warnings and a family alert, behind a bilingual interface with a distinctive Tamil design. A Python&ndash;Dart parity test, automated builds and a protocol that keeps AI-written data out of the test set make the results trustworthy within their stated limits.</p>
+<h2 id="s7-2">7.2 Future Work</h2>
+<ol>
+<li><b>More real data</b>: collect messages from consenting users, including real Tanglish scams and real Tamil normal messages, and re-run the evaluation with a larger test set.</li>
+<li><b>Continuous updates</b>: a safe way to ship new rules and link lists without a full app update.</li>
+<li><b>Smaller transformer on the phone</b>: distil a compact multilingual model if more data shows a clear gain.</li>
+<li><b>Voice scam detection</b> using a privileged integration with a telecom provider or device manufacturer, which the open Android platform does not allow for ordinary apps.</li>
+<li><b>Scam-network graph</b>: load reported numbers, UPI IDs and domains into Neo4j to link campaigns (GraphRAG).</li>
+<li><b>More languages</b> (Hindi, Telugu, Malayalam, Kannada) using the same architecture.</li>
+<li><b>Accessibility and elders</b>: larger text mode and a simplified one-button interface.</li>
+<li><b>User study</b>: measure whether warnings actually change behaviour.</li>
+</ol>
+
+<!-- ===================== REFERENCES ===================== -->
+<h1 class="plain" id="refs">References</h1>
+<ol style="font-size:11pt">
+<li>T. A. Almeida, J. M. G. Hidalgo and A. Yamakami, &ldquo;Contributions to the study of SMS spam filtering: new collection and results,&rdquo; <i>Proc. 11th ACM Symposium on Document Engineering (DocEng)</i>, 2011.</li>
+<li>S. Khanuja <i>et al.</i>, &ldquo;MuRIL: Multilingual Representations for Indian Languages,&rdquo; arXiv:2103.10730, 2021.</li>
+<li>F. Pedregosa <i>et al.</i>, &ldquo;Scikit-learn: Machine Learning in Python,&rdquo; <i>Journal of Machine Learning Research</i>, vol. 12, pp. 2825&ndash;2830, 2011.</li>
+<li>J. Devlin, M.-W. Chang, K. Lee and K. Toutanova, &ldquo;BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding,&rdquo; <i>Proc. NAACL-HLT</i>, 2019.</li>
+<li>Android Developers documentation: <i>NotificationListenerService</i>, <i>Intent.ACTION_PROCESS_TEXT</i>, and microphone access restrictions during calls. developer.android.com.</li>
+<li>W. Wang <i>et al.</i>, &ldquo;MiniLM: Deep Self-Attention Distillation for Task-Agnostic Compression of Pre-Trained Transformers,&rdquo; <i>NeurIPS</i>, 2020.</li>
+<li>N. Reimers and I. Gurevych, &ldquo;Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks,&rdquo; <i>Proc. EMNLP-IJCNLP</i>, 2019.</li>
+<li>Ministry of Home Affairs, Government of India, National Cyber Crime Reporting Portal, cybercrime.gov.in, and national helpline 1930.</li>
+<li>V. I. Levenshtein, &ldquo;Binary codes capable of correcting deletions, insertions and reversals,&rdquo; <i>Soviet Physics Doklady</i>, vol. 10, no. 8, 1966.</li>
+<li>R. Smith, &ldquo;An Overview of the Tesseract OCR Engine,&rdquo; <i>Proc. ICDAR</i>, 2007.</li>
+<li>National Payments Corporation of India, <i>UPI Linking Specifications</i> (payment-link format).</li>
+<li>Neo4j, Inc., <i>Neo4j Graph Database documentation</i>, neo4j.com.</li>
+<li>Flutter and Dart documentation, flutter.dev; Hugging Face Transformers documentation, huggingface.co.</li>
+</ol>
+
+<!-- ===================== APPENDICES ===================== -->
+<h1 class="plain" id="appA">Appendix A: Tactic Rules</h1>
+<table>
+<tr><th>Rule</th><th>What it detects (English explanation shown to the user)</th></tr>
+<tr><td>pin_to_receive</td><td>Asks for UPI PIN to receive money. You never need a PIN to receive money.</td></tr>
+<tr><td>asks_otp</td><td>Asks you to share an OTP. No bank asks for OTP.</td></tr>
+<tr><td>secrecy</td><td>Tells you to keep it secret from family or others.</td></tr>
+<tr><td>stay_on_call</td><td>Pressures you to stay on the call or video call.</td></tr>
+<tr><td>authority_arrest</td><td>Claims to be police, customs or CBI and threatens arrest.</td></tr>
+<tr><td>account_block_threat</td><td>Threatens to block your account or cut a service very soon.</td></tr>
+<tr><td>upfront_fee</td><td>Asks for a fee before a prize, parcel or service.</td></tr>
+<tr><td>new_number_money</td><td>Claims to be family on a new number and asks for money.</td></tr>
+<tr><td>easy_money</td><td>Promises easy daily earnings or guaranteed returns.</td></tr>
+<tr><td>call_officer</td><td>Asks you to call an &ldquo;officer&rdquo; on a personal number.</td></tr>
+<tr><td>remote_access_app</td><td>Asks you to install a screen-sharing app (AnyDesk, TeamViewer).</td></tr>
+<tr><td>safe_account_transfer</td><td>Asks you to move money to a &ldquo;safe&rdquo; or &ldquo;verification&rdquo; account.</td></tr>
+<tr><td>fake_case_threat</td><td>Says your Aadhaar or account is linked to a money-laundering case.</td></tr>
+<tr><td>no_documents_loan</td><td>Offers an instant loan without documents.</td></tr>
+</table>
+
+<h1 class="plain" id="appB">Appendix B: Data Sources and Licences</h1>
+<table>
+<tr><th>Data</th><th>Source</th><th>Licence / note</th></tr>
+<tr><td>Normal bank-alert formats (207 rows)</td><td>PennyWise AI tracker test files (github.com/sarim2000/pennywiseai-tracker)</td><td>AGPL-3.0; anonymised by the developers, placeholders common</td></tr>
+<tr><td>Normal chats (82 rows)</td><td>India Spam SMS Classification (github.com/junioralive)</td><td>MIT; &ldquo;ham&rdquo; messages only</td></tr>
+<tr><td>Normal chats (56 rows)</td><td>UCI SMS Spam Collection</td><td>CC BY 4.0; &ldquo;ham&rdquo; messages only</td></tr>
+<tr><td>Scam messages, English (75)</td><td>consumercomplaints.in, Free Press Journal, Business Today, Telangana Today, OneIndia, Deccan Herald, PIB Fact Check and others</td><td>Short quotations with source URL kept in the CSV</td></tr>
+<tr><td>Scam messages, Tamil (28)</td><td>Fact Crescendo (Tamil), YouTurn, Newschecker (Tamil), Newsmeter (Tamil), OneIndia, The News Minute</td><td>Short quotations with source URL kept in the CSV</td></tr>
+<tr><td>Synthetic messages (1,399)</td><td>Written by the author&rsquo;s generator (62 templates)</td><td>Used for training only</td></tr>
+<tr><td>Generated Tamil/Tanglish (117)</td><td>Written by an AI assistant (Claude), clearly labelled</td><td>Used for training only; never for testing</td></tr>
+</table>
+
+<h1 class="plain" id="appC">Appendix C: Project Structure</h1>
+<pre>scamshield/     Python engine: normalize, links, rules, model, analyzer, graph, seedgen
+scripts/        train_baseline, export_mobile, build_graph, load_neo4j, colab/CI fine-tuning
+backend/        FastAPI service (/health, /analyze, /check-link)
+mobile/         Flutter app: lib/ (UI, engine, Call Guard, theme), android/ (Kotlin service)
+data/           seed (generated), generated/ (AI-written, training only), real/ (public web data)
+tests/          Python tests (39)       mobile/test/  Dart tests (93, incl. 82 golden cases)
+.github/        CI (tests + signed APK) and transformer fine-tuning workflow
+docs/           roadmap, graph notes, UI preview, this report</pre>
+</body>
+</html>

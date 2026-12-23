@@ -42,7 +42,7 @@ class ScamShieldApp extends StatelessWidget {
 /// UI text in English and Tamil.
 const _strings = <String, (String, String)>{
   'title': ('ScamShield', 'ஸ்கேம்ஷீல்ட்'),
-  'tagline': ('Your shield against scams · மோசடிக்கு எதிரான கவசம்', 'மோசடிக்கு எதிரான உங்கள் கவசம் · ScamShield'),
+  'tagline': ('Your shield against scams', 'மோசடிக்கு எதிரான கவசம்'),
   'check_title': ('Check a message', 'செய்தியைச் சரிபார்க்கவும்'),
   'protect_on_title': ('Protected', 'பாதுகாப்பு இயங்குகிறது'),
   'protect_off_title': ('Protection is off', 'பாதுகாப்பு முடக்கத்தில்'),
